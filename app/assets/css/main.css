@@ -1,0 +1,30 @@
+@layer theme, base, primevue, components, utilities;
+@config "../../../tailwind.config.ts";
+
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    @apply z-[1]
+  }
+  ::view-transition-new(root) {
+    @apply z-[9999]
+  }
+  .dark::view-transition-old(root) {
+    @apply z-[9999]
+  }
+  .dark::view-transition-new(root) {
+    @apply z-[1]
+  }
+
+  html {
+    @apply bg-surface-50;
+  }
+}

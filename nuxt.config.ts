@@ -1,0 +1,128 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import process from 'node:process'
+import tailwindcss from '@tailwindcss/vite'
+import primevue from './app/config/prime'
+
+export default defineNuxtConfig({
+  modules: [
+    '@primevue/nuxt-module',
+    '@nuxt/eslint',
+    '@nuxt/image',
+    '@nuxtjs/i18n',
+    '@pinia/nuxt',
+    '@vueuse/nuxt',
+    '@nuxt/fonts',
+    '@nuxtjs/color-mode',
+    '@nuxt/icon',
+  ],
+
+  imports: {
+    imports: [
+      {
+        name: 'useColorMode',
+        from: '@nuxtjs/color-mode',
+      },
+      {
+        name: 'useColorMode',
+        as: 'useVueUseColorMode',
+        from: '@vueuse/core',
+      },
+    ],
+  },
+
+  devtools: { enabled: true },
+
+  app: {
+    head: {
+      title: process.env.SITE_NAME,
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'shortcut icon', href: '/favicon.ico' },
+      ],
+      meta: [
+        { name: 'description', content: process.env.SITE_DESC },
+        { name: 'theme-color', content: '#000000' },
+
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: process.env.SITE_NAME },
+        { name: 'twitter:description', content: process.env.SITE_DESC },
+        { name: 'twitter:image', content: process.env.SITE_IMG },
+
+        { property: 'og:title', content: process.env.SITE_NAME },
+        { property: 'og:description', content: process.env.SITE_DESC },
+        { property: 'og:url', content: process.env.SITE_DESC },
+        { property: 'og:image', content: process.env.SITE_IMG },
+        { property: 'og:image:type', content: 'image/jpeg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'en' },
+        { property: 'og:locale:alternate', content: 'zh_Hant' },
+
+        // { name: 'google-site-verification', content: '5UJ8VLRDcavzYwC8vUH5A6ThrTitSIFeI16JkSoXDa4' },
+      ],
+    },
+  },
+
+  css: [
+    '@/assets/css/main.css',
+  ],
+
+  colorMode: {
+    preference: 'light',
+  },
+
+  experimental: {
+    viewTransition: true,
+  },
+
+  compatibilityDate: '2025-07-15',
+
+  vite: {
+    plugins: [
+      tailwindcss(),
+    ],
+  },
+
+  eslint: {
+    config: {
+      standalone: false,
+      nuxt: {
+        sortConfigKeys: true,
+      },
+    },
+  },
+
+  fonts: {
+    defaults: {
+      weights: [300, 400, 500, 600, 700],
+      styles: ['normal', 'italic'],
+    },
+    priority: ['fontsource', 'bunny', 'google'],
+    families: [
+      { name: 'Metropolis' },
+      { name: 'Fira Code' },
+      { name: 'Newsreader' },
+    ],
+  },
+
+  i18n: {
+    restructureDir: 'app/i18n',
+    strategy: 'prefix_and_default',
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', name: 'English', file: 'en.json', language: 'en' },
+      { code: 'zh', name: '繁體中文', file: 'zh.json', language: 'zh-Hant' },
+      // { code: 'ja', name: '日本語', file: 'ja.json', language: 'ja' },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+    },
+    baseUrl: process.env.SITE_URL,
+  },
+
+  primevue,
+})
