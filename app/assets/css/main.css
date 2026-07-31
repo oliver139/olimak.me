@@ -51,8 +51,8 @@
   }
 
   :root {
-    --ui-primary: light-dark(var(--ui-color-primary-800), var(--color-primary-200));
-    --ui-text: light-dark(var(--ui-color-neutral-800), var(--color-neutral-200));
+    --ui-primary: light-dark(var(--color-primary-800), var(--color-primary-200));
+    --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
   }
   
   /* .dark {
