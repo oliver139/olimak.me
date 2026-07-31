@@ -1,8 +1,11 @@
 <template>
   <div>
-    <Button label="Verify" severity="success" class="pt-5" />
+    <!-- <Button label="Verify" severity="success" class="pt-5" /> -->
     <ThemeToggler />
-    <p>{{ $colorMode }}</p>
+    <UButton color="primary">
+      Special Action
+    </UButton>
+    <p class="bg-yellow-500">{{ $colorMode }}</p>
   </div>
 </template>
 

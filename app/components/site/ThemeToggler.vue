@@ -1,17 +1,16 @@
 <template>
-  <Button
-    type="button"
+  <UButton
+    color="primary"
     class="
-      inline-flex size-10 items-center justify-center rounded-none
-      duration-200
-      hover:bg-surface-800 hover:text-surface-50
+      size-10 items-center justify-center rounded-none p-0
+      font-serif
     "
-    variant="text"
+    icon="i-bx-moon"
     :aria-label="$colorMode.preference === 'dark' ? $t('app.theme.switch.light') : $t('app.theme.switch.dark')"
     @click="toggleDark"
   >
     <!-- Icons container with transition -->
-    <div class="relative z-10 flex items-center justify-center">
+    <!-- <div class="relative z-10 flex items-center justify-center">
       <div
         v-if="$colorMode.value === 'dark'"
         key="dark"
@@ -26,8 +25,8 @@
       >
         <Icon name="bx:sun" class="size-6" />
       </div>
-    </div>
-  </Button>
+    </div> -->
+  </UButton>
 </template>
 
 <script setup lang="ts">

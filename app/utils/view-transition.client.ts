@@ -1,4 +1,6 @@
 export function toggleDark(event: MouseEvent) {
+  console.log(`🚀 ~ view-transition.client.ts:2 ~ toggleDark ~ event:`, event)
+
   const colorMode = useColorMode()
   const { width: windowW, height: windowH } = useWindowSize()
 
@@ -12,6 +14,7 @@ export function toggleDark(event: MouseEvent) {
   }
 
   const rect = (event.target as HTMLElement).getBoundingClientRect()
+  console.log(`🚀 ~ view-transition.client.ts:19 ~ toggleDark ~ rect:`, rect)
   const x = (rect.right + rect.left) / 2
   const y = (rect.top + rect.bottom) / 2
   const rectEnlarge = [

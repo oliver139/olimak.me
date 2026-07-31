@@ -1,22 +1,24 @@
 <template>
-  <NuxtRouteAnnouncer />
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <UApp :locale="locales[localeProperties.nuxtUiCode as 'en' | 'zh_tw']">
+    <NuxtRouteAnnouncer />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UApp>
 </template>
 
 <script setup lang="ts">
-const head = useLocaleHead()
+import * as locales from '@nuxt/ui/locale'
+
+const { localeProperties } = useI18n()
+
+const i18nHead = useLocaleHead()
 
 useHead({
-  htmlAttrs: head.value.htmlAttrs,
+  htmlAttrs: i18nHead.value.htmlAttrs,
   title: 'asd',
   titleTemplate: '%s | Oliver Mak',
-  link: [
-    ...head.value.link.map(l => ({ id: l.key, rel: l.rel, href: l.href, hreflang: l.hreflang })),
-  ],
-  meta: [
-    ...head.value.meta.map(m => ({ id: m.key, property: m.property, content: m.content })),
-  ],
+  link: i18nHead.value.link || [],
+  meta: i18nHead.value.meta || [],
 })
 </script>

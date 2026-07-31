@@ -1,9 +1,35 @@
-@layer theme, base, primevue, components, utilities;
-@config "../../../tailwind.config.ts";
-
+/* @layer theme, base, components, utilities; */
 @import "tailwindcss";
-@import "tailwindcss-primeui";
-@custom-variant dark (&:where(.dark, .dark *));
+@import "@nuxt/ui";
+
+@import "./tw-module/box.css";
+@import "./tw-module/layout.css";
+@import "./tw-module/position.css";
+@import "./tw-module/variant.css";
+
+@theme {
+  /* Colors */
+  --color-white: var(--color-zinc-200);
+  --color-black: var(--color-zinc-800);
+
+  /* Fonts */
+  --font-sans: "Metropolis", var(--font-sans);
+  --font-serif: "Newsreader", var(--font-serif);
+  --font-mono: "Fira Code", var(--font-mono);
+
+  /* Screens / Breakpoints */
+  --breakpoint-sssm: 480px;
+  --breakpoint-ssm: 576px;
+
+  /* Transition Defaults */
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: ease;
+
+  /* Custom Transition Properties */
+  --transition-property-font: color, font-size, font-weight, text-align;
+  --transition-property-opacity: opacity, visibility;
+  --transition-property-hidden-rows: opacity, visibility, grid-template-rows;
+}
 
 @layer base {
   ::view-transition-old(root),
@@ -24,7 +50,13 @@
     @apply z-[1]
   }
 
-  html {
-    @apply bg-surface-50;
+  :root {
+    --ui-primary: light-dark(var(--ui-color-primary-800), var(--color-primary-200));
+    --ui-text: light-dark(var(--ui-color-neutral-800), var(--color-neutral-200));
   }
+  
+  /* .dark {
+    --ui-bg: var(--color-zinc-950);
+    --ui-primary: var(--color-primary-100);
+  } */
 }

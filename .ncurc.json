@@ -1,8 +1,0 @@
-{
-  "format": "group",
-  "upgrade": true,
-  "interactive": true,
-  "reject": [
-    "pnpm"
-  ]
-}

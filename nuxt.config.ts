@@ -1,34 +1,26 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
-import primevue from './app/config/prime'
 
 export default defineNuxtConfig({
   modules: [
-    '@primevue/nuxt-module',
     '@nuxt/eslint',
+    '@nuxt/fonts',
+    '@nuxt/icon',
     '@nuxt/image',
+    '@nuxt/ui',
+    '@nuxtjs/color-mode',
     '@nuxtjs/i18n',
     '@pinia/nuxt',
     '@vueuse/nuxt',
-    '@nuxt/fonts',
-    '@nuxtjs/color-mode',
-    '@nuxt/icon',
   ],
 
-  imports: {
-    imports: [
-      {
-        name: 'useColorMode',
-        from: '@nuxtjs/color-mode',
-      },
-      {
-        name: 'useColorMode',
-        as: 'useVueUseColorMode',
-        from: '@vueuse/core',
-      },
-    ],
-  },
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
+  ],
 
   devtools: { enabled: true },
 
@@ -111,9 +103,10 @@ export default defineNuxtConfig({
     restructureDir: 'app/i18n',
     strategy: 'prefix_and_default',
     defaultLocale: 'en',
+
     locales: [
-      { code: 'en', name: 'English', file: 'en.json', language: 'en' },
-      { code: 'zh', name: '繁體中文', file: 'zh.json', language: 'zh-Hant' },
+      { code: 'en', name: 'English', file: 'en.json', language: 'en', nuxtUiCode: 'en' },
+      { code: 'zh', name: '繁體中文', file: 'zh.json', language: 'zh-Hant', nuxtUiCode: 'zh_tw' },
       // { code: 'ja', name: '日本語', file: 'ja.json', language: 'ja' },
     ],
     detectBrowserLanguage: {
@@ -123,6 +116,4 @@ export default defineNuxtConfig({
     },
     baseUrl: process.env.SITE_URL,
   },
-
-  primevue,
 })
