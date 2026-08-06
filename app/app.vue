@@ -1,9 +1,16 @@
 <template>
-  <UApp :locale="locales[localeProperties.nuxtUiCode as 'en' | 'zh_tw']">
-    <NuxtRouteAnnouncer />
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
+  <UApp :locale="locales[localeProperties.nuxtUiCode as keyof typeof locales]">
+    <UHeader />
+
+    <UMain>
+      <NuxtRouteAnnouncer />
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
+    </UMain>
+
+    <UFooter />
+
     <SiteBackground />
   </UApp>
 </template>

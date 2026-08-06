@@ -1,10 +1,10 @@
 <template>
-  <div class="pointer-events-none fixed inset-0 -left-3 -z-1" />
+  <div id="site-bg" class="pointer-events-none fixed inset-0 -left-3 -z-1" />
 </template>
 
 <style scoped>
 @supports (mask-image: linear-gradient(#000, #fff)) or (-webkit-mask-image: linear-gradient(#000, #fff)) {
-  div {
+  #site-bg {
     background-image:
       linear-gradient(to right, light-dark(var(--color-neutral-300), var(--color-neutral-600)) 1px, transparent 1px),
       linear-gradient(to bottom, light-dark(var(--color-neutral-300), var(--color-neutral-600)) 1px, transparent 1px);

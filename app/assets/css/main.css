@@ -13,9 +13,9 @@
   --color-black: var(--color-zinc-800);
 
   /* Fonts */
-  --font-sans: "Metropolis", var(--font-sans);
-  --font-serif: "Newsreader", var(--font-serif);
-  --font-mono: "Fira Code", var(--font-mono);
+  --font-sans: "Metropolis", sans-serif;
+  --font-serif: "Newsreader", serif;
+  --font-mono: "Fira Code", monospace;
 
   /* Screens / Breakpoints */
   --breakpoint-sssm: 480px;
