@@ -6,6 +6,7 @@
       Special Action
     </UButton>
     <p class="bg-yellow-500">{{ $colorMode }}</p>
+    <div>{{ $colorMode.value }}</div>
   </div>
 </template>
 

@@ -49,14 +49,15 @@
   .dark::view-transition-new(root) {
     @apply z-[1]
   }
-
-  :root {
-    --ui-primary: light-dark(var(--color-primary-800), var(--color-primary-200));
-    --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
-  }
   
   /* .dark {
     --ui-bg: var(--color-zinc-950);
     --ui-primary: var(--color-primary-100);
   } */
 }
+
+  :root {
+    --ui-primary: light-dark(var(--color-primary-800), var(--color-primary-200));
+    --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+    --ui-header-height: auto;
+  }

@@ -6,12 +6,17 @@
         "dark": "dark mode"
       },
       "switch": {
+        "theme": "Switch theme",
         "light": "Switch to @:app.theme.name.light",
         "dark": "Switch to @:app.theme.name.dark"
       }
     }
   },
   "site": {
+    "logoText": "Oliver's personal site",
     "title": "Hello, This is Oliver Mak"
+  },
+  "nav": {
+    "home": "Home"
   }
 }

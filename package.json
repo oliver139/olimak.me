@@ -2,7 +2,7 @@
   "name": "oliver-personal-site",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@11.20.0",
+  "packageManager": "pnpm@11.21.0",
   "author": "Oliver Mak <oliver139.working@gmail.com> (https://github.com/oliver139)",
   "license": "MIT",
   "engines": {
@@ -21,7 +21,7 @@
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "11.20.0",
+      "version": "11.21.0",
       "onFail": "download"
     }
   },
@@ -36,6 +36,7 @@
     "lint:inspect": "eslint --inspect-config"
   },
   "dependencies": {
+    "@nuxt/content": "^3.15.2",
     "@nuxt/fonts": "0.14.0",
     "@nuxt/icon": "2.3.1",
     "@nuxt/image": "2.0.0",
@@ -43,6 +44,7 @@
     "@nuxtjs/color-mode": "4.0.1",
     "@nuxtjs/i18n": "10.5.0",
     "@pinia/nuxt": "1.0.1",
+    "better-sqlite3": "^13.0.3",
     "nuxt": "^4.5.1",
     "pinia": "^4.0.2",
     "vue": "^3.5.40",
@@ -52,6 +54,7 @@
     "@antfu/eslint-config": "^9.2.0",
     "@iconify-json/bx": "^1.2.3",
     "@iconify-json/lucide": "^1.2.121",
+    "@iconify-json/ri": "^1.2.10",
     "@nuxt/eslint": "1.16.0",
     "@oliver139/eslint-config": "^7.5.4",
     "@tailwindcss/vite": "^4.3.3",

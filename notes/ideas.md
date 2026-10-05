@@ -24,3 +24,17 @@ https://patterncraft.fun/
 - Inter
 - Noto Sans Traditional Chinese
 - system-ui, sans-serif
+
+## Intro
+This is Oliver
+Yes, I do and I love frontend
+
+## Footprint
+Exploration Footprint
+
+## Find me here
+Square buttons
+
+## Blog
+- 心路歷程
+- working on
