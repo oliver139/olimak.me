@@ -4,7 +4,14 @@ export default defineConfig({
   format: 'group',
   upgrade: true,
   interactive: true,
-  cooldown: 7,
+  cooldown: (name) => {
+    const prefixes = [
+      '@oliver139/',
+      '@iconify-json/',
+    ]
+
+    return prefixes.some(prefix => name.startsWith(prefix)) ? 0 : 7
+  },
   reject: [
     'pnpm',
   ],

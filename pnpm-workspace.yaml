@@ -7,6 +7,8 @@ allowBuilds:
   vue-demi: true
 minimumReleaseAgeExclude:
   - '@oliver139/*'
+  - '@iconify-json/lucide@1.2.149'
+  - seroval@1.7.3
 shellEmulator: true
 
 trustPolicy: no-downgrade

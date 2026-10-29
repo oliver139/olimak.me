@@ -8,6 +8,7 @@ export default defineConfig({
   force: true,
   write: true,
   ignoreOtherWorkspaces: true,
+  maturityPeriod: 7,
   depFields: {
     overrides: false,
   },
