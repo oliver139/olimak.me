@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import type { Arrayable } from '@vueuse/core'
+
+defineProps<{
+  show: boolean
+  contentClass?: Arrayable<string | Record<string, string>>
+}>()
+</script>
+
 <template>
   <div
     class="hidden-row"
@@ -11,15 +20,6 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import type { Arrayable } from '@vueuse/core'
-
-defineProps<{
-  show: boolean
-  contentClass?: Arrayable<string | Record<string, string>>
-}>()
-</script>
 
 <style lang="postcss" scoped>
 .hidden-row {

@@ -1,3 +1,6 @@
+<script setup lang="ts">
+</script>
+
 <template>
   <div>
     <!-- <Button label="Verify" severity="success" class="pt-5" /> -->
@@ -9,9 +12,6 @@
     <div>{{ $colorMode.value }}</div>
   </div>
 </template>
-
-<script setup lang="ts">
-</script>
 
 <style scoped>
 

@@ -6,4 +6,7 @@ export default withNuxt(antfu(...oli({
   tailwind: {
     entryPoint: './app/assets/css/main.css',
   },
+  vue: {
+    blockOrder: 'sf',
+  },
 })))

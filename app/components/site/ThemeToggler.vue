@@ -1,3 +1,6 @@
+<script setup lang="ts">
+</script>
+
 <template>
   <UButton
     color="primary"
@@ -13,9 +16,6 @@
     </template>
   </UButton>
 </template>
-
-<script setup lang="ts">
-</script>
 
 <style scoped>
 </style>

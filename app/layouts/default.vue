@@ -1,4 +1,8 @@
 <!-- eslint-disable vue/no-multiple-template-root -->
+<script setup lang="ts">
+
+</script>
+
 <template>
   <div>
     <SiteHeader />
@@ -8,10 +12,6 @@
     <SiteFooter />
   </div>
 </template>
-
-<script setup lang="ts">
-
-</script>
 
 <style lang="postcss" scoped>
 

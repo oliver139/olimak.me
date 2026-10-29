@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import * as locales from '@nuxt/ui/locale'
+
+const { localeProperties } = useI18n()
+
+const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
+  inheritAttrs: false,
+})
+
+const menuItems = ref([
+  { label: 'site.menu.home', to: '#' },
+  { label: 'site.menu.intro', to: '#' },
+  { label: 'site.menu.coffee', to: '#' },
+  { label: 'site.menu.japan', to: '#' },
+  { label: 'site.menu.blog', to: '#' },
+])
+
+const i18nHead = useLocaleHead()
+
+useHead({
+  htmlAttrs: i18nHead.value.htmlAttrs,
+  title: $t('nav.home'),
+  titleTemplate: '%s | Oliver Mak',
+  link: i18nHead.value.link || [],
+  meta: i18nHead.value.meta || [],
+})
+</script>
+
 <template>
   <UApp :locale="locales[localeProperties.nuxtUiCode as keyof typeof locales]">
     <DefineMenu v-slot="{ mobile }">
@@ -42,31 +70,3 @@
     <SiteBackground />
   </UApp>
 </template>
-
-<script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
-
-const { localeProperties } = useI18n()
-
-const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
-  inheritAttrs: false,
-})
-
-const menuItems = ref([
-  { label: 'site.menu.home', to: '#' },
-  { label: 'site.menu.intro', to: '#' },
-  { label: 'site.menu.coffee', to: '#' },
-  { label: 'site.menu.japan', to: '#' },
-  { label: 'site.menu.blog', to: '#' },
-])
-
-const i18nHead = useLocaleHead()
-
-useHead({
-  htmlAttrs: i18nHead.value.htmlAttrs,
-  title: $t('nav.home'),
-  titleTemplate: '%s | Oliver Mak',
-  link: i18nHead.value.link || [],
-  meta: i18nHead.value.meta || [],
-})
-</script>
