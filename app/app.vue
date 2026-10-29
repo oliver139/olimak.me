@@ -1,5 +1,15 @@
 <template>
   <UApp :locale="locales[localeProperties.nuxtUiCode as keyof typeof locales]">
+    <DefineMenu v-slot="{ mobile }">
+      <ul :class="mobile ? 'flex flex-col gap-4 p-4' : 'hidden gap-6 px-2 lg:flex'">
+        <li v-for="item in menuItems" :key="item.label">
+          <NuxtLinkLocale :to="item.to" :class="{ 'block py-2': mobile }">
+            {{ $t(item.label) }}
+          </NuxtLinkLocale>
+        </li>
+      </ul>
+    </DefineMenu>
+
     <UHeader
       :title="$t('site.logoText')"
       mode="slideover"
@@ -12,10 +22,11 @@
         <SiteLogo class="w-9" />
       </template>
       <template #right>
+        <ReuseMenu :mobile="false" />
         <ThemeToggler />
       </template>
       <template #content>
-        asd
+        <ReuseMenu :mobile="true" />
       </template>
     </UHeader>
 
@@ -36,6 +47,18 @@
 import * as locales from '@nuxt/ui/locale'
 
 const { localeProperties } = useI18n()
+
+const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
+  inheritAttrs: false,
+})
+
+const menuItems = ref([
+  { label: 'site.menu.home', to: '#' },
+  { label: 'site.menu.intro', to: '#' },
+  { label: 'site.menu.coffee', to: '#' },
+  { label: 'site.menu.japan', to: '#' },
+  { label: 'site.menu.blog', to: '#' },
+])
 
 const i18nHead = useLocaleHead()
 
