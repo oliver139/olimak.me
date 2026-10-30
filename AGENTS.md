@@ -99,11 +99,12 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 ## Validation and scope
 
 - Review the relevant files and current Git diff before editing. Keep changes focused on the request and preserve unrelated work.
-- Run `pnpm lint` for code changes. For changes that affect the application or build configuration, also run `pnpm build` when the environment permits.
+- Run `pnpm lint` after completing each task, including documentation-only tasks. Linting is the only required routine validation; do not run a build after each task.
+- Run `pnpm build` only before executing `git push`, and push only if the build succeeds. If the build fails or cannot run, report the blocker and do not push.
 - After lint configuration or dependency changes, use `pnpm exec eslint . --no-cache` when an uncached lint pass is needed. If dependencies are unavailable, report the blocked check instead of treating an attempted install as validation.
 - There is currently no test suite, test script, or dedicated typecheck script. Do not claim that tests or typechecking passed based on lint/build alone. If a task needs automated tests, establish the tooling explicitly and use Vitest and Vue Test Utils for unit/component coverage.
-- For UI changes, check the affected view at mobile and desktop widths, in both themes and active locales. Check keyboard interaction, reduced motion for animations, and browser/hydration errors.
-- For documentation-only changes, check accuracy against the repository and review the diff; an application build is unnecessary.
+- Perform additional tests or UI checks when explicitly requested; they are not required after every task.
+- For documentation-only changes, check accuracy against the repository, review the diff, and run `pnpm lint`; defer the build check until before `git push`.
 - Do not edit generated `.nuxt/`, `.output/`, `.data/`, or `node_modules/` files. Change source/configuration and regenerate through Nuxt when needed.
 - Keep dependency upgrades, placeholder cleanup, and unrelated refactors outside the task unless requested. Preserve the existing license files and asset attribution.
 - Summarize what changed and what was checked. State any failed or skipped checks and relevant blockers accurately.
