@@ -2,14 +2,15 @@
 
 ## Project context
 
-This is Oliver Mak's personal website, built with Nuxt 4, Vue 3, and TypeScript. It is still being developed: the home page and several site components contain placeholders. `notes/ideas.md` records possible future sections; treat those notes as ideas, not requirements to implement automatically.
+This is Oliver Mak's personal website, built with Nuxt 4, Vue 3, and TypeScript. It is still in development. `notes/ideas.md` records possible future sections; treat those notes as ideas, not requirements to implement automatically.
 
-Use the installed dependencies and configuration as the source of truth:
+Use `package.json`, `pnpm-lock.yaml`, and the repository configuration as the source of truth. The current stack is Nuxt 4, Vue 3, Nuxt UI 4, Tailwind CSS 4, Pinia 4, VueUse 15, and TypeScript 6. Read exact versions from the manifest rather than assuming a global skill targets the same release.
+
+Enabled integrations:
 
 - Nuxt UI (`@nuxt/ui`, `U*` components) and Tailwind CSS 4 provide the UI system.
 - Nuxt modules provide localization, color mode, fonts, icons, images, Pinia, and VueUse.
-- `@nuxt/content` is installed but commented out in `nuxt.config.ts`; there is no active content pipeline.
-- PrimeVue, VitePress, tsdown, and Vitest are not configured. Available skills for those tools do not imply that this project uses them.
+- `@nuxt/content` is installed but commented out in `nuxt.config.ts`, as it is planned for creating a blog section in the later stage of development only.
 
 ## Repository map
 
@@ -26,13 +27,13 @@ Use the installed dependencies and configuration as the source of truth:
 | `app/i18n/` | Vue I18n configuration and locale JSON files |
 | `public/` | Static assets served at root URLs, including favicons and the social image |
 | `nuxt.config.ts` | Modules, fonts, localization, metadata, and Vite integration |
-| `eslint.config.mts` | Nuxt + Antfu + Oliver's ESLint configuration |
+| `eslint.config.mts` | Nuxt + Antfu + Oliver's ESLint configuration, with script-first Vue blocks |
 
 Add reusable composables under `app/composables/` and Pinia stores under `app/stores/` when needed. There are currently no server routes; new Nitro endpoints belong in root-level `server/api/`.
 
 ## Setup and commands
 
-Use **pnpm only**. Follow the Node and pnpm versions declared in `package.json`, including its runtime configuration. Preserve `pnpm-workspace.yaml` dependency trust and build policies.
+Use **pnpm only**. Follow the Node and pnpm versions declared in `package.json`, including its runtime configuration. Put pnpm project settings in `pnpm-workspace.yaml`. Preserve its `allowBuilds`, dependency trust policies, release-age exceptions, and package permissions; do not relax them to make an install pass.
 
 Run commands from the repository root:
 
@@ -42,21 +43,32 @@ Run commands from the repository root:
 | `pnpm dev` | Start the development server |
 | `pnpm lint` | Run ESLint with its cache |
 | `pnpm lint:fix` | Apply ESLint fixes; review the resulting diff |
+| `pnpm lint:inspect` | Inspect the composed ESLint configuration interactively |
 | `pnpm build` | Build for production |
 | `pnpm generate` | Generate a prerendered site when the task requires static output |
 | `pnpm preview` | Preview production output after building |
 
 Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside intentional dependency changes. Dependency updater configurations can write changes; do not run them as routine validation.
 
+## Planning and approval
+
+- When requested to create a new function or component, start by presenting a plan covering the intended behavior, affected files, interfaces, and validation.
+- Wait for the user's explicit agreement on the plan before starting implementation. A request to create a new function or component is not approval of an implementation plan.
+- Revisions to existing functions or components do not require this planning approval unless the user requests it.
+
 ## Vue, Nuxt, and TypeScript
 
 - Use the Composition API with `<script setup lang="ts">`. No Options API or explicit `any`; use concrete types or narrow `unknown`.
-- Follow the repository's ESLint configuration. SFC block order here is **template → script → style**. Use two-space indentation, single quotes in scripts, and no semicolons as in existing code. ESLint handles formatting; do not introduce Prettier.
+- Follow `eslint.config.mts`, which composes the generated Nuxt config with Antfu and `@oliver139/eslint-config`. Its `vue.blockOrder: 'sf'` setting requires **script → template → style**. Still include the blocks when adding components even the content is empty.
+- Use two-space indentation, single quotes in scripts, and no semicolons as in existing code. ESLint handles formatting; do not introduce Prettier. The VS Code settings mute some diagnostics in the editor but do not disable CLI rules.
+- When a lint convention is unclear, inspect the resolved rule with `pnpm exec eslint --print-config <file>` after dependencies and Nuxt-generated config are available. Do not change lint rules or add broad suppressions to accommodate new code.
 - Use Nuxt auto-imports for Vue APIs, standard Nuxt composables, components, and available VueUse utilities. Explicitly import external types and exports that are not auto-imported.
 - Component auto-imports use `pathPrefix: false`: `app/components/site/SiteLogo.vue` is `<SiteLogo />`. Keep component names unique across folders.
 - Define props and emits with explicit TypeScript interfaces. Keep props immutable and use events for child-to-parent updates.
-- Keep components focused. Extract reusable UI into components and reused stateful logic into composables; avoid unnecessary abstractions for small presentational sections.
-- Use local `ref`/`computed` for component state and Pinia for shared application state. Use Nuxt `useState` for small SSR-hydrated shared values when appropriate. Never share request-specific state through module-level mutable refs.
+- Keep components focused. Extract substantial, separable UI or stateful workflows when a boundary hides useful complexity, even for a single consumer. Keep small cohesive behavior local; avoid abstractions that only forward props and events.
+- Default to `shallowRef` for local reactive state. Use `ref` only when deep reactivity is genuinely required, such as tracking nested object or array mutations. With `shallowRef`, replace `.value` when updates must trigger reactivity. Use `computed` for derived values.
+- Avoid `reactive`; use `shallowRef`, or `ref` when deep reactivity is required.
+- Use Pinia for shared application state. Use Nuxt `useState` for small SSR-hydrated shared values when appropriate. Never share request-specific state through module-level mutable refs.
 - Prefer existing VueUse composables for browser APIs and reactive utilities. Keep composables in valid setup/Nuxt contexts and ensure listeners and effects are cleaned up.
 - Preserve SSR and hydration safety. Guard browser-only access to `window` and `document`; check call sites rather than assuming a filename suffix alone makes utility code safe.
 - Feature-detect view transitions and preserve the theme toggle's fallback and reduced-motion behavior. Avoid adding debug logging to production interactions.
@@ -64,6 +76,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 ## UI and accessibility
 
 - Reuse Nuxt UI components and customize them through supported props, slots, `ui` overrides, and `app/app.config.ts`. Do not add a second component library for an existing capability.
+- Preserve the root `UApp` provider. Prefer Nuxt UI semantic colors such as `text-default`, `bg-elevated`, and `border-muted` in new UI. Check the installed component types and generated `.nuxt/ui/` themes for valid slots and variants; generated files are reference material only.
 - Follow Tailwind 4's CSS-first setup. Reuse the tokens and custom utilities in `app/assets/css/`; do not introduce a Tailwind 3 configuration or duplicate token system.
 - Preserve the zinc-based palette and the Metropolis, Newsreader, and Fira Code font roles unless a design change is requested. Note that `--color-white` and `--color-black` are intentionally remapped to zinc shades.
 - Support light and dark modes, mobile and desktop layouts, keyboard navigation, visible focus, and reduced motion. Give icon-only controls localized accessible names and decorative icons appropriate hidden semantics.
@@ -72,7 +85,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 
 ## Localization and metadata
 
-- Active locales are English (`en`, default) and Traditional Chinese (`zh`, language `zh-Hant`). Japanese JSON exists, but its locale is disabled in the Nuxt configuration.
+- Active locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`, language `ja`).
 - Put user-facing text, including accessible labels, in `app/i18n/locales/`. Add matching keys for active locales when introducing copy; do not rely on silent English fallback to hide missing translations.
 - Use `NuxtLinkLocale` or the configured locale-aware routing helpers for internal links. Preserve the `prefix_and_default` strategy unless routing changes are requested.
 - Keep `UApp`'s Nuxt UI locale synchronized with the active i18n locale and preserve `useLocaleHead()` metadata when changing the shell.
@@ -83,6 +96,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 
 - Review the relevant files and current Git diff before editing. Keep changes focused on the request and preserve unrelated work.
 - Run `pnpm lint` for code changes. For changes that affect the application or build configuration, also run `pnpm build` when the environment permits.
+- After lint configuration or dependency changes, use `pnpm exec eslint . --no-cache` when an uncached lint pass is needed. If dependencies are unavailable, report the blocked check instead of treating an attempted install as validation.
 - There is currently no test suite, test script, or dedicated typecheck script. Do not claim that tests or typechecking passed based on lint/build alone. If a task needs automated tests, establish the tooling explicitly and use Vitest and Vue Test Utils for unit/component coverage.
 - For UI changes, check the affected view at mobile and desktop widths, in both themes and active locales. Check keyboard interaction, reduced motion for animations, and browser/hydration errors.
 - For documentation-only changes, check accuracy against the repository and review the diff; an application build is unnecessary.
@@ -90,8 +104,28 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 - Keep dependency upgrades, placeholder cleanup, and unrelated refactors outside the task unless requested. Preserve the existing license files and asset attribution.
 - Summarize what changed and what was checked. State any failed or skipped checks and relevant blockers accurately.
 
-## Local skills
+## Skills
 
-Project skills live in `.agents/skills/<name>/SKILL.md`. Read the relevant skill and required references before working in its area. Always use `vue-best-practices` for Vue work; use `nuxt`, `vue`, `pnpm`, `pinia`, `vueuse-functions`, `tailwind-design-system`, and routing/testing skills as applicable.
+Skills are installed globally, not vendored in this repository. Discover them from the current agent session and read the relevant `SKILL.md` and required references. Do not assume `.agents/skills/` exists or hard-code a developer's absolute home directory. The retained `skills-lock.json` records the former local setup; it is not an inventory of available global skills.
 
-Use skills for tools actually involved in the task. Do not install or activate a framework just because a skill exists. If a generic skill differs from this guide's project-specific conventions (such as SFC block order), follow this guide and the repository configuration. Keep this file aligned with intentional architecture and workflow changes.
+Use these skills when available and relevant:
+
+| Area | Skills |
+| --- | --- |
+| Vue components and reactivity | `vue-best-practices` (always for Vue work) |
+| Nuxt architecture and rendering | `nuxt` |
+| Components and theming | `nuxt-ui`; `reka-ui` only when working directly with its primitives |
+| Localization | `nuxt-i18n` |
+| Shared state | `vue-pinia-best-practices` |
+| Browser and reactive utilities | `vueuse-functions` |
+| Routing | `vue-router-best-practices`, within Nuxt's file-based routing |
+| Package management | `pnpm` |
+| Debugging | `vue-debug-guides` |
+| Unit/component tests | `vitest` and `vue-testing-best-practices`, when test tooling is established |
+| Build or server work | `vite` or `nitro`, matching the versions used by Nuxt |
+
+The global `nuxt` skill currently covers Nuxt 5. This project uses Nuxt 4: verify version-specific APIs against installed packages and generated types before applying newer Nuxt/Nitro defaults. Do not migrate framework majors as a side effect of following a skill.
+
+Other global skills are task-dependent. Use `nuxt-content` only for intentional content work; its module is currently disabled. A `nuxt-seo`, UnoCSS, or VitePress skill does not mean those modules/tools are configured here. Preserve the current metadata, Tailwind, and documentation setup unless the task calls for a change.
+
+Project-specific conventions in this guide and the repository configuration take precedence over generic skill examples. Missing optional global skills do not justify reinstalling local copies or adding dependencies automatically. Keep this file aligned with intentional architecture and workflow changes.

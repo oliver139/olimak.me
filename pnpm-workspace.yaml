@@ -9,9 +9,6 @@ minimumReleaseAgeExclude:
   - '@oliver139/*'
   - '@iconify-json/lucide@1.2.149'
   - seroval@1.7.3
-permissions:
-  taze:
-    skills: true
 shellEmulator: true
 
 trustPolicy: no-downgrade
