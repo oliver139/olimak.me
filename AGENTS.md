@@ -77,6 +77,8 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 
 ## UI and accessibility
 
+- Keep the design simple and restrained. Prioritize clear typography, spacing, and hierarchy; avoid ornate decoration, flashy effects, and unnecessary animation.
+- Aim for a black-and-white theme, using neutral grayscale shades for contrast and hierarchy in both light and dark modes. Logos may retain their original colors; avoid adding color accents elsewhere unless requested.
 - Reuse Nuxt UI components and customize them through supported props, slots, `ui` overrides, and `app/app.config.ts`. Do not add a second component library for an existing capability.
 - Preserve the root `UApp` provider. Prefer Nuxt UI semantic colors such as `text-default`, `bg-elevated`, and `border-muted` in new UI. Check the installed component types and generated `.nuxt/ui/` themes for valid slots and variants; generated files are reference material only.
 - Follow Tailwind 4's CSS-first setup. Reuse the tokens and custom utilities in `app/assets/css/`; do not introduce a Tailwind 3 configuration or duplicate token system.
