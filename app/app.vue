@@ -7,7 +7,7 @@ const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
   inheritAttrs: false,
 })
 
-const menuItems = ref([
+const menuItems = shallowRef([
   { label: 'site.menu.home', to: '#' },
   { label: 'site.menu.intro', to: '#' },
   { label: 'site.menu.coffee', to: '#' },
