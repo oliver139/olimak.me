@@ -14,13 +14,18 @@
   },
   "site": {
     "logoText": "Oliver's personal site",
-    "title": "Hello, This is Oliver Mak",
     "menu": {
       "home": "Home",
       "intro": "Intro",
       "coffee": "Coffee",
       "japan": "Unlock Japan",
       "blog": "Blog"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Hello, This is Oliver Mak",
+      "subtitle": "Coding is not about how to write, but how to think."
     }
   },
   "nav": {

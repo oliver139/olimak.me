@@ -19,10 +19,10 @@ export default defineAppConfig({
       slots: {
         root: 'border-none',
         container: 'max-w-none',
-        left: 'py-8',
-        center: 'py-8',
-        right: 'py-8',
       },
+    },
+    main: {
+      base: 'min-h-[calc(100dvh-var(--ui-header-height))]',
     },
   },
 })

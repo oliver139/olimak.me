@@ -59,5 +59,5 @@
   :root {
     --ui-primary: light-dark(var(--color-primary-800), var(--color-primary-200));
     --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
-    --ui-header-height: auto;
+    --ui-header-height: 7rem;
   }
