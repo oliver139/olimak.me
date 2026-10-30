@@ -1,10 +1,16 @@
 <script setup lang="ts">
+definePageMeta({
+  layout: {
+    name: 'default',
+    props: { padded: false },
+  },
+})
 </script>
 
 <template>
   <section
     class="
-      flex min-h-[calc(100dvh-var(--ui-header-height))] items-end px-4 py-12
+      flex flex-1 items-end px-4 py-12
       sm:px-6 sm:py-16
       lg:px-12 lg:py-20
     "

@@ -16,8 +16,8 @@
     "logoText": "Oliver's personal site",
     "menu": {
       "home": "Home",
-      "intro": "Intro",
-      "coffee": "Coffee",
+      "tools": "My Tools",
+      "recipes": "Recipes",
       "japan": "Unlock Japan",
       "blog": "Blog"
     }

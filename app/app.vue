@@ -8,11 +8,11 @@ const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
 })
 
 const menuItems = shallowRef([
-  { label: 'site.menu.home', to: '#' },
-  { label: 'site.menu.intro', to: '#' },
-  { label: 'site.menu.coffee', to: '#' },
-  { label: 'site.menu.japan', to: '#' },
-  { label: 'site.menu.blog', to: '#' },
+  { label: 'site.menu.home', to: '/' },
+  { label: 'site.menu.tools', to: '/tools' },
+  { label: 'site.menu.recipes', to: '/recipes' },
+  { label: 'site.menu.japan', to: '/unlock-japan' },
+  { label: 'site.menu.blog', to: '/blog' },
 ])
 
 const i18nHead = useLocaleHead()
