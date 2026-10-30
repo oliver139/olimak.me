@@ -61,6 +61,8 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 - Use the Composition API with `<script setup lang="ts">`. No Options API or explicit `any`; use concrete types or narrow `unknown`.
 - Follow `eslint.config.mts`, which composes the generated Nuxt config with Antfu and `@oliver139/eslint-config`. Its `vue.blockOrder: 'sf'` setting requires **script → template → style**. Still include the blocks when adding components even the content is empty.
 - Use two-space indentation, single quotes in scripts, and no semicolons as in existing code. ESLint handles formatting; do not introduce Prettier. The VS Code settings mute some diagnostics in the editor but do not disable CLI rules.
+- Initially write all attributes of each HTML or Vue component opening tag on a single line. Let ESLint determine whether to split them across multiple lines afterwards.
+- Always place `aria-*` attributes last in the opening tag's attribute list, including bound forms such as `:aria-label`.
 - When a lint convention is unclear, inspect the resolved rule with `pnpm exec eslint --print-config <file>` after dependencies and Nuxt-generated config are available. Do not change lint rules or add broad suppressions to accommodate new code.
 - Use Nuxt auto-imports for Vue APIs, standard Nuxt composables, components, and available VueUse utilities. Explicitly import external types and exports that are not auto-imported.
 - Component auto-imports use `pathPrefix: false`: `app/components/site/SiteLogo.vue` is `<SiteLogo />`. Keep component names unique across folders.
@@ -86,7 +88,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 ## Localization and metadata
 
 - Active locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`, language `ja`).
-- Put user-facing text, including accessible labels, in `app/i18n/locales/`. Add matching keys for active locales when introducing copy; do not rely on silent English fallback to hide missing translations.
+- Put user-facing text, including accessible labels, in `app/i18n/locales/`. During development, add new copy to English (`en.json`) first; Traditional Chinese and Japanese translations are deferred to a final translation pass. English fallback for new copy is intentional during this phase. Preserve existing translations and locale-aware behavior.
 - Use `NuxtLinkLocale` or the configured locale-aware routing helpers for internal links. Preserve the `prefix_and_default` strategy unless routing changes are requested.
 - Keep `UApp`'s Nuxt UI locale synchronized with the active i18n locale and preserve `useLocaleHead()` metadata when changing the shell.
 - Site metadata reads `SITE_NAME`, `SITE_DESC`, `SITE_IMG`, and `SITE_URL` from the environment in `nuxt.config.ts`. Keep descriptions, URLs, and image metadata semantically correct.
