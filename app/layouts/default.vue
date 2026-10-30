@@ -5,11 +5,11 @@
 
 <template>
   <div>
-    <SiteHeader />
+    <!-- <SiteHeader /> -->
     <main>
       <slot />
     </main>
-    <SiteFooter />
+    <!-- <SiteFooter /> -->
   </div>
 </template>
 

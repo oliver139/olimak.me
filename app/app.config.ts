@@ -18,10 +18,10 @@ export default defineAppConfig({
     header: {
       slots: {
         root: 'border-none',
-        container: 'max-w-none items-start',
-        left: 'py-7',
-        center: 'py-7',
-        right: 'py-7',
+        container: 'max-w-none',
+        left: 'py-8',
+        center: 'py-8',
+        right: 'py-8',
       },
     },
   },

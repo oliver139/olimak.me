@@ -65,7 +65,7 @@ useHead({
       </NuxtLayout>
     </UMain>
 
-    <UFooter />
+    <!-- <UFooter /> -->
 
     <SiteBackground />
   </UApp>
