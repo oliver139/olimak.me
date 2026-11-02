@@ -11,9 +11,9 @@ definePageMeta({
   <section
     class="
       flex flex-1 flex-col justify-between gap-8
-      px-4 py-12
-      sm:px-6 sm:py-16
-      lg:px-12 lg:py-20
+      p-4 pb-12
+      sm:p-6 sm:pb-16
+      lg:p-12 lg:pb-20
     "
     aria-labelledby="home-hero-title"
   >
