@@ -25,6 +25,16 @@
         >
           <rect width="100%" height="100%" fill="url(#site-bg-grid)" />
         </mask>
+        <filter
+          id="site-bg-wave-soften"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          filterUnits="userSpaceOnUse"
+        >
+          <feGaussianBlur stdDeviation="10" />
+        </filter>
       </defs>
       <rect width="100%" height="100%" fill="url(#site-bg-grid)" />
       <g mask="url(#site-bg-grid-mask)">
@@ -34,6 +44,7 @@
           cy="100%"
           r="0"
           fill="none"
+          filter="url(#site-bg-wave-soften)"
         />
       </g>
     </svg>
@@ -46,7 +57,11 @@
   --site-bg-fade: radial-gradient(ellipse 80% 80% at 0% 100%, #000 50%, transparent 90%);
   --site-bg-wave-color: light-dark(var(--color-neutral-500), var(--color-neutral-400));
   --site-bg-wave-width: 80px;
-  --site-bg-wave-duration: 8s;
+  /* Duration and interval are in seconds, without a unit suffix. */
+  --site-bg-wave-duration: 8;
+  --site-bg-wave-interval: 0;
+  --site-bg-wave-cycle: calc(var(--site-bg-wave-duration) + var(--site-bg-wave-interval));
+  --site-bg-wave-active-end: calc(var(--site-bg-wave-duration) / var(--site-bg-wave-cycle) * 100%);
   mask-image: var(--site-bg-fade);
   -webkit-mask-image: var(--site-bg-fade);
 }
@@ -59,24 +74,37 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .site-bg-wave {
-    animation: grid-arc-wave var(--site-bg-wave-duration) linear infinite;
+    /* Complete the wave during its duration, then hold it invisible for the interval. */
+    animation-name: grid-arc-wave, grid-arc-fade;
+    animation-duration: calc(var(--site-bg-wave-cycle) * 1s);
+    animation-timing-function:
+      linear(0, 1 var(--site-bg-wave-active-end), 1),
+      linear(
+        0,
+        0.8 calc(var(--site-bg-wave-active-end) * 0.12),
+        0.5 calc(var(--site-bg-wave-active-end) * 0.8),
+        0 var(--site-bg-wave-active-end),
+        0
+      );
+    animation-iteration-count: infinite;
   }
 }
 
 @keyframes grid-arc-wave {
   0% {
     r: 0px;
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.8;
-  }
-  80% {
-    opacity: 0.5;
   }
   100% {
     r: 150vmax;
+  }
+}
+
+@keyframes grid-arc-fade {
+  0% {
     opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 </style>
