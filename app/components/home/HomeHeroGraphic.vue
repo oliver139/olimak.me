@@ -31,15 +31,16 @@
 <style scoped>
 @media (prefers-reduced-motion: no-preference) {
   .layer {
-    animation: layer-flow 6s linear infinite;
+    --flow-duration: 5s;
+    animation: layer-flow var(--flow-duration) linear infinite;
   }
 
   .layer-middle {
-    animation-delay: -2s;
+    animation-delay: calc(var(--flow-duration) / -3);
   }
 
   .layer-bottom {
-    animation-delay: -5s;
+    animation-delay: calc(var(--flow-duration) * -5 / 6);
   }
 }
 
