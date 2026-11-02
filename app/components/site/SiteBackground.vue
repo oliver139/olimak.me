@@ -8,10 +8,10 @@
       focusable="false"
     >
       <defs>
-        <pattern id="site-bg-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <g stroke="var(--site-bg-line-color)" stroke-width="1.5" stroke-dasharray="0 5" stroke-linecap="round">
-            <line x1="1" y1="1" x2="21" y2="1" />
-            <line x1="1" y1="1" x2="1" y2="21" />
+        <pattern id="site-bg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <g stroke="var(--site-bg-line-color)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="butt">
+            <line x1="1" y1="1" x2="39" y2="1" />
+            <line x1="1" y1="1" x2="1" y2="39" />
           </g>
         </pattern>
       </defs>
@@ -22,7 +22,7 @@
 
 <style scoped>
 #site-bg {
-  --site-bg-line-color: light-dark(var(--color-neutral-300), var(--color-neutral-600));
+  --site-bg-line-color: light-dark(var(--color-neutral-300), var(--color-neutral-700));
   --site-bg-fade: radial-gradient(ellipse 80% 80% at 0% 100%, #000 50%, transparent 90%);
   mask-image: var(--site-bg-fade);
   -webkit-mask-image: var(--site-bg-fade);
