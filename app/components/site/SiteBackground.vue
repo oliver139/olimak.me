@@ -1,5 +1,5 @@
 <template>
-  <div id="site-bg" class="pointer-events-none fixed inset-0 -left-3 -z-1" />
+  <div id="site-bg" class="pointer-events-none fixed inset-0 -left-3 -z-1" aria-hidden="true" />
 </template>
 
 <style scoped>
