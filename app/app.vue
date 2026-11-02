@@ -2,6 +2,9 @@
 import * as locales from '@nuxt/ui/locale'
 
 const { localeProperties } = useI18n()
+const route = useRoute()
+const routeBaseName = useRouteBaseName()
+const isHomePage = computed(() => routeBaseName(route) === 'index')
 
 const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
   inheritAttrs: false,
@@ -67,6 +70,6 @@ useHead({
 
     <!-- <UFooter /> -->
 
-    <SiteBackground />
+    <SiteBackground :wave-active="isHomePage" />
   </UApp>
 </template>

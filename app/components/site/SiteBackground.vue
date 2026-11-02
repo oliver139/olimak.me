@@ -1,3 +1,31 @@
+<script setup lang="ts">
+interface Props {
+  waveActive?: boolean
+}
+
+const { waveActive = false } = defineProps<Props>()
+const preferredMotion = usePreferredReducedMotion()
+const isWaveRunning = shallowRef(false)
+
+// Start after hydration so browser preferences do not change the initial markup.
+onMounted(() => {
+  watch([() => waveActive, preferredMotion], ([active, motion]) => {
+    if (motion === 'reduce') {
+      isWaveRunning.value = false
+    } else if (active) {
+      isWaveRunning.value = true
+    }
+    // Otherwise, leave the current wave running until its cycle ends.
+  }, { immediate: true })
+})
+
+function onWaveIteration() {
+  if (!waveActive) {
+    isWaveRunning.value = false
+  }
+}
+</script>
+
 <template>
   <div id="site-bg" class="pointer-events-none fixed inset-0 -left-3 -z-1" aria-hidden="true">
     <svg
@@ -40,11 +68,13 @@
       <g mask="url(#site-bg-grid-mask)">
         <circle
           class="site-bg-wave"
+          :class="{ 'is-running': isWaveRunning }"
           cx="0"
           cy="100%"
           r="0"
           fill="none"
           filter="url(#site-bg-wave-soften)"
+          @animationiteration="onWaveIteration"
         />
       </g>
     </svg>
@@ -73,7 +103,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-bg-wave {
+  .site-bg-wave.is-running {
     /* Complete the wave during its duration, then hold it invisible for the interval. */
     animation-name: grid-arc-wave, grid-arc-fade;
     animation-duration: calc(var(--site-bg-wave-cycle) * 1s);
