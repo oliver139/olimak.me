@@ -20,7 +20,7 @@
       <g class="layer layer-middle" transform="translate(0 44)" opacity="0.6">
         <path d="m128 24 104 60-104 60-104-60Z" />
       </g>
-      <g class="layer layer-top" opacity="0.9">
+      <g opacity="0.9">
         <path d="m128 24 104 60-104 60-104-60Z" />
         <path d="m76 54 104 60M76 114l104-60" opacity="0.3333333333333333" />
       </g>
@@ -34,12 +34,8 @@
     animation: layer-flow 6s linear infinite;
   }
 
-  .layer-top {
-    animation-delay: -1s;
-  }
-
   .layer-middle {
-    animation-delay: -3s;
+    animation-delay: -2s;
   }
 
   .layer-bottom {
@@ -49,7 +45,7 @@
 
 @keyframes layer-flow {
   0% {
-    transform: translateY(-22px);
+    transform: translateY(0);
     opacity: 0;
   }
   16.666667% {
