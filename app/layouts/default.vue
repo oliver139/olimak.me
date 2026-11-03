@@ -10,13 +10,9 @@ const props = withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <div>
-    <!-- <SiteHeader /> -->
-    <main class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col" :class="{ 'p-4 sm:p-6 lg:p-12': props.padded }">
-      <slot />
-    </main>
-    <!-- <SiteFooter /> -->
-  </div>
+  <section class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col" :class="{ 'p-4 sm:p-6 lg:p-12': props.padded }">
+    <slot />
+  </section>
 </template>
 
 <style lang="postcss" scoped>

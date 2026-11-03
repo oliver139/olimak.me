@@ -8,7 +8,7 @@ definePageMeta({
 </script>
 
 <template>
-  <section
+  <div
     class="
       flex flex-1 flex-col justify-between gap-8
       p-4 pb-12
@@ -30,7 +30,7 @@ definePageMeta({
         {{ $t('home.hero.subtitle') }}
       </p>
     </div>
-  </section>
+  </div>
 </template>
 
 <style scoped>
