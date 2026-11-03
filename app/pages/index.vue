@@ -2,7 +2,6 @@
 definePageMeta({
   layout: {
     name: 'default',
-    props: { padded: false },
   },
 })
 </script>
@@ -11,9 +10,7 @@ definePageMeta({
   <div
     class="
       flex flex-1 flex-col justify-between gap-8
-      p-4 pb-12
-      sm:p-6 sm:pb-16
-      lg:p-12 lg:pb-20
+      lg:pb-8
     "
     aria-labelledby="home-hero-title"
   >
