@@ -61,3 +61,20 @@
     --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
     --ui-header-height: 7rem;
   }
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 300ms ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}
