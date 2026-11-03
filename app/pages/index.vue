@@ -10,7 +10,8 @@ definePageMeta({
   <div
     class="
       flex flex-1 flex-col justify-between gap-8
-      lg:pb-8
+      pb-8
+      lg:px-4
     "
     aria-labelledby="home-hero-title"
   >

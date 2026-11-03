@@ -7,7 +7,7 @@
     class="
       flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col p-4
       sm:p-6
-      lg:p-12
+      lg:p-12 lg:px-8
     "
   >
     <slot />
