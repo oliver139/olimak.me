@@ -68,7 +68,7 @@ export default defineNuxtConfig({
   },
 
   experimental: {
-    viewTransition: true,
+    viewTransition: false,
   },
 
   compatibilityDate: '2025-07-15',
