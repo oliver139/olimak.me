@@ -34,7 +34,7 @@ useHead({
     <DefineMenu v-slot="{ mobile }">
       <ul :class="mobile ? 'flex flex-col gap-4 p-4' : 'hidden gap-6 px-2 lg:flex'">
         <li v-for="item in menuItems" :key="item.label">
-          <NuxtLinkLocale :to="item.to" :class="{ 'block py-2': mobile }">
+          <NuxtLinkLocale :to="item.to" class="header-menu-link" active-class="is-active" :class="{ 'block py-2': mobile }">
             {{ $t(item.label) }}
           </NuxtLinkLocale>
         </li>
@@ -54,6 +54,15 @@ useHead({
       </template>
       <template #right>
         <ReuseMenu :mobile="false" />
+        <UButton
+          color="primary"
+          class="size-10 p-0"
+          variant="ghost"
+          icon="i-iconoir-github"
+          to="https://github.com/oliver139"
+          target="_blank"
+          :aria-label="$t('site.githubProfile')"
+        />
         <ThemeToggler />
       </template>
       <template #content>
@@ -73,3 +82,13 @@ useHead({
     <SiteBackground :wave-active="isHomePage" />
   </UApp>
 </template>
+
+<style scoped>
+.header-menu-link {
+  border-bottom: 1px solid transparent;
+}
+
+.header-menu-link.is-active {
+  border-bottom-color: currentColor;
+}
+</style>

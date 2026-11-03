@@ -14,6 +14,7 @@
   },
   "site": {
     "logoText": "Oliver's personal site",
+    "githubProfile": "GitHub profile (opens in a new tab)",
     "menu": {
       "home": "Home",
       "tools": "My Tools",
