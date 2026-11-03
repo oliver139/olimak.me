@@ -3,13 +3,15 @@ interface Props {
   waveActive?: boolean
 }
 
-const { waveActive = false } = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  waveActive: false,
+})
 const preferredMotion = usePreferredReducedMotion()
 const isWaveRunning = shallowRef(false)
 
 // Start after hydration so browser preferences do not change the initial markup.
 onMounted(() => {
-  watch([() => waveActive, preferredMotion], ([active, motion]) => {
+  watch([() => props.waveActive, preferredMotion], ([active, motion]) => {
     if (motion === 'reduce') {
       isWaveRunning.value = false
     } else if (active) {
@@ -20,7 +22,7 @@ onMounted(() => {
 })
 
 function onWaveIteration() {
-  if (!waveActive) {
+  if (!props.waveActive) {
     isWaveRunning.value = false
   }
 }

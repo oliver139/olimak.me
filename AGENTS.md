@@ -67,6 +67,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 - Use Nuxt auto-imports for Vue APIs, standard Nuxt composables, components, and available VueUse utilities. Explicitly import external types and exports that are not auto-imported.
 - Component auto-imports use `pathPrefix: false`: `app/components/site/SiteLogo.vue` is `<SiteLogo />`. Keep component names unique across folders.
 - Define props and emits with explicit TypeScript interfaces. Keep props immutable and use events for child-to-parent updates.
+- When props need default values, use `withDefaults(defineProps<Props>(), { ... })` instead of destructuring defaults or runtime prop declarations. Access the returned `props` object in scripts to preserve reactivity, and use factory functions for mutable array/object defaults.
 - Keep components focused. Extract substantial, separable UI or stateful workflows when a boundary hides useful complexity, even for a single consumer. Keep small cohesive behavior local; avoid abstractions that only forward props and events.
 - Default to `shallowRef` for local reactive state. Use `ref` only when deep reactivity is genuinely required, such as tracking nested object or array mutations. With `shallowRef`, replace `.value` when updates must trigger reactivity. Use `computed` for derived values.
 - Avoid `reactive`; use `shallowRef`, or `ref` when deep reactivity is required.

@@ -4,13 +4,15 @@ interface Props {
   padded?: boolean
 }
 
-const { padded = true } = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  padded: true,
+})
 </script>
 
 <template>
   <div>
     <!-- <SiteHeader /> -->
-    <main class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col" :class="{ 'p-4 sm:p-6 lg:p-12': padded }">
+    <main class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col" :class="{ 'p-4 sm:p-6 lg:p-12': props.padded }">
       <slot />
     </main>
     <!-- <SiteFooter /> -->
