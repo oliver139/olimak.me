@@ -25,8 +25,9 @@
   },
   "home": {
     "hero": {
-      "title": "Hello, This is Oliver Mak",
-      "subtitle": "Coding is not about how to write, but how to think."
+      "title": "Hello! This is Oliver Mak",
+      "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor",
+      "slogan": "Coding is not about how to write, but how to think."
     }
   },
   "nav": {
