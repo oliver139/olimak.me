@@ -6,9 +6,7 @@ const route = useRoute()
 const routeBaseName = useRouteBaseName()
 const isHomePage = computed(() => routeBaseName(route) === 'index')
 
-const [DefineMenu, ReuseMenu] = createReusableTemplate<{ mobile: boolean }>({
-  inheritAttrs: false,
-})
+const [DefineMenu, ReuseMenu] = createReusableTemplate()
 
 const menuItems = shallowRef([
   { label: 'site.menu.home', to: '/' },
@@ -31,10 +29,23 @@ useHead({
 
 <template>
   <UApp :locale="locales[localeProperties.nuxtUiCode as keyof typeof locales]">
-    <DefineMenu v-slot="{ mobile }">
-      <ul :class="mobile ? 'flex flex-col gap-4 p-4' : 'hidden gap-6 px-2 lg:flex'">
+    <DefineMenu>
+      <ul
+        class="
+          flex flex-col gap-4 p-4
+          lg:flex-row lg:gap-6 lg:px-2 lg:py-0
+        "
+      >
         <li v-for="item in menuItems" :key="item.label">
-          <NuxtLinkLocale :to="item.to" class="border-b border-solid border-transparent [&.is-active]:border-current" active-class="is-active" :class="{ 'block py-2': mobile }">
+          <NuxtLinkLocale
+            :to="item.to"
+            class="
+              block border-b border-solid border-transparent py-2
+              lg:inline lg:py-0
+              [&.is-active]:border-current
+            "
+            active-class="is-active"
+          >
             {{ $t(item.label) }}
           </NuxtLinkLocale>
         </li>
@@ -53,7 +64,7 @@ useHead({
         <SiteLogo class="w-9" />
       </template>
       <template #right>
-        <ReuseMenu :mobile="false" />
+        <ReuseMenu class="hidden lg:flex" />
         <UButton
           color="primary"
           class="size-10 p-0"
@@ -66,7 +77,7 @@ useHead({
         <ThemeToggler />
       </template>
       <template #content>
-        <ReuseMenu :mobile="true" />
+        <ReuseMenu />
       </template>
     </UHeader>
 
