@@ -69,7 +69,7 @@ function onWaveIteration() {
       <rect width="100%" height="100%" fill="url(#site-bg-grid)" />
       <g mask="url(#site-bg-grid-mask)">
         <circle
-          class="site-bg-wave"
+          class="site-bg-wave stroke-(--site-bg-wave-color) stroke-(length:--site-bg-wave-width) opacity-0"
           :class="{ 'is-running': isWaveRunning }"
           cx="0"
           cy="100%"
@@ -96,12 +96,6 @@ function onWaveIteration() {
   --site-bg-wave-active-end: calc(var(--site-bg-wave-duration) / var(--site-bg-wave-cycle) * 100%);
   mask-image: var(--site-bg-fade);
   -webkit-mask-image: var(--site-bg-fade);
-}
-
-.site-bg-wave {
-  stroke: var(--site-bg-wave-color);
-  stroke-width: var(--site-bg-wave-width);
-  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {

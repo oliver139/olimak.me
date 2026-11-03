@@ -34,20 +34,19 @@
 @layer base {
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+    @apply animate-none mix-blend-normal;
   }
   ::view-transition-old(root) {
-    @apply z-[1]
+    @apply z-1;
   }
   ::view-transition-new(root) {
-    @apply z-[9999]
+    @apply z-9999;
   }
   .dark::view-transition-old(root) {
-    @apply z-[9999]
+    @apply z-9999;
   }
   .dark::view-transition-new(root) {
-    @apply z-[1]
+    @apply z-1;
   }
   
   /* .dark {
@@ -64,17 +63,10 @@
 
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 275ms ease;
+  @apply transition-opacity duration-275 ease-[ease] motion-reduce:transition-none;
 }
 
 .page-enter-from,
 .page-leave-to {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter-active,
-  .page-leave-active {
-    transition: none;
-  }
+  @apply opacity-0;
 }

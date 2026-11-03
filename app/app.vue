@@ -34,7 +34,7 @@ useHead({
     <DefineMenu v-slot="{ mobile }">
       <ul :class="mobile ? 'flex flex-col gap-4 p-4' : 'hidden gap-6 px-2 lg:flex'">
         <li v-for="item in menuItems" :key="item.label">
-          <NuxtLinkLocale :to="item.to" class="header-menu-link" active-class="is-active" :class="{ 'block py-2': mobile }">
+          <NuxtLinkLocale :to="item.to" class="border-b border-solid border-transparent [&.is-active]:border-current" active-class="is-active" :class="{ 'block py-2': mobile }">
             {{ $t(item.label) }}
           </NuxtLinkLocale>
         </li>
@@ -84,11 +84,4 @@ useHead({
 </template>
 
 <style scoped>
-.header-menu-link {
-  border-bottom: 1px solid transparent;
-}
-
-.header-menu-link.is-active {
-  border-bottom-color: currentColor;
-}
 </style>

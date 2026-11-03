@@ -8,13 +8,9 @@ defineProps<{
 </script>
 
 <template>
-  <div
-    class="hidden-row"
-    :class="{ show }"
-    :inert="!show"
-  >
-    <div class="inner-container">
-      <div class="inner-wrapper" :class="contentClass">
+  <div class="grid overflow-hidden transition-hidden-rows motion-reduce:transition-none" :class="show ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'" :inert="!show">
+    <div class="overflow-hidden">
+      <div :class="contentClass">
         <slot />
       </div>
     </div>
@@ -22,17 +18,4 @@ defineProps<{
 </template>
 
 <style lang="postcss" scoped>
-.hidden-row {
-  @apply grid grid-rows-[0fr];
-  @apply opacity-0 invisible;
-  @apply overflow-hidden;
-  @apply transition-hidden-rows motion-reduce:transition-none;
-}
-.hidden-row.show {
-  @apply grid-rows-[1fr];
-  @apply opacity-100 visible;
-}
-.inner-container {
-  @apply overflow-hidden;
-}
 </style>
