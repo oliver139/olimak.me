@@ -64,7 +64,7 @@
 
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 300ms ease;
+  transition: opacity 275ms ease;
 }
 
 .page-enter-from,
