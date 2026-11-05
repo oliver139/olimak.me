@@ -81,7 +81,7 @@ useHead({
           target="_blank"
           :aria-label="$t('site.githubProfile')"
         />
-        <ThemeToggler />
+        <ThemeToggler toggle-style="square" />
       </template>
       <template #content="{ close }">
         <div class="flex justify-end pxt-5">

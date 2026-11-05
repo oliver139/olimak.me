@@ -1,4 +1,9 @@
 <script setup lang="ts">
+interface Props {
+  toggleStyle?: ThemeToggleStyle
+}
+
+defineProps<Props>()
 </script>
 
 <template>
@@ -8,7 +13,7 @@
     variant="ghost"
     :disabled="$colorMode.unknown"
     :aria-label="$colorMode.unknown ? $t('app.theme.switch.theme') : $colorMode.value === 'dark' ? $t('app.theme.switch.light') : $t('app.theme.switch.dark')"
-    @click="toggleDark"
+    @click="toggleDark($event, toggleStyle)"
   >
     <template #leading="{ ui }">
       <UIcon name="i-bx-sun" :class="ui.leadingIcon()" class="dark:hidden" aria-hidden="true" />

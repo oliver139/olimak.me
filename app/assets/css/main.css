@@ -32,23 +32,14 @@
 }
 
 @layer base {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  /* Set after the old page is captured so the new theme renders live underneath. */
+  .theme-square {
+    view-transition-name: none;
+  }
+  .theme-square::view-transition-old(root) {
     @apply animate-none mix-blend-normal;
   }
-  ::view-transition-old(root) {
-    @apply z-1;
-  }
-  ::view-transition-new(root) {
-    @apply z-9999;
-  }
-  .dark::view-transition-old(root) {
-    @apply z-9999;
-  }
-  .dark::view-transition-new(root) {
-    @apply z-1;
-  }
-  
+
   /* .dark {
     --ui-bg: var(--color-zinc-950);
     --ui-primary: var(--color-primary-100);
