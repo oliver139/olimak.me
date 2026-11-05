@@ -12,6 +12,21 @@
       }
     }
   },
+  "recipes": {
+    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "coffee": {
+      "title": "Coffee",
+      "placeholder": "Coffee recipe placeholder {number}"
+    },
+    "tea": {
+      "title": "Tea",
+      "placeholder": "Tea recipe placeholder {number}"
+    },
+    "cocktail": {
+      "title": "Cocktail",
+      "placeholder": "Cocktail recipe placeholder {number}"
+    }
+  },
   "site": {
     "logoText": "Oliver's personal site",
     "githubProfile": "GitHub profile (opens in a new tab)",
