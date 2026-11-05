@@ -18,7 +18,8 @@
     "closeMenu": "Close menu",
     "menu": {
       "home": "Home",
-      "tools": "My Tools",
+      "sideQuests": "Side Quests",
+      "tools": "Tools",
       "recipes": "Recipes",
       "japan": "Unlock Japan",
       "blog": "Blog"
