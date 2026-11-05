@@ -66,6 +66,7 @@ useHead({
       :toggle="{
         class: 'size-10 p-0',
         variant: 'ghost',
+        size: 'xl',
       }"
     >
       <template #title>
@@ -79,6 +80,7 @@ useHead({
           variant="ghost"
           icon="i-iconoir-github"
           to="https://github.com/oliver139"
+          size="xl"
           target="_blank"
           :aria-label="$t('site.githubProfile')"
         />
@@ -87,11 +89,11 @@ useHead({
       <template #content="{ close }">
         <div class="flex justify-end pxt-5">
           <UButton
-            color="neutral"
+            color="primary"
+            class="size-10 p-0"
             variant="ghost"
             icon="i-iconoir-xmark"
             size="xl"
-            class="size-10 p-0"
             :aria-label="$t('site.closeMenu')"
             @click="close"
           />
