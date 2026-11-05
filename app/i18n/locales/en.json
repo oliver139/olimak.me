@@ -57,6 +57,9 @@
       "slogan": "Coding is not about how to write, but how to think."
     }
   },
+  "tools": {
+    "placeholder": "Tool placeholder {number}"
+  },
   "nav": {
     "home": "Home"
   }
