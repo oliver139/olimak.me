@@ -6,7 +6,7 @@ const route = useRoute()
 const routeBaseName = useRouteBaseName()
 const isHomePage = computed(() => routeBaseName(route) === 'index')
 
-const [DefineMenu, ReuseMenu] = createReusableTemplate()
+const [DefineMenu, ReuseMenu] = createReusableTemplate<{ sidebar?: boolean }>()
 
 const menuItems = shallowRef([
   { label: 'site.menu.home', to: '/' },
@@ -29,24 +29,31 @@ useHead({
 
 <template>
   <UApp :locale="locales[localeProperties.nuxtUiCode as keyof typeof locales]">
-    <DefineMenu>
+    <DefineMenu v-slot="{ sidebar }">
       <ul
-        class="
-          flex flex-col gap-4 p-4
-          lg:flex-row lg:gap-6 lg:px-2 lg:py-0
-        "
+        class="flex"
+        :class="sidebar ? 'grow flex-col pxb-5' : 'flex-row gap-5'"
       >
-        <li v-for="item in menuItems" :key="item.label">
+        <li
+          v-for="item in menuItems"
+          :key="item.label"
+          :class="sidebar && 'mb-5'"
+        >
           <NuxtLinkLocale
             :to="item.to"
             class="
-              block border-b border-solid border-transparent py-2
-              lg:inline lg:py-0
-              [&.is-active]:border-current
+              flex flex-row items-center gap-1.5 text-lg
+              whitespace-nowrap transition-all
             "
-            active-class="is-active"
+            :class="sidebar ? `
+              group border-b border-current p-2 pt-3
+              hover:pl-4
+              [&.active]:border-dashed
+            ` : 'border-b border-transparent [&.active]:border-current'"
+            active-class="active"
           >
-            {{ $t(item.label) }}
+            <span>{{ $t(item.label) }}</span>
+            <UIcon v-if="sidebar" name="i-iconoir-fast-arrow-left" class="hidden text-xl group-[.active]:block" />
           </NuxtLinkLocale>
         </li>
       </ul>
@@ -64,7 +71,7 @@ useHead({
         <SiteLogo class="w-9" />
       </template>
       <template #right>
-        <ReuseMenu class="hidden lg:flex" />
+        <ReuseMenu class="mr-2 hidden lg:flex" />
         <UButton
           color="primary"
           class="size-10 p-0"
@@ -76,8 +83,20 @@ useHead({
         />
         <ThemeToggler />
       </template>
-      <template #content>
-        <ReuseMenu />
+      <template #content="{ close }">
+        <div class="flex justify-end pxt-5">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            icon="i-iconoir-xmark"
+            size="xl"
+            class="size-10 p-0"
+            :aria-label="$t('site.closeMenu')"
+            @click="close"
+          />
+        </div>
+        <ReuseMenu :sidebar="true" />
+        <SidebarMenuBackground class="absolute inset-0 -z-1" />
       </template>
     </UHeader>
 
