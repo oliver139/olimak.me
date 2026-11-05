@@ -25,6 +25,12 @@
       "blog": "Blog"
     }
   },
+  "sideQuests": {
+    "product": "Product",
+    "productPlaceholder": "Product placeholder {number}",
+    "pullRequests": "Pull Requests",
+    "pullRequestPlaceholder": "Pull request placeholder {number}"
+  },
   "home": {
     "hero": {
       "title": "Hello! This is Oliver Mak",
