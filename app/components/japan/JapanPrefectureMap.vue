@@ -3,12 +3,10 @@ import type { JapanPrefectureCode, JapanVisits, JapanVisitStatus } from '~/data/
 import { japanPrefectures } from '~/data/japan-prefectures'
 
 interface Props {
-  visits?: JapanVisits
+  visits: JapanVisits
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  visits: () => ({}),
-})
+const props = defineProps<Props>()
 
 const { t } = useI18n()
 const id = useId()
@@ -22,7 +20,7 @@ const fills: Record<JapanVisitStatus, string> = {
 }
 
 const prefectures = computed(() => japanPrefectures.map((prefecture) => {
-  const status = props.visits[prefecture.code] ?? 'unvisited'
+  const status = props.visits[prefecture.code]
 
   return {
     ...prefecture,

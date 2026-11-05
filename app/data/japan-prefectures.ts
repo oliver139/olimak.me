@@ -194,4 +194,4 @@ export const japanPrefectures = [
 
 export type JapanPrefectureCode = typeof japanPrefectures[number]['code']
 export type JapanVisitStatus = 'unvisited' | 'partial' | 'visited'
-export type JapanVisits = Partial<Record<JapanPrefectureCode, JapanVisitStatus>>
+export type JapanVisits = Record<JapanPrefectureCode, JapanVisitStatus>

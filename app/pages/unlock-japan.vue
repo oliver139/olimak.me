@@ -3,6 +3,8 @@ import { japanVisits } from '~/data/japan-visits'
 
 const { t } = useI18n()
 const title = computed(() => t('site.menu.japan'))
+// Track individual state changes without sharing mutable visit data across SSR requests.
+const visits = ref({ ...japanVisits })
 
 useHead({ title })
 </script>
@@ -14,7 +16,7 @@ useHead({ title })
       <p class="text-lg/relaxed text-toned">{{ $t('unlockJapan.intro') }}</p>
     </div>
 
-    <JapanPrefectureMap :visits="japanVisits" />
+    <JapanPrefectureMap :visits="visits" />
 
     <section class="space-y-4" aria-labelledby="places-heading">
       <h2 id="places-heading" class="font-serif text-3xl text-highlighted">{{ $t('unlockJapan.places') }}</h2>
