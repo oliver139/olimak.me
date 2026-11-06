@@ -95,7 +95,7 @@ function onTooltipPointerDownOutside(event: Event) {
           pointer-events="all"
           tabindex="0"
           role="button"
-          class="cursor-pointer hover:opacity-70 focus-visible:stroke-3 focus-visible:outline-none"
+          class="cursor-pointer hover:opacity-80 focus-visible:stroke-3 focus-visible:outline-none"
           :aria-label="prefecture.label"
           :aria-describedby="isTooltipOpen && activePrefecture === prefecture.code ? `${id}-tooltip` : undefined"
         />
@@ -117,12 +117,12 @@ function onTooltipPointerDownOutside(event: Event) {
       </template>
     </UTooltip>
 
-    <figcaption class="space-y-4">
+    <figcaption class="space-y-4 text-center">
       <p :id="`${id}-instructions`" class="text-sm/relaxed text-muted">{{ $t('unlockJapan.mapInstructions') }}</p>
       <ul
         class="
-          flex flex-wrap gap-x-6 gap-y-3 text-sm
-          text-toned
+          flex flex-wrap justify-center gap-x-6 gap-y-3
+          text-sm text-toned
         "
         :aria-label="$t('unlockJapan.mapLegend')"
       >
