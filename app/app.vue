@@ -70,6 +70,7 @@ useHead({
       }"
       :ui="{
         title: 'rounded-none outline-offset-8!',
+        container: 'transition-all',
       }"
     >
       <template #title>
