@@ -12,6 +12,8 @@ const { t } = useI18n()
 const id = useId()
 const patternId = `${id}-partial`
 const activePrefecture = shallowRef<JapanPrefectureCode | null>(null)
+const tooltipReference = shallowRef<SVGElement>()
+const isTooltipOpen = shallowRef(false)
 const statuses: JapanVisitStatus[] = ['unvisited', 'partial', 'visited']
 const fills: Record<JapanVisitStatus, string> = {
   unvisited: 'none',
@@ -32,11 +34,22 @@ const prefectures = computed(() => japanPrefectures.map((prefecture) => {
   }
 }))
 
-function updateTooltip(code: JapanPrefectureCode, open: boolean) {
-  if (open) {
-    activePrefecture.value = code
-  } else if (activePrefecture.value === code) {
-    activePrefecture.value = null
+const tooltipText = computed(() => prefectures.value.find(prefecture => prefecture.code === activePrefecture.value)?.label)
+
+function openTooltip(code: JapanPrefectureCode, event: Event) {
+  if (!(event.currentTarget instanceof SVGElement)) {
+    return
+  }
+
+  tooltipReference.value = event.currentTarget
+  activePrefecture.value = code
+  isTooltipOpen.value = true
+}
+
+function onTooltipPointerDownOutside(event: Event) {
+  // The SVG anchor lives outside the tooltip's own trigger tree.
+  if (event.target instanceof Node && tooltipReference.value?.contains(event.target)) {
+    event.preventDefault()
   }
 }
 </script>
@@ -57,20 +70,18 @@ function updateTooltip(code: JapanPrefectureCode, open: boolean) {
         </pattern>
       </defs>
 
-      <UTooltip
+      <g
         v-for="prefecture in prefectures"
         :key="prefecture.code"
-        :text="prefecture.label"
-        :open="activePrefecture === prefecture.code"
-        :delay-duration="0"
-        :disable-closing-trigger="true"
-        :content="{ side: 'top' }"
-        :ui="{ content: 'motion-reduce:animate-none' }"
-        @update:open="updateTooltip(prefecture.code, $event)"
-        @click="activePrefecture = prefecture.code"
-        @keydown.enter.prevent="activePrefecture = prefecture.code"
-        @keydown.space.prevent="activePrefecture = prefecture.code"
-        @keydown.esc="activePrefecture = null"
+        tabindex="-1"
+        @pointerenter="openTooltip(prefecture.code, $event)"
+        @pointerleave="isTooltipOpen = $event.pointerType === 'touch' && isTooltipOpen"
+        @focusin="openTooltip(prefecture.code, $event)"
+        @focusout="isTooltipOpen = false"
+        @click="openTooltip(prefecture.code, $event)"
+        @keydown.enter.prevent="openTooltip(prefecture.code, $event)"
+        @keydown.space.prevent="openTooltip(prefecture.code, $event)"
+        @keydown.esc="isTooltipOpen = false"
       >
         <path
           :d="prefecture.d"
@@ -86,9 +97,25 @@ function updateTooltip(code: JapanPrefectureCode, open: boolean) {
           role="button"
           class="cursor-pointer hover:opacity-70 focus-visible:stroke-3 focus-visible:outline-none"
           :aria-label="prefecture.label"
+          :aria-describedby="isTooltipOpen && activePrefecture === prefecture.code ? `${id}-tooltip` : undefined"
         />
-      </UTooltip>
+      </g>
     </svg>
+
+    <!-- Keep tooltip HTML outside the SVG namespace, including its teleported content. -->
+    <UTooltip
+      v-if="isTooltipOpen"
+      :key="activePrefecture ?? id"
+      v-model:open="isTooltipOpen"
+      :reference="tooltipReference"
+      :text="tooltipText"
+      :content="{ side: 'top', onPointerDownOutside: onTooltipPointerDownOutside }"
+      :ui="{ content: 'motion-reduce:animate-none' }"
+    >
+      <template #content>
+        <span :id="`${id}-tooltip`">{{ tooltipText }}</span>
+      </template>
+    </UTooltip>
 
     <figcaption class="space-y-4">
       <p :id="`${id}-instructions`" class="text-sm/relaxed text-muted">{{ $t('unlockJapan.mapInstructions') }}</p>
