@@ -13,10 +13,10 @@ export const japanVisits: JapanVisits = {
   '08': 'unvisited', // Ibaraki
   '09': 'unvisited', // Tochigi
   10: 'unvisited', // Gunma
-  11: 'unvisited', // Saitama
-  12: 'unvisited', // Chiba
-  13: 'unvisited', // Tokyo
-  14: 'unvisited', // Kanagawa
+  11: 'partial', // Saitama
+  12: 'partial', // Chiba
+  13: 'visited', // Tokyo
+  14: 'partial', // Kanagawa
   15: 'unvisited', // Niigata
   16: 'unvisited', // Toyama
   17: 'unvisited', // Ishikawa
@@ -24,12 +24,12 @@ export const japanVisits: JapanVisits = {
   19: 'unvisited', // Yamanashi
   20: 'unvisited', // Nagano
   21: 'unvisited', // Gifu
-  22: 'unvisited', // Shizuoka
+  22: 'partial', // Shizuoka
   23: 'unvisited', // Aichi
   24: 'unvisited', // Mie
   25: 'unvisited', // Shiga
-  26: 'unvisited', // Kyoto
-  27: 'unvisited', // Osaka
+  26: 'visited', // Kyoto
+  27: 'visited', // Osaka
   28: 'unvisited', // Hyogo
   29: 'unvisited', // Nara
   30: 'unvisited', // Wakayama
@@ -40,14 +40,14 @@ export const japanVisits: JapanVisits = {
   35: 'unvisited', // Yamaguchi
   36: 'unvisited', // Tokushima
   37: 'unvisited', // Kagawa
-  38: 'unvisited', // Ehime
+  38: 'partial', // Ehime
   39: 'unvisited', // Kochi
-  40: 'unvisited', // Fukuoka
+  40: 'visited', // Fukuoka
   41: 'unvisited', // Saga
   42: 'unvisited', // Nagasaki
   43: 'unvisited', // Kumamoto
-  44: 'unvisited', // Oita
+  44: 'partial', // Oita
   45: 'unvisited', // Miyazaki
   46: 'unvisited', // Kagoshima
-  47: 'unvisited', // Okinawa
+  47: 'partial', // Okinawa
 }
