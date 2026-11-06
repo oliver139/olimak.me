@@ -45,3 +45,9 @@
   bottom: --value([length], [percentage]);
   translate: -50% 0;
 }
+
+@utility transition-space {
+  transition-property: padding, margin, width, height, min-width, min-height, max-width, max-height;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+}

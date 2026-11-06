@@ -57,6 +57,7 @@
   }
   h3 {
     @apply font-medium text-xl mb-3;
+    @apply transition-font;
   }
 
   li li {
