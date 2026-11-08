@@ -1,0 +1,59 @@
+# Architecture reference
+
+This describes the checked-in application, not a roadmap. Recheck source when changing the architecture; `notes/ideas.md` is exploratory. Agent workflow and coding policies live in [AGENTS.md](../AGENTS.md).
+
+## Stack and dependency boundaries
+
+`package.json` declares Nuxt `^4.6.2`, Vue `^3.5.44`, Vue Router `^5.4.0`, TypeScript `^6.0.3`, pnpm `12.16.1`, and Node `^26.13.0` (including runtime download configuration). These are manifest requirements, not verified installed versions.
+
+| Configuration | Role and dependencies |
+| --- | --- |
+| `nuxt.config.ts` | Enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse modules |
+| `@nuxt/ui` + Tailwind CSS 4 | `U*` components, semantic colors, and CSS utilities; `@tailwindcss/vite` is also explicitly registered |
+| `@nuxtjs/i18n` | Locale-aware routes, translations, and locale head metadata |
+| `@nuxtjs/color-mode` | Theme preference consumed by the theme button and transition utility; light preference and fallback |
+| `@vueuse/nuxt` + `@vueuse/core` | Auto-imported utilities; the shell uses reusable templates and the background reads reduced-motion preferences |
+| `@pinia/nuxt` + Pinia | Enabled, but there are no application stores yet |
+| `@nuxt/content` + `better-sqlite3` | Declared dependencies; Content is commented out in the module list, and no application database access is implemented |
+| `eslint.config.mts` | Generated Nuxt config composed with Antfu and `@oliver139/eslint-config`; Tailwind entry point and script-first Vue blocks |
+| `tsconfig.json` | References Nuxt-generated app, server, shared, and Node configurations |
+
+The checked-in `pnpm-lock.yaml` contains multiple YAML documents: package-manager dependencies first, then application dependencies. Inspect the application importer as well as the manifest when checking resolved versions. Keep intentional dependency changes and lockfile updates together.
+
+## Rendering and component ownership
+
+The composition is `app/app.vue` → `UApp` → `UMain` → `NuxtLayout` → `NuxtPage`. The shell also owns `UHeader`, desktop/mobile navigation, `NuxtRouteAnnouncer`, the theme button, and the fixed background.
+
+- `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
+- `app/layouts/default.vue` supplies the padded, minimum-height section around page content. It contains no header or footer. `SiteHeader.vue` and `SiteFooter.vue` are placeholder components not referenced by the current shell; its `UFooter` is commented out.
+- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. The other routes are `/side-quests`, `/tools`, `/recipes`, `/unlock-japan`, and `/blog`; these currently show headings. `side-quests.vue` also sets a translated document title.
+- `app/components/site/` holds the logo, theme button, background, and sidebar decoration. Component discovery has `pathPrefix: false`, so names must be unique across folders.
+- `app/components/HiddenRow.vue` is a reusable grid-row reveal component with an inert hidden state; it has no current application consumer.
+- `app/utils/view-transition.client.ts` exports `toggleDark` and its style type. The theme button invokes it on click. It uses browser APIs, feature-detects View Transitions, and bypasses animation for reduced motion; the filename alone is not proof that arbitrary new call sites are SSR-safe.
+- `SiteBackground.vue` starts its preference watcher after mounting. When leaving home, an active wave finishes its cycle; reduced motion stops it. SVG animation controls live in component CSS variables.
+
+There are no application `server/`, `app/stores/`, or `app/composables/` implementations. Add future endpoints under `server/api/`, stores under `app/stores/`, and reusable composables under `app/composables/` when needed. No explicit deployment preset or Wrangler configuration is checked in; do not infer a hosting target from the dependencies.
+
+## Styling and assets
+
+`app/assets/css/main.css` imports Tailwind, Nuxt UI, and custom utilities/variants from `tw-module/`. It defines font roles, breakpoints, transition tokens, page transitions, and theme-transition selectors. White and black intentionally map to zinc-200 and zinc-800.
+
+`app/app.config.ts` sets zinc primary/neutral colors and Nuxt UI button, header, and main overrides. Fonts are configured in `nuxt.config.ts`: Metropolis for sans, Newsreader for serif, and Fira Code for mono. Iconify collections include BXL, Iconoir, and Lucide. Static assets and favicons live in `public/`.
+
+## Localization and metadata
+
+Locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`). Routing uses `prefix_and_default`; browser-language detection redirects at the root and uses the `i18n_redirected` cookie. `app/i18n/i18n.config.ts` selects English fallback and suppresses missing/fallback warnings.
+
+The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes `useLocaleHead()` output to `useHead`. English and Chinese currently configure `nuxtUiCode`; Japanese does not. Preserve the intended locale synchronization without assuming all mappings are complete.
+
+`nuxt.config.ts` reads `SITE_NAME`, `SITE_DESC`, and `SITE_IMG` for head metadata and `SITE_URL` for the i18n base URL. The current `og:url` entry uses `SITE_DESC`, not `SITE_URL`; this is an existing discrepancy, not a convention to copy. `.env` is tracked and its ignore rules are commented out: do not store secrets there.
+
+## Development and validation
+
+Use the commands and validation policy in [AGENTS.md](../AGENTS.md). `pnpm install` runs `nuxi prepare` through `postinstall`; ESLint and TypeScript configuration depend on generated `.nuxt/` files. If dependencies or generated configuration are missing, report validation as blocked.
+
+There is no application test suite, test runner configuration, test script, or dedicated typecheck script. No GitHub Actions workflow is checked in. Testing skill reference files under `.agents/skills/` are not application tests. Lint success is not evidence of passing tests or typechecking.
+
+`pnpm lint` is the routine check, including for documentation. Run `pnpm build` before a push and do not push if it fails. `pnpm generate` is available for requested static output; it does not establish that production uses static hosting. Browser checks are task-dependent, not an existing automated workflow.
+
+`pnpm-workspace.yaml` holds build permissions and dependency trust exceptions. Both `.ncurc.mjs` and `taze.config.ts` enable dependency-writing behavior; do not run updaters as checks. VS Code hides some stylistic diagnostics but still uses ESLint fixes; CLI rules remain authoritative.
