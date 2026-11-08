@@ -33,7 +33,9 @@
     "postinstall": "nuxi prepare",
     "lint": "eslint --cache",
     "lint:fix": "eslint --cache --fix",
-    "lint:inspect": "eslint --inspect-config"
+    "lint:inspect": "eslint --inspect-config",
+    "pr:dev": "pnpm --filter @oliver-personal-site/pull-requests dev",
+    "pr:typecheck": "pnpm --filter @oliver-personal-site/pull-requests typecheck"
   },
   "dependencies": {
     "@nuxt/content": "^3.16.2",

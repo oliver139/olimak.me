@@ -1,3 +1,6 @@
+packages:
+  - workers/*
+
 allowBuilds:
   '@parcel/watcher': true
   better-sqlite3: true
@@ -5,6 +8,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   vue-demi: true
+  workerd: false
 minimumReleaseAgeExclude:
   - '@oliver139/*'
   - '@iconify-json/lucide@1.2.149'
