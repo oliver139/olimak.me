@@ -29,7 +29,26 @@
     "product": "Product",
     "productPlaceholder": "Product placeholder {number}",
     "pullRequests": "Pull Requests",
-    "pullRequestPlaceholder": "Pull request placeholder {number}"
+    "pullRequestPlaceholder": "Pull request placeholder {number}",
+    "prList": {
+      "loading": "Loading pull requests…",
+      "error": "Pull requests are temporarily unavailable.",
+      "retry": "Try again",
+      "empty": "No pull requests to show.",
+      "stars": "{count} stars",
+      "ownerAvatar": "{owner} GitHub profile",
+      "updated": "Last updated: {date}",
+      "pagination": "Pull request pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}",
+      "status": {
+        "open": "Open",
+        "draft": "Draft",
+        "merged": "Merged",
+        "closed": "Closed"
+      }
+    }
   },
   "home": {
     "hero": {

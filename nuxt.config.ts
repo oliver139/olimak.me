@@ -67,6 +67,11 @@ export default defineNuxtConfig({
     preference: 'light',
     fallback: 'light',
   },
+  runtimeConfig: {
+    public: {
+      pullRequestsEndpoint: '/api/pull-requests',
+    },
+  },
 
   experimental: {
     viewTransition: false,
