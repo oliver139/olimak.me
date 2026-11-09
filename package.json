@@ -61,6 +61,7 @@
     "@types/node": "^24.19.2",
     "@vueuse/core": "^15.0.0",
     "@vueuse/nuxt": "15.0.0",
+    "@x18n/core": "^0.1.13",
     "autoprefixer": "^10.6.1",
     "eslint": "^10.13.0",
     "eslint-plugin-better-tailwindcss": "^4.10.0",
