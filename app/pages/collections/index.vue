@@ -4,11 +4,11 @@ const title = computed(() => $t('site.menu.collections'))
 interface Categories {
   key: string
   icon: string
-  link: string | null
+  link: string
 }
 const categories = [
-  { key: 'vinyl', icon: 'i-ph-vinyl-record-thin', link: null },
-  { key: 'cassette', icon: 'i-ph-cassette-tape-thin', link: null },
+  { key: 'vinyl', icon: 'i-ph-vinyl-record-thin', link: '/collections/vinyl' },
+  { key: 'cassette', icon: 'i-ph-cassette-tape-thin', link: '/collections/cassette' },
   { key: 'recipe', icon: 'i-ph-book-bookmark-thin', link: '/collections/recipes' },
 ] as const satisfies Categories[]
 
@@ -30,17 +30,10 @@ useHead({ title })
         :key="cat.key"
         class="border-b border-current"
       >
-        <NuxtLinkLocale v-if="cat.link" :to="cat.link" class="flex items-center gap-6 py-4">
+        <NuxtLinkLocale :to="cat.link" class="flex items-center gap-6 py-4">
           <UIcon :name="cat.icon" class="size-16 md:size-20" />
           <span class="text-xl md:text-2xl">{{ $t(`collections.${cat.key}.title`) }}</span>
         </NuxtLinkLocale>
-        <div v-else class="flex items-center gap-6 py-4 text-muted">
-          <UIcon :name="cat.icon" class="size-16 md:size-20" />
-          <div>
-            <p class="text-xl md:text-2xl">{{ $t(`collections.${cat.key}.title`) }}</p>
-            <p class="text-sm">{{ $t('collections.comingSoon') }}</p>
-          </div>
-        </div>
       </li>
     </ul>
   </div>
