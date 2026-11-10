@@ -13,7 +13,18 @@
     }
   },
   "collections": {
+    "comingSoon": "Coming soon",
     "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "vinyl": {
+      "title": "Vinyl Records"
+    },
+    "cassette": {
+      "title": "Cassette Tapes"
+    },
+    "recipe": {
+      "title": "Recipes",
+      "intro": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Obcaecati nesciunt veniam corrupti dolor maxime, dolorem dolorum totam, ad tempore esse officia animi nemo sed vitae sit repudiandae nulla. Facilis, illo!"
+    },
     "coffee": {
       "title": "Coffee",
       "placeholder": "Coffee recipe placeholder {number}"
