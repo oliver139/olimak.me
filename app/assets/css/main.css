@@ -44,6 +44,10 @@
     --ui-bg: var(--color-zinc-950);
     --ui-primary: var(--color-primary-100);
   } */
+
+  h1 {
+    @apply font-serif text-4xl sm:text-6xl;
+  }
 }
 
   :root {
