@@ -44,7 +44,7 @@
     "menu": {
       "home": "Home",
       "sideQuests": "Side Quests",
-      "tools": "Tools",
+      "use": "Use",
       "collections": "Collections",
       "japan": "Unlock Japan",
       "blog": "Blog"
@@ -56,9 +56,6 @@
       "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor",
       "slogan": "Coding is not about how to write, but how to think."
     }
-  },
-  "tools": {
-    "placeholder": "Tool placeholder {number}"
   },
   "nav": {
     "home": "Home"
