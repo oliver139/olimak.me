@@ -11,7 +11,7 @@ const [DefineMenu, ReuseMenu] = createReusableTemplate<{ sidebar?: boolean }>()
 const menuItems = shallowRef([
   { label: 'site.menu.home', to: '/' },
   { label: 'site.menu.sideQuests', to: '/side-quests' },
-  { label: 'site.menu.use', to: '/tools' },
+  { label: 'site.menu.use', to: '/use' },
   { label: 'site.menu.collections', to: '/collections' },
   { label: 'site.menu.japan', to: '/unlock-japan' },
   { label: 'site.menu.blog', to: '/blog' },

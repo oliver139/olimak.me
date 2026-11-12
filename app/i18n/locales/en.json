@@ -59,5 +59,30 @@
   },
   "nav": {
     "home": "Home"
+  },
+  "use": {
+    "description": "Things I am using in daily life",
+    "items": {
+      "editor": {
+        "label": "Editor",
+        "description": "Dummy example: a code editor for everyday projects.",
+        "link": "Visual Studio Code"
+      },
+      "development": {
+        "label": "Development tools",
+        "description": "Dummy example: a framework for building websites.",
+        "link": "Nuxt"
+      },
+      "desk": {
+        "label": "Desk setup",
+        "description": "Dummy example: a keyboard for a simple workspace.",
+        "link": "Keychron"
+      },
+      "everyday": {
+        "label": "Everyday essentials",
+        "description": "Dummy example: a notebook for quick ideas.",
+        "link": "MUJI"
+      }
+    }
   }
 }

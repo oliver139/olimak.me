@@ -26,7 +26,7 @@ The composition is `app/app.vue` → `UApp` → `UMain` → `NuxtLayout` → `Nu
 
 - `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
 - `app/layouts/default.vue` supplies the padded, minimum-height section around page content. It contains no header or footer. `SiteHeader.vue` and `SiteFooter.vue` are placeholder components not referenced by the current shell; its `UFooter` is commented out.
-- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. The other routes are `/side-quests`, `/tools`, `/recipes`, `/unlock-japan`, and `/blog`; these currently show headings. `side-quests.vue` also sets a translated document title.
+- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`. The `/use` route is a Markdown page. `side-quests.vue` also sets a translated document title.
 - `app/components/site/` holds the logo, theme button, background, and sidebar decoration. Component discovery has `pathPrefix: false`, so names must be unique across folders.
 - `app/components/HiddenRow.vue` is a reusable grid-row reveal component with an inert hidden state; it has no current application consumer.
 - `app/utils/view-transition.client.ts` exports `toggleDark` and its style type. The theme button invokes it on click. It uses browser APIs, feature-detects View Transitions, and bypasses animation for reduced motion; the filename alone is not proof that arbitrary new call sites are SSR-safe.
@@ -43,6 +43,8 @@ Automatic typographic quote replacement is disabled so JavaScript strings in Vue
 A Markdown page can contain `<script setup lang="ts">`, Vue expressions, and auto-imported components. Use Nuxt composables such as `useSeoMeta()` for metadata and `useI18n()` with the existing locale JSON dictionaries for translated text. These pages need no separate Vue route or Content query. Style native Markdown elements with Tailwind utilities in the page; Markdown compilation alone does not apply Nuxt UI's prose components.
 
 The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Markdown documents under `content/` are outside this compilation pipeline. Nuxt Content remains disabled until its own collection system is configured.
+
+`app/pages/use.md` owns the complete Use page: a simple heading, subtitle, and four dummy bullets with external links. Its script reads `useI18n()` and sets reactive metadata; copy lives in `app/i18n/locales/en.json`, with the existing English fallback for untranslated locales. No wrapper page, Content document, collection, or TOC is involved.
 
 ## Styling and assets
 
