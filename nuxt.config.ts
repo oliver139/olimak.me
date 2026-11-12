@@ -1,6 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
+import Markdown from 'unplugin-vue-markdown/vite'
+
+const markdownPages = /\/app\/pages\/.*\.md(?:$|\?)/
 
 export default defineNuxtConfig({
   modules: [
@@ -16,12 +19,23 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
   ],
 
-  components: [
-    {
-      path: '~/components',
-      pathPrefix: false,
+  components: {
+    dirs: [
+      {
+        path: '~/components',
+        pathPrefix: false,
+      },
+    ],
+    transform: {
+      include: [markdownPages],
     },
-  ],
+  },
+
+  imports: {
+    transform: {
+      include: [markdownPages],
+    },
+  },
 
   devtools: { enabled: true },
 
@@ -68,6 +82,8 @@ export default defineNuxtConfig({
     fallback: 'light',
   },
 
+  extensions: ['.md'],
+
   experimental: {
     viewTransition: false,
   },
@@ -75,8 +91,21 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
 
   vite: {
+    vue: {
+      include: [/\.vue$/, markdownPages],
+    },
     plugins: [
       tailwindcss(),
+      Markdown({
+        include: markdownPages,
+        markdownOptions: {
+          typographer: false,
+        },
+        headEnabled: false,
+        exportFrontmatter: false,
+        exposeFrontmatter: false,
+        exposeExcerpt: false,
+      }),
     ],
   },
 

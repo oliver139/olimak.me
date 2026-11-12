@@ -34,6 +34,16 @@ The composition is `app/app.vue` → `UApp` → `UMain` → `NuxtLayout` → `Nu
 
 There are no application `server/`, `app/stores/`, or `app/composables/` implementations. Add future endpoints under `server/api/`, stores under `app/stores/`, and reusable composables under `app/composables/` when needed. No explicit deployment preset or Wrangler configuration is checked in; do not infer a hosting target from the dependencies.
 
+## Markdown pages
+
+`unplugin-vue-markdown` compiles Markdown under `app/pages/` into Vue components. Nuxt discovers `.md` page files alongside its usual extensions; Vue compilation, composable auto-imports, and component auto-imports include these Markdown files. `app/types/markdown.d.ts` supplies the module declaration for TypeScript consumers.
+
+Automatic typographic quote replacement is disabled so JavaScript strings in Vue expressions remain valid. Frontmatter exports and automatic head handling are disabled; page scripts own metadata.
+
+A Markdown page can contain `<script setup lang="ts">`, Vue expressions, and auto-imported components. Use Nuxt composables such as `useSeoMeta()` for metadata and `useI18n()` with the existing locale JSON dictionaries for translated text. These pages need no separate Vue route or Content query. Style native Markdown elements with Tailwind utilities in the page; Markdown compilation alone does not apply Nuxt UI's prose components.
+
+The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Markdown documents under `content/` are outside this compilation pipeline. Nuxt Content remains disabled until its own collection system is configured.
+
 ## Styling and assets
 
 `app/assets/css/main.css` imports Tailwind, Nuxt UI, and custom utilities/variants from `tw-module/`. It defines font roles, breakpoints, transition tokens, page transitions, and theme-transition selectors. White and black intentionally map to zinc-200 and zinc-800.

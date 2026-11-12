@@ -69,7 +69,8 @@
     "npm-check-updates": "latest",
     "tailwindcss": "^4.3.3",
     "taze": "latest",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "unplugin-vue-markdown": "^32.1.1"
   },
   "browserslist": [
     ">0.3%",
