@@ -98,6 +98,8 @@ export default defineNuxtConfig({
       tailwindcss(),
       Markdown({
         include: markdownPages,
+        wrapperComponent: 'MarkdownPage',
+        wrapperDiv: false,
         markdownOptions: {
           typographer: false,
         },

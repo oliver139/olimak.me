@@ -38,13 +38,26 @@ There are no application `server/`, `app/stores/`, or `app/composables/` impleme
 
 `unplugin-vue-markdown` compiles Markdown under `app/pages/` into Vue components. Nuxt discovers `.md` page files alongside its usual extensions; Vue compilation, composable auto-imports, and component auto-imports include these Markdown files. `app/types/markdown.d.ts` supplies the module declaration for TypeScript consumers.
 
-Automatic typographic quote replacement is disabled so JavaScript strings in Vue expressions remain valid. Frontmatter exports and automatic head handling are disabled; page scripts own metadata.
+Automatic typographic quote replacement is disabled so JavaScript strings in Vue expressions remain valid. Frontmatter parsing remains enabled; named frontmatter exports, component exposure, and automatic head handling are disabled.
 
-A Markdown page can contain `<script setup lang="ts">`, Vue expressions, and auto-imported components. Use Nuxt composables such as `useSeoMeta()` for metadata and `useI18n()` with the existing locale JSON dictionaries for translated text. These pages need no separate Vue route or Content query. Style native Markdown elements with Tailwind utilities in the page; Markdown compilation alone does not apply Nuxt UI's prose components.
+The compiler automatically wraps Markdown pages in `app/components/markdown/MarkdownPage.vue`, passing parsed frontmatter through its typed `frontmatter` prop and the rendered body through its default slot. The template owns the heading, subtitle, Tailwind typography, and reactive `useSeoMeta()` metadata. The plugin's extra wrapper div is disabled.
+
+Each Markdown page supplies `title` and `description` as translation keys in frontmatter. The template resolves them with `useI18n()`; the body uses global `$t()` expressions with the same locale JSON dictionaries. For example:
+
+```md
+---
+title: site.menu.use
+description: use.description
+---
+
+- **{{ $t('use.items.editor.label') }}** — {{ $t('use.items.editor.description') }} [{{ $t('use.items.editor.link') }}](https://code.visualstudio.com/)
+```
+
+Page files need only frontmatter and Markdown with translation expressions; no HTML or script block is needed. The compiler still supports Vue setup scripts and auto-imported components when required by a future page. These pages need no separate Vue route or Content query, and compilation does not apply Nuxt UI's prose components.
 
 The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Markdown documents under `content/` are outside this compilation pipeline. Nuxt Content remains disabled until its own collection system is configured.
 
-`app/pages/use.md` owns the complete Use page: a simple heading, subtitle, and four dummy bullets with external links. Its script reads `useI18n()` and sets reactive metadata; copy lives in `app/i18n/locales/en.json`, with the existing English fallback for untranslated locales. No wrapper page, Content document, collection, or TOC is involved.
+`app/pages/use.md` supplies the Use page's frontmatter and four dummy bullets with external links. Copy lives in `app/i18n/locales/en.json`, with the existing English fallback for untranslated locales. Its shared presentation comes from `MarkdownPage.vue`; no separate route wrapper, Content document, collection, or TOC is involved.
 
 ## Styling and assets
 
