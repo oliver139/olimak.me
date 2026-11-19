@@ -22,9 +22,9 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="max-w-3xl space-y-10">
+  <div class="space-y-8">
     <div>
-      <h1 class="mb-6">{{ title }}</h1>
+      <h1>{{ title }}</h1>
       <p class="text-lg">{{ description }}</p>
     </div>
 
@@ -33,8 +33,10 @@ useSeoMeta({
         [&_a]:underline [&_a]:underline-offset-4
         [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4
         [&_a:hover]:text-muted
+        [&_h2]:mt-8
         [&_li]:leading-relaxed
-        [&_ul]:list-disc [&_ul]:space-y-4 [&_ul]:pl-5
+        [&_s]:text-dimmed
+        [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:space-y-4 [&_ul]:pl-5
       "
     >
       <slot />

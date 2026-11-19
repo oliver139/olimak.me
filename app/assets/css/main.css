@@ -27,11 +27,15 @@
 
   /* Custom Transition Properties */
   --transition-property-font: color, font-size, font-weight, text-align;
+  --transition-property-space: margin, padding, gap;
   --transition-property-opacity: opacity, visibility;
   --transition-property-hidden-rows: opacity, visibility, grid-template-rows;
 }
 
 @layer base {
+  * {
+    @apply transition-[var(--transition-property-font),var(--transition-property-space),var(--transition-property-opacity)];
+  }
   /* Set after the old page is captured so the new theme renders live underneath. */
   .theme-square {
     view-transition-name: none;
@@ -46,7 +50,13 @@
   } */
 
   h1 {
-    @apply font-serif text-4xl sm:text-6xl;
+    @apply font-serif text-4xl sm:text-6xl mb-6;
+  }
+  h2 {
+    @apply font-serif text-2xl sm:text-3xl mb-3;
+  }
+  h3 {
+    @apply font-medium text-xl mb-3;
   }
 }
 

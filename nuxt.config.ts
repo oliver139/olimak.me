@@ -101,7 +101,21 @@ export default defineNuxtConfig({
         wrapperComponent: 'MarkdownPage',
         wrapperDiv: false,
         markdownOptions: {
+          linkify: true,
           typographer: false,
+        },
+        markdownSetup(md) {
+          const siteUrl = URL.parse(process.env.SITE_URL ?? '')
+          md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+            const link = tokens[index]!
+            const href = link.attrGet('href') ?? ''
+            const isWebLink = /^(?:https?:)?\/\//i.test(href)
+            if (isWebLink && (!siteUrl || URL.parse(href, siteUrl)?.origin !== siteUrl.origin)) {
+              link.attrSet('target', '_blank')
+              link.attrJoin('rel', 'noopener noreferrer')
+            }
+            return renderer.renderToken(tokens, index, options, env)
+          }
         },
         headEnabled: false,
         exportFrontmatter: false,
