@@ -3,15 +3,16 @@
 </script>
 
 <template>
-  <section
+  <UContainer
+    as="section"
     class="
-      flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col p-4
-      sm:p-6
-      lg:p-12 lg:px-8
+      flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col py-4
+      sm:py-6
+      lg:py-12
     "
   >
     <slot />
-  </section>
+  </UContainer>
 </template>
 
 <style lang="postcss" scoped>

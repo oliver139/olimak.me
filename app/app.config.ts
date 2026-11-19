@@ -18,7 +18,6 @@ export default defineAppConfig({
     header: {
       slots: {
         root: 'border-none',
-        container: 'max-w-none',
         content: 'overflow-hidden divide-y-0',
       },
     },
