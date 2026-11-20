@@ -68,6 +68,9 @@ useHead({
         variant: 'ghost',
         size: 'xl',
       }"
+      :ui="{
+        title: 'rounded-none outline-offset-8!',
+      }"
     >
       <template #title>
         <SiteLogo class="w-9" />

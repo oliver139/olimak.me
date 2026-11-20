@@ -67,6 +67,16 @@
     --ui-container: 120rem;
   }
 
+/* Keep the keyboard outline above Nuxt UI's layered link and button styles. */
+:where(a[href], button) {
+  @apply outline-current outline-offset-4;
+  outline-width: 2px;
+
+  &:focus-visible {
+    @apply outline-solid;
+  }
+}
+
 .page-enter-active,
 .page-leave-active {
   @apply transition-opacity duration-275 ease-[ease] motion-reduce:transition-none;
