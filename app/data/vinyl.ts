@@ -1,5 +1,6 @@
 export interface VinylRecord {
   id: string
+  discogsReleaseId?: number
   name: string
   author: string
   year: string
@@ -10,6 +11,7 @@ export interface VinylRecord {
 export const vinylRecords: VinylRecord[] = [
   {
     id: '00602478134791',
+    discogsReleaseId: 35065529,
     name: 'Prema',
     author: '藤井風 (Fujii Kaze)',
     year: '2025',
@@ -18,6 +20,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'MOON-28018',
+    discogsReleaseId: 2220409,
     name: 'Variety (ヴァラエティ)',
     author: '竹内まりや (Mariya Takeuchi)',
     year: '1984',
@@ -26,6 +29,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'MOVLP1377',
+    discogsReleaseId: 7001748,
     name: 'Winelight',
     author: 'Grover Washington Jr.',
     year: '2015',
@@ -34,6 +38,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'STRUT205LPB',
+    discogsReleaseId: 30631873,
     name: 'Remind Me: The Classic Elektra Recordings 1978–1984',
     author: 'Patrice Rushen',
     year: '2024',
@@ -42,6 +47,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: '19439843151',
+    discogsReleaseId: 18041503,
     name: 'Evangelion Finally',
     author: '高橋洋子 (Yoko Takahashi) / 林原めぐみ (Megumi Hayashibara)',
     year: '2021',
@@ -50,6 +56,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: '19439866211',
+    discogsReleaseId: 20638033,
     name: 'One Last Kiss',
     author: '宇多田ヒカル (Hikaru Utada)',
     year: '2021',
@@ -58,6 +65,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: '19958400411',
+    discogsReleaseId: 36691618,
     name: 'IRIS OUT / JANE DOE',
     author: '米津玄師 (Kenshi Yonezu)',
     year: '2026',
@@ -66,6 +74,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'CHPY1009',
+    discogsReleaseId: 30583492,
     name: 'Toradora! Best Album √HAPPYEND',
     author: 'Various Artists',
     year: '2024',
@@ -74,6 +83,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'SMP-002',
+    discogsReleaseId: 12827069,
     name: 'Jinji Kikko (金桔希子)',
     author: '落日飛車 (Sunset Rollercoaster)',
     year: '2018',
@@ -82,6 +92,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'FLJF-9535',
+    discogsReleaseId: 27712557,
     name: 'Timely!!',
     author: '杏里 (Anri)',
     year: '2023',
@@ -90,6 +101,7 @@ export const vinylRecords: VinylRecord[] = [
   },
   {
     id: 'KMKN-118',
+    discogsReleaseId: 26817545,
     name: '透明なガール (Toumei na Girl)',
     author: 'トキメキレコーズ (Tokimeki Records)',
     year: '2023',
