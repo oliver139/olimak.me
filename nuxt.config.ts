@@ -187,4 +187,8 @@ export default defineNuxtConfig({
     },
     baseUrl: process.env.SITE_URL,
   },
+
+  image: {
+    none: {},
+  },
 })
