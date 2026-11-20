@@ -14,7 +14,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '藤井風 (Fujii Kaze)',
     year: '2025',
     label: 'Republic Records',
-    size: 7,
+    size: 12,
   },
   {
     id: 'MOON-28018',
@@ -22,7 +22,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '竹内まりや (Mariya Takeuchi)',
     year: '1984',
     label: 'Moon Records',
-    size: 7,
+    size: 12,
   },
   {
     id: 'MOVLP1377',
@@ -30,7 +30,7 @@ export const vinylRecords: VinylRecord[] = [
     author: 'Grover Washington Jr.',
     year: '2015',
     label: 'Music On Vinyl',
-    size: 7,
+    size: 12,
   },
   {
     id: 'STRUT205LPB',
@@ -38,7 +38,7 @@ export const vinylRecords: VinylRecord[] = [
     author: 'Patrice Rushen',
     year: '2024',
     label: 'Strut Records',
-    size: 7,
+    size: 12,
   },
   {
     id: '19439843151',
@@ -46,7 +46,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '高橋洋子 (Yoko Takahashi) / 林原めぐみ (Megumi Hayashibara)',
     year: '2021',
     label: 'Milan Records',
-    size: 7,
+    size: 12,
   },
   {
     id: '19439866211',
@@ -54,7 +54,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '宇多田ヒカル (Hikaru Utada)',
     year: '2021',
     label: 'Milan Records',
-    size: 7,
+    size: 12,
   },
   {
     id: '19958400411',
@@ -62,7 +62,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '米津玄師 (Kenshi Yonezu)',
     year: '2026',
     label: 'Milan Records',
-    size: 7,
+    size: 12,
   },
   {
     id: 'CHPY1009',
@@ -70,7 +70,7 @@ export const vinylRecords: VinylRecord[] = [
     author: 'Various Artists',
     year: '2024',
     label: 'Kaiju Panda / Ookami Koubou',
-    size: 7,
+    size: 12,
   },
   {
     id: 'SMP-002',
@@ -78,7 +78,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '落日飛車 (Sunset Rollercoaster)',
     year: '2018',
     label: 'Sunset Music',
-    size: 7,
+    size: 12,
   },
   {
     id: 'FLJF-9535',
@@ -86,7 +86,7 @@ export const vinylRecords: VinylRecord[] = [
     author: '杏里 (Anri)',
     year: '2023',
     label: 'For Life Music',
-    size: 7,
+    size: 12,
   },
   {
     id: 'KMKN-118',
@@ -94,6 +94,6 @@ export const vinylRecords: VinylRecord[] = [
     author: 'トキメキレコーズ (Tokimeki Records)',
     year: '2023',
     label: 'Kissing Fish Records',
-    size: 7,
+    size: 12,
   },
 ]
