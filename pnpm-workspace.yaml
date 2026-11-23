@@ -9,6 +9,7 @@ minimumReleaseAgeExclude:
   - '@oliver139/*'
   - '@iconify-json/lucide@1.2.149'
   - seroval@1.7.3
+  - '@nuxt/cli@4.1.0'
 shellEmulator: true
 
 trustPolicy: no-downgrade
