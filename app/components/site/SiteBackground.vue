@@ -11,7 +11,10 @@ const isWaveRunning = shallowRef(false)
 
 // Start after hydration so browser preferences do not change the initial markup.
 onMounted(() => {
-  watch([() => props.waveActive, preferredMotion], ([active, motion]) => {
+  watch([
+    () => props.waveActive,
+    preferredMotion,
+  ], ([active, motion]) => {
     if (motion === 'reduce') {
       isWaveRunning.value = false
     } else if (active) {

@@ -1,4 +1,5 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+// eslint-disable antfu/reasonable-newline
+
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 import Markdown from 'unplugin-vue-markdown/vite'
@@ -44,7 +45,12 @@ export default defineNuxtConfig({
     head: {
       title: process.env.SITE_NAME,
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          href: '/favicon-96x96.png',
+          sizes: '96x96',
+        },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'shortcut icon', href: '/favicon.ico' },
       ],
@@ -153,9 +159,26 @@ export default defineNuxtConfig({
     defaultLocale: 'en',
 
     locales: [
-      { code: 'en', name: 'English', file: 'en.json', language: 'en', nuxtUiCode: 'en' },
-      { code: 'zh', name: '繁體中文', file: 'zh.json', language: 'zh-Hant', nuxtUiCode: 'zh_tw' },
-      { code: 'ja', name: '日本語', file: 'ja.json', language: 'ja' },
+      {
+        code: 'en',
+        name: 'English',
+        file: 'en.json',
+        language: 'en',
+        nuxtUiCode: 'en',
+      },
+      {
+        code: 'zh',
+        name: '繁體中文',
+        file: 'zh.json',
+        language: 'zh-Hant',
+        nuxtUiCode: 'zh_tw',
+      },
+      {
+        code: 'ja',
+        name: '日本語',
+        file: 'ja.json',
+        language: 'ja',
+      },
     ],
     detectBrowserLanguage: {
       useCookie: true,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { vinylRecords } from '~/data/vinyl'
+import { vinylRecords } from '@/data/vinyl'
 
 const title = computed(() => $t('collections.vinyl.title'))
 

@@ -2,7 +2,9 @@ export type ThemeToggleStyle = 'fade' | 'square'
 
 export async function toggleDark(event: MouseEvent, style: ThemeToggleStyle = 'fade') {
   const colorMode = useColorMode()
-  const nextMode = colorMode.value === 'dark' ? 'light' : 'dark'
+  const nextMode = colorMode.value === 'dark'
+    ? 'light'
+    : 'dark'
 
   if (typeof document.startViewTransition !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     colorMode.preference = nextMode
@@ -10,7 +12,9 @@ export async function toggleDark(event: MouseEvent, style: ThemeToggleStyle = 'f
   }
 
   const button = event.currentTarget
-  const rect = style === 'square' && button instanceof Element ? button.getBoundingClientRect() : undefined
+  const rect = style === 'square' && button instanceof Element
+    ? button.getBoundingClientRect()
+    : undefined
   const root = document.documentElement
   const transition = document.startViewTransition(async () => {
     root.classList.toggle('theme-square', Boolean(rect))
@@ -36,7 +40,9 @@ export async function toggleDark(event: MouseEvent, style: ThemeToggleStyle = 'f
   const enteringDark = nextMode === 'dark'
   // In light mode, cut a growing square out of the old dark snapshot.
   const outline = enteringDark ? '' : '0 0, 100% 0, 100% 100%, 0 100%, 0 0, '
-  const clipPath = (enteringDark ? [radius, 0] : [0, radius]).map((r) => {
+  const clipPath = (enteringDark
+    ? [radius, 0]
+    : [0, radius]).map((r) => {
     const left = x - r
     const right = x + r
     const top = y - r
