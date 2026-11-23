@@ -27,7 +27,7 @@ useHead({ title })
       <p class="text-lg">{{ $t('collections.recipe.intro') }}</p>
     </div>
 
-    <ul class="grid gap-8 md:grid-cols-2 lg:grid-col-auto-fill-70">
+    <ul class="grid gap-8 md:grid-cols-2 lg:grid-col-auto-fill-65">
       <!-- <ul class="grid grid-cols-2 gap-6"> -->
       <li v-for="record in records" :key="record.id" class="grid content-start gap-4 max-lg:grid-cols-[7rem_auto]">
         <NuxtImg
