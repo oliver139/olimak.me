@@ -90,4 +90,13 @@ export const cassetteTape: CassetteTape[] = [
     year: '2025',
     label: 'Kind of Blue Records',
   },
+  {
+    id: 'MOCT-28011',
+    discogsReleaseId: 11490860,
+    sourceUrl: 'https://www.discogs.com/release/11490860',
+    name: 'Variety',
+    author: 'Mariya Takeuchi',
+    year: '1984',
+    label: 'Moon Records',
+  },
 ]
