@@ -6,11 +6,16 @@ export default defineConfig({
   interactive: true,
   cooldown: (name) => {
     const prefixes = [
-      '@oliver139/',
+      '@antfu/',
       '@iconify-json/',
+      '@nuxt/',
+      '@oliver139/',
+      'vue',
     ]
 
-    return prefixes.some(prefix => name.startsWith(prefix)) ? 0 : 7
+    return prefixes.some(prefix => name.startsWith(prefix))
+      ? 0
+      : 7
   },
   reject: [
     'pnpm',
@@ -21,6 +26,8 @@ export default defineConfig({
       'typescript',
     ]
 
-    return minor.includes(name) ? 'minor' : 'latest'
+    return minor.includes(name)
+      ? 'minor'
+      : 'latest'
   },
 })
