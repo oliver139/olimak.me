@@ -50,7 +50,7 @@ useHead({
               group border-b border-current p-2 pt-3
               hover:pl-4
               [&.active]:border-dashed
-            ` : 'border-b border-transparent [&.active]:border-current'"
+            ` : 'underline-offset-8 [&.active]:underline'"
             active-class="active"
           >
             <span>{{ $t(item.label) }}</span>
