@@ -11,7 +11,7 @@ useHead({ title })
   <div class="space-y-10">
     <div>
       <h1 class="mb-6">{{ title }}</h1>
-      <p class="text-lg">{{ $t('collections.recipe.intro') }}</p>
+      <p class="text-lg">{{ $t('collections.vinyl.intro') }}</p>
     </div>
 
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-col-auto-fill-60 lg:gap-8">
