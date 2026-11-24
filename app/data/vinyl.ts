@@ -1,7 +1,7 @@
 export type VinylSize = 7 | 10 | 12
 export interface VinylRecord {
   id: string
-  discogsReleaseId?: number
+  discogsReleaseId: number
   name: string
   author: string
   year: string
