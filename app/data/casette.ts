@@ -8,7 +8,7 @@ export interface CassetteTape {
   label: string
 }
 
-export const cassetteTape: CassetteTape[] = [
+export const cassetteTapes: CassetteTape[] = [
   {
     id: 'MHTL-21',
     discogsReleaseId: 38525547,
