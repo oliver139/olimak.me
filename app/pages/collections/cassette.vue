@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import DummyVinyl from '@/components/DummyVinyl.vue'
 import { cassetteTapes } from '@/data/casette'
 
 const title = computed(() => $t('collections.cassette.title'))
