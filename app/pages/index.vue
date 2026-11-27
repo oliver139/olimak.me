@@ -10,6 +10,7 @@ definePageMeta({
 <template>
   <div>
     <HomeHero />
+    <CareerPath />
   </div>
 </template>
 

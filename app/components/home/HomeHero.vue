@@ -25,6 +25,7 @@ const contactList: Contact[] = [
 
 <template>
   <div
+    id="greetings"
     class="
       hero flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col justify-between
       gap-8 py-6
