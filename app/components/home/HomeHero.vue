@@ -27,14 +27,13 @@ const contactList: Contact[] = [
   <div
     class="
       hero flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col justify-between
-      gap-8 py-4
-      sm:py-6
+      gap-8 py-6
       lg:px-4 lg:py-12
     "
     aria-labelledby="home-hero-title"
   >
     <HomeHeroGraphic class="size-40 shrink-0 self-end sm:size-48 lg:size-56" />
-    <div class="space-y-6 pb-8">
+    <div class="space-y-4 pb-4 lg:space-y-6">
       <ul class="flex gap-2">
         <li v-for="contact in contactList" :key="contact.name">
           <UButton
