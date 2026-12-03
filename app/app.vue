@@ -73,7 +73,8 @@ useHead({
       }"
     >
       <template #title>
-        <SiteLogo class="w-9" />
+        <!-- <SiteLogo class="w-9" /> -->
+        <SiteAnimatedLogo class="h-[50px]" effect-type="hover" />
       </template>
       <template #right>
         <ReuseMenu class="mr-2 hidden lg:flex" />
