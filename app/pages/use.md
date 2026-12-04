@@ -90,3 +90,4 @@ description: use.description
 ## Misc.
 
 - [Raycast](https://raycast.com/) - A better spotlight for MacOS
+- [Mac Mouse Fix](https://macmousefix.com/) - Better mouse config for MacOS

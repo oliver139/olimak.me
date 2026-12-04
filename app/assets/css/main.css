@@ -58,6 +58,10 @@
   h3 {
     @apply font-medium text-xl mb-3;
   }
+
+  li li {
+    @apply list-[circle]
+  }
 }
 
   :root {
