@@ -15,21 +15,24 @@ description: use.description
 - PC: AMD Ryzen 5600X + AMD RX 6700 XT
 - Nintendo Switch 2
 - New Nintendo 3DS LL
-- Joypad: 8BitDo Pro 3 / 8BitDo 64
+- Joypad:
+  - 8BitDo: 8BitDo Pro 3 / 8BitDo 64 / 8BitDo Ultimate Mobile Gaming Controller
+  - GameSir: GameSir Super Nova
+  - IINE: IINE Chronos Controller
 
 ### Music
 
-- Sony WF-1000Xm5 Black
-- Audio-Technica Sound Burger
-- AUREX Walky AX-W10C
-- Onkyo DP-X1A 2.5mm output
+- Earphone: Sony WF-1000XM5 Black
+- Vinyl Player: Audio-Technica Sound Burger
+- Cassette Player: AUREX Walky AX-W10C
+- Music Player: Onkyo DP-X1A with 2.5mm output
 
 ### Coffee
 
 - Grinder: 1ZPresso K-MAX / Comandante C40 (w/ Lilydrip Handle) / Nuttii OX Pro / Outin Fino
-- Funnel: Hario V60 02 / Hario V60 02 Switch / Kalita Wave 155 / ~~Tricolate Brewer~~
+- Funnel: Hario V60-02 / Hario V60-02 Switch / Kalita Wave 155 / ~~Tricolate Brewer~~
 - Kettle: Timemore Fish / Minos Pour Over Kettle
-- Scale: Timemore Black Mirror Basic+ / Timemore Black Mirror Nano / Nuttii Geometry Cube / Grinista Tempo
+- Scale: Timemore Black Mirror Basic+ / Timemore Black Mirror Nano / Nuttii Geometry Cube / Grinista Tempo (waiting)
 - Brewer: AeroPress Clear (w/ Fellow Prismo) / Outin Mino / Timemore Icicle Cold Brewer
 - Other: Subminimal NanoFoamer PRO / ANKOMN vacuum container / Nitori push vacuum container
 

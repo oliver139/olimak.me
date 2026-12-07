@@ -34,6 +34,7 @@ useSeoMeta({
         [&_a:hover]:text-muted
         [&_h2]:mt-8
         [&_li]:leading-relaxed
+        [&_li_ul]:mt-2 [&_li_ul]:mb-4 [&_li_ul]:space-y-2!
         [&_s]:text-dimmed
         [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:space-y-4 [&_ul]:pl-5
       "
