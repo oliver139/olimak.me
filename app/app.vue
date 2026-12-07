@@ -88,6 +88,7 @@ useHead({
           target="_blank"
           :aria-label="$t('site.githubProfile')"
         />
+        <SiteBgmToggle />
         <ThemeToggler toggle-style="square" />
       </template>
       <template #content="{ close }">

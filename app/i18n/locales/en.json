@@ -44,6 +44,10 @@
   "site": {
     "logoText": "Oliver's personal site",
     "githubProfile": "GitHub profile (opens in a new tab)",
+    "bgm": {
+      "mute": "Mute background music",
+      "play": "Play background music"
+    },
     "closeMenu": "Close menu",
     "menu": {
       "home": "Home",
