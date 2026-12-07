@@ -34,11 +34,11 @@ useHead({ title })
             class="aspect-square w-full bg-white object-contain"
           >
             <img
-              v-if="isLoaded "
+              v-show="isLoaded"
               v-bind="imgAttrs"
               :src="src"
             >
-            <div v-else class="aspect-square w-full p-8">
+            <div v-if="!isLoaded" class="aspect-square w-full p-8">
               <UIcon name="i-ph-cassette-tape-thin" class="block size-full" />
             </div>
           </NuxtImg>

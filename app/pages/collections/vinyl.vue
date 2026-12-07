@@ -28,11 +28,11 @@ useHead({ title })
             class="aspect-square w-full bg-white object-contain"
           >
             <img
-              v-if="isLoaded"
+              v-show="isLoaded"
               v-bind="imgAttrs"
               :src="src"
             >
-            <DummyVinyl v-else :size="record.size" class="aspect-square w-100 max-w-full p-2 lg:p-8" />
+            <DummyVinyl v-if="!isLoaded" :size="record.size" class="aspect-square w-100 max-w-full p-2 lg:p-8" />
           </NuxtImg>
 
           <div>
