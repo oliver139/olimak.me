@@ -1,16 +1,8 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: {
-    name: 'default',
-    props: { class: 'py-0!' },
-  },
-})
 </script>
 
 <template>
-  <div>
-    <HomeHero />
-  </div>
+  <HomeHero class="-my-4 sm:-my-6 lg:-my-12" />
 </template>
 
 <style scoped>
