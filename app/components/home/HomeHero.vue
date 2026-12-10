@@ -1,26 +1,9 @@
 <script setup lang="ts">
-interface Contact {
-  name: string
-  href: string
-  icon: string
-}
-const contactList: Contact[] = [
-  {
-    name: 'Bluesky',
-    icon: 'i-bxl-github',
-    href: 'https://github.com/oliver139',
-  },
-  {
-    name: 'GitHub',
-    icon: 'i-bxl-bluesky',
-    href: 'https://bsky.app/profile/oliver139.dev',
-  },
-  {
-    name: 'X',
-    icon: 'i-bxl-twitter-x',
-    href: 'https://x.com/oliver139_dev',
-  },
-]
+import { contactList } from '@/data/personal'
+</script>
+
+<script setup lang="ts">
+
 </script>
 
 <template>
