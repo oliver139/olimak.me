@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { japanVisits } from '~/data/japan-visits'
+import { japanVisits } from '@/data/japan-visits'
 
 const { t } = useI18n()
 const title = computed(() => t('site.menu.japan'))
@@ -10,7 +10,7 @@ useHead({ title })
 </script>
 
 <template>
-  <div class="w-full space-y-10 pb-8">
+  <div class="w-full space-y-10">
     <div class="space-y-6">
       <h1 class="font-serif text-4xl/tight text-highlighted sm:text-6xl">{{ title }}</h1>
       <p class="text-lg/relaxed text-toned">{{ $t('unlockJapan.intro') }}</p>

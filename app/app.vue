@@ -110,14 +110,23 @@ useHead({
       </template>
     </UHeader>
 
-    <UMain>
-      <NuxtRouteAnnouncer />
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+    <NuxtRouteAnnouncer />
+    <NuxtPage v-slot="{ Component, route: pageRoute }" :page-key="page => page.path" :transition="{ name: 'page', mode: 'out-in' }">
+      <div>
+        <UMain>
+          <NuxtLayout>
+            <component :is="Component" />
+          </NuxtLayout>
+        </UMain>
 
-    <!-- <UFooter /> -->
+        <UFooter v-if="pageRoute.meta.showFooter !== false" class="border-t">
+          <template #left>
+            <small>Copyright © 2026 Oliver Mak. All rights reserved • Credits</small>
+            <!-- https://opentracks.com/bgm/detail/16441 -->
+          </template>
+        </UFooter>
+      </div>
+    </NuxtPage>
 
     <SiteBackground :wave-active="isHomePage" />
   </UApp>

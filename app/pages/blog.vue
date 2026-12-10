@@ -2,7 +2,9 @@
 </script>
 
 <template>
-  <h1>{{ $t('site.menu.blog') }}</h1>
+  <div>
+    <h1>{{ $t('site.menu.blog') }}</h1>
+  </div>
 </template>
 
 <style scoped>

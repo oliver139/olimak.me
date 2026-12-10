@@ -1,8 +1,16 @@
 <script setup lang="ts">
+definePageMeta({
+  showFooter: false,
+  layout: {
+    props: {
+      noYPadding: true,
+    },
+  },
+})
 </script>
 
 <template>
-  <HomeHero class="-my-4 sm:-my-6 lg:-my-12" />
+  <HomeHero />
 </template>
 
 <style scoped>

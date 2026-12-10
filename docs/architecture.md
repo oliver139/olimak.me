@@ -22,10 +22,10 @@ The checked-in `pnpm-lock.yaml` contains multiple YAML documents: package-manage
 
 ## Rendering and component ownership
 
-The composition is `app/app.vue` → `UApp` → `UMain` → `NuxtLayout` → `NuxtPage`. The shell also owns `UHeader`, desktop/mobile navigation, `NuxtRouteAnnouncer`, the theme button, and the fixed background.
+In `app/app.vue`, the outer `NuxtPage` uses the route path as its key. Its scoped slot groups `UMain`, the layout and page content, and the optional footer under one element. Nuxt fades that element out before fading in the next one. The header, navigation, route announcer, theme button, and fixed background stay mounted across routes.
 
 - `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
-- `app/layouts/default.vue` supplies the padded, minimum-height section around page content. It contains no header or footer. `SiteHeader.vue` and `SiteFooter.vue` are placeholder components not referenced by the current shell; its `UFooter` is commented out.
+- `app/layouts/default.vue` supplies the minimum-height section around page content. The home route disables its vertical padding through the `noYPadding` layout prop and hides the shell's `UFooter` through `showFooter` page metadata.
 - `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`. The `/use` route is a Markdown page. `side-quests.vue` also sets a translated document title.
 - `app/components/site/` holds the logo, theme button, background, and sidebar decoration. Component discovery has `pathPrefix: false`, so names must be unique across folders.
 - `app/components/HiddenRow.vue` is a reusable grid-row reveal component with an inert hidden state; it has no current application consumer.

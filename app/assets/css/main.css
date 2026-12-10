@@ -84,7 +84,7 @@
 
 .page-enter-active,
 .page-leave-active {
-  @apply transition-opacity duration-275 ease-[ease] motion-reduce:transition-none;
+  @apply transition-opacity duration-350 ease-[ease] motion-reduce:transition-none;
 }
 
 .page-enter-from,
