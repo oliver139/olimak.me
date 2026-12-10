@@ -53,6 +53,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@iconify-json/bxl": "^1.2.4",
+    "@iconify-json/hugeicons": "^1.2.36",
     "@iconify-json/iconoir": "^1.2.12",
     "@iconify-json/lucide": "^1.2.158",
     "@iconify-json/ph": "^1.2.2",

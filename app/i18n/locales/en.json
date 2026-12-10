@@ -51,6 +51,7 @@
     "closeMenu": "Close menu",
     "menu": {
       "home": "Home",
+      "about": "About",
       "sideQuests": "Side Quests",
       "use": "Use",
       "collections": "Collections",
