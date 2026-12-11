@@ -1,40 +1,51 @@
 <script setup lang="ts">
-interface AboutSectionProps {
+interface AboutCardProps {
   title: string
   icon?: string
 }
 
-const [DefineAboutCard, AboutCard] = createReusableTemplate<AboutSectionProps>({ inheritAttrs: false })
-const title = computed(() => $t('site.menu.about'))
+const [DefineAboutCard, AboutCard] = createReusableTemplate<AboutCardProps>({ inheritAttrs: false })
+const { t } = useI18n()
+const title = computed(() => t('site.menu.about'))
+const description = computed(() => t('about.description'))
 
-useHead({ title })
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  twitterTitle: title,
+  twitterDescription: description,
+})
 
 // const menu =
 </script>
 
 <template>
-  <section id="self-intro" class="space-y-8 text-justify">
-    <h2 class="text-5xl">Nice to meet you!</h2>
+  <div id="self-intro" class="space-y-8 text-justify">
+    <h1 class="text-5xl">Nice to meet you!</h1>
 
     <DefineAboutCard v-slot="{ title: sectionTitle, icon: titleIcon, $slots }">
-      <div
+      <section
         class="
-          text-normal space-y-4 border p-8
-          lg:text-lg
+          text-normal space-y-4 border p-6
+          lg:p-8 lg:text-lg
           xl:text-xl
+          [&_a:hover]:text-muted
         "
       >
-        <h3
+        <h2
           class="
             flex items-center gap-2 font-mono text-xl
+            font-medium heading-prompt
             lg:text-2xl
           "
         >
-          <span>&gt; {{ sectionTitle }}</span>
+          {{ sectionTitle }}
           <UIcon v-if="titleIcon" :name="titleIcon" class="text-2xl lg:text-3xl" />
-        </h3>
+        </h2>
         <component :is="$slots.default" />
-      </div>
+      </section>
     </DefineAboutCard>
 
     <AboutCard title="About Me" icon="i-iconoir-user">
@@ -54,7 +65,7 @@ useHead({ title })
       <p>Outside of programming, I enjoy brewing coffee and currently having a bit interest in making cocktails. Recently I am thinking of taking relevant courses to learn more about it. I shared some of my recipe <NuxtLinkLocale to="/collections/recipes" class="italic underline underline-offset-4">here</NuxtLinkLocale>.</p>
       <p>I am also collecting vinyl records and cassette tapes. See my collection <NuxtLinkLocale to="/collections" class="italic underline underline-offset-4">here</NuxtLinkLocale></p>
     </AboutCard>
-  </section>
+  </div>
 </template>
 
 <style scoped>

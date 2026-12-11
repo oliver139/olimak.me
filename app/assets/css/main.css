@@ -32,6 +32,10 @@
   --transition-property-hidden-rows: opacity, visibility, grid-template-rows;
 }
 
+@utility heading-prompt {
+  @apply before:content-['>'/''];
+}
+
 @layer base {
   * {
     @apply transition-[var(--transition-property-font),var(--transition-property-space),var(--transition-property-opacity)];
