@@ -63,18 +63,14 @@
     @apply font-medium text-xl mb-3;
     @apply transition-font;
   }
-
-  li li {
-    @apply list-[circle]
-  }
 }
 
-  :root {
-    --ui-primary: light-dark(var(--color-primary-800), var(--color-primary-200));
-    --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
-    --ui-header-height: 7rem;
-    --ui-container: 120rem;
-  }
+:root {
+  --ui-primary: light-dark(var(--color-primary-800), var(--color-primary-200));
+  --ui-text: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+  --ui-header-height: 7rem;
+  --ui-container: 120rem;
+}
 
 /* Keep the keyboard outline above Nuxt UI's layered link and button styles. */
 :where(a[href], button) {
