@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { JapanPrefectureCode, JapanVisits, JapanVisitStatus } from '~/data/japan-prefectures'
-import { japanPrefectures } from '~/data/japan-prefectures'
+import type { JapanPrefectureCode, JapanVisits, JapanVisitStatus } from '@/data/japan-prefectures'
+import { japanPrefectures } from '@/data/japan-prefectures'
 
 interface Props {
   visits: JapanVisits
