@@ -21,6 +21,13 @@ export default defineAppConfig({
         content: 'overflow-hidden divide-y-0',
       },
     },
+    footer: {
+      slots: {
+        container: 'py-4',
+        center: 'hidden',
+        right: 'items-center',
+      },
+    },
     main: {
       base: 'min-h-[calc(100dvh-var(--ui-header-height))]',
     },

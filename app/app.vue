@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import * as locales from '@nuxt/ui/locale'
+import { contactList } from '@/data/personal'
 
 const { localeProperties } = useI18n()
 const route = useRoute()
@@ -119,10 +120,31 @@ useHead({
           </NuxtLayout>
         </UMain>
 
-        <UFooter v-if="pageRoute.meta.showFooter !== false" class="border-t">
+        <UFooter
+          v-if="pageRoute.meta.showFooter !== false"
+          class="border-t"
+        >
           <template #left>
-            <small>Copyright © 2026 Oliver Mak. All rights reserved • Credits</small>
+            <small>© 2026 by Oliver Mak • Credits</small>
             <!-- https://opentracks.com/bgm/detail/16441 -->
+          </template>
+          <template #right>
+            <ul class="flex gap-3">
+              <li v-for="contact in contactList" :key="contact.name">
+                <UButton
+                  color="primary"
+                  class="flex p-0"
+                  variant="ghost"
+                  :icon="contact.icon"
+                  :to="contact.href"
+                  target="_blank"
+                  :ui="{
+                    leadingIcon: 'size-6',
+                  }"
+                  :aria-label="contact.name"
+                />
+              </li>
+            </ul>
           </template>
         </UFooter>
       </div>
