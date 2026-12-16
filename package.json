@@ -31,6 +31,7 @@
     "generate": "nuxi generate",
     "preview": "nuxi preview",
     "postinstall": "nuxi prepare",
+    "pr:refresh": "node scripts/pull-requests/refresh.ts",
     "lint": "eslint --cache",
     "lint:fix": "eslint --cache --fix",
     "lint:inspect": "eslint --inspect-config"
