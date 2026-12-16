@@ -26,7 +26,8 @@ In `app/app.vue`, the outer `NuxtPage` uses the route path as its key. Its scope
 
 - `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
 - `app/layouts/default.vue` supplies the minimum-height section around page content. The home route disables its vertical padding through the `noYPadding` layout prop and hides the shell's `UFooter` through `showFooter` page metadata.
-- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`. The `/use` route is a Markdown page. `side-quests.vue` also sets a translated document title.
+- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`. The `/use` route is a Markdown page.
+- `app/pages/side-quests.vue` keeps a translated document title, renders a `CreationPreview` modal for each entry in `app/data/creations.ts`, and imports the checked-in [pull request snapshot](pull-requests.md). The page never queries GitHub during rendering.
 - `app/components/site/` holds the logo, theme button, background, and sidebar decoration. Component discovery has `pathPrefix: false`, so names must be unique across folders.
 - `app/components/HiddenRow.vue` is a reusable grid-row reveal component with an inert hidden state; it has no current application consumer.
 - `app/utils/view-transition.client.ts` exports `toggleDark` and its style type. The theme button invokes it on click. It uses browser APIs, feature-detects View Transitions, and bypasses animation for reduced motion; the filename alone is not proof that arbitrary new call sites are SSR-safe.
@@ -77,7 +78,7 @@ The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes
 
 Use the commands and validation policy in [AGENTS.md](../AGENTS.md). `pnpm install` runs `nuxi prepare` through `postinstall`; ESLint and TypeScript configuration depend on generated `.nuxt/` files. If dependencies or generated configuration are missing, report validation as blocked.
 
-There is no application test suite, test runner configuration, test script, or dedicated typecheck script. No GitHub Actions workflow is checked in. Testing skill reference files under `.agents/skills/` are not application tests. Lint success is not evidence of passing tests or typechecking.
+There is no application test suite, test runner configuration, test script, or dedicated typecheck script. The GitHub Actions workflow refreshes the PR snapshot on public `main`. Testing skill reference files under `.agents/skills/` are not application tests. Lint success is not evidence of passing tests or typechecking.
 
 `pnpm lint` is the routine check, including for documentation. Run `pnpm build` before a push and do not push if it fails. `pnpm generate` is available for requested static output; it does not establish that production uses static hosting. Browser checks are task-dependent, not an existing automated workflow.
 

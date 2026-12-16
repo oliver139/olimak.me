@@ -1,0 +1,54 @@
+name: Refresh pull requests
+
+on:
+  schedule:
+    - cron: '17 0 * * *' # 08:17 in Hong Kong
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    if: github.event.repository.visibility == 'public' && !github.event.repository.fork && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: refresh-pull-requests
+    permissions:
+      contents: write
+    env:
+      SNAPSHOT: app/data/pull-requests.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3
+        with:
+          install: false
+
+      - name: Refresh the public PR snapshot
+        id: refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pnpm pr:refresh
+          changes=$(git status --porcelain -- "$SNAPSHOT")
+          if [ -n "$changes" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate the updated site
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm build
+
+      - name: Publish the updated snapshot
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh public pull requests' -- "$SNAPSHOT"
+          gh auth setup-git
+          git push origin HEAD:main
