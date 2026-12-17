@@ -47,7 +47,7 @@ export const coffeeRecipes = [
   },
   {
     icon: 'AeroPress',
-    tools: 'AeroPress with Fellow Prismo',
+    tools: 'AeroPress w/ Fellow Prismo',
     grinder: '1Zpresso',
     ticks: '4',
     coffeeBeans: '20g',
