@@ -61,11 +61,11 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
               [&_dt]:font-semibold
             "
           >
-            <div class="hidden!">
+            <div class="sr-only">
               <dt>Tools:</dt>
               <dd>{{ recipe.tools }}</dd>
             </div>
-            <div class="hidden!">
+            <div class="sr-only">
               <dt>Method:</dt>
               <dd>{{ recipe.method }}</dd>
             </div>
