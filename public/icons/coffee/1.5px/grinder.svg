@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Coffee grinder</title>
+  <path d="M19 15v-5a1 1 0 0 1 1-1h4c2.5 0 7.5 6 10 6h5v-4" />
+  <path d="M34.75 6.5c0-4 8.5-4 8.5 0 0 2-1.25 4.5-4.25 4.5s-4.25-2.5-4.25-4.5Z" />
+  <ellipse cx="19" cy="15" rx="9" ry="2" />
+  <path d="M10 15v17.5a9 2 0 0 0 18 0V15M11 33.42V42a8 2 0 0 0 16 0v-8.58" />
+  <path d="M10 21a9 2 0 0 0 18 0M14 16.66v2M19 17v2.75M24 16.66v2" />
+</svg>

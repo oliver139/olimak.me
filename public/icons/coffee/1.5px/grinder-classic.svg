@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Tabletop coffee grinder</title>
+  <path d="M24 13.85V8.5h2.5c3.25 0 5 2.25 9.58 2.25V7.09" />
+  <circle cx="36.08" cy="4.09" r="3" />
+  <path d="M10.08 13.85h27.84c0 5.51-4.06 9.28-9.28 10.44v2.9m-9.28 0v-2.9c-5.22-1.16-9.28-4.93-9.28-10.44" />
+  <path d="M6.6 27.19h34.8M8.92 27.19v19.72h30.16V27.19M6.6 46.91h34.8" />
+  <rect x="13.56" y="31.83" width="20.88" height="10.44" rx="1.45" />
+  <circle cx="24" cy="37.05" r="1.74" fill="currentColor" stroke="none" />
+</svg>

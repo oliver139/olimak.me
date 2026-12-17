@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Timemore Icicle Cold Brewer</title>
+  <ellipse cx="24" cy="6" rx="5.5" ry="2" />
+  <path d="m18.5 6-.5 7.5a6 1.5 0 0 0 12 0L29.5 6" />
+  <path d="m18 13.5-1.75 28c-.25 3.5 15.75 3.5 15.5 0L30 13.5" />
+  <path d="M21.5 14.75v22.5c0 1.75 5 1.75 5 0v-22.5M21.5 26.25q2.5 1 5 0" />
+</svg>

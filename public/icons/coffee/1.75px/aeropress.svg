@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <title>AeroPress</title>
+  <ellipse cx="24" cy="6" rx="11.25" ry="2.25" />
+  <path d="M17 7.75v4.75l-2 1M31 7.75v4.75l2 1" />
+  <path d="M15 13.5a9 1.5 0 0 0 18 0v20.25a9 1.5 0 0 1-18 0Z" />
+  <path d="M33 17.55a9 1.5 0 0 1-6 1.414M33 21.6a9 1.5 0 0 1-4 1.247M33 25.65a9 1.5 0 0 1-6 1.414M33 29.7a9 1.5 0 0 1-4 1.247" />
+  <path d="m15 33.75-6 2.5v1.5l6 1.5h18l6-1.5v-1.5l-6-2.5M15 39.25v3.25c0 2 18 2 18 0v-3.25" />
+</svg>

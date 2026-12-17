@@ -187,6 +187,13 @@ export default defineNuxtConfig({
     baseUrl: process.env.SITE_URL,
   },
 
+  icon: {
+    customCollections: [
+      { prefix: 'coffee150', dir: './public/icons/coffee/1.5px' },
+      { prefix: 'coffee175', dir: './public/icons/coffee/1.75px' },
+    ],
+  },
+
   image: {
     none: {},
   },
