@@ -24,7 +24,13 @@ useHead({ title })
             </div>
             <div>
               <dt>Grinder Setting:</dt>
-              <dd>{{ recipe.grinderSetting }}</dd>
+              <dd class="text-start!">
+                {{ recipe.grinder }}
+                <template v-if="recipe.ticks">
+                  <br>
+                  <span class="italic">{{ recipe.ticks }} ticks</span>
+                </template>
+              </dd>
             </div>
             <div>
               <dt>Coffee Beans:</dt>

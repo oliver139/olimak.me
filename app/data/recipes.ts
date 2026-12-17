@@ -1,6 +1,8 @@
 export interface CoffeeRecipe {
+  icon: 'Tricolate' | 'AeroPress' | 'Icicle' | 'V60' | 'Kalita'
   tools: string
-  grinderSetting: string
+  grinder: string
+  ticks?: string
   coffeeBeans: string
   output: string
   ratio: string
@@ -9,28 +11,23 @@ export interface CoffeeRecipe {
   note?: string
 }
 
-export const coffeeRecipes: CoffeeRecipe[] = [
+export const coffeeRecipes = [
   {
+    icon: 'Tricolate',
     tools: 'Tricolate',
-    grinderSetting: 'Nuttii OX 13 ticks',
+    grinder: 'Nuttii OX',
+    ticks: '13',
     coffeeBeans: '15g',
     output: '250g',
     ratio: '1:16.7',
-    expectedTime: '3:00 – 4:00',
+    expectedTime: '3–4 mins',
     method: 'Pour-over',
   },
   {
-    tools: 'AeroPress',
-    grinderSetting: '1Zpresso 7–7.5 ticks',
-    coffeeBeans: '15g',
-    output: '180g',
-    ratio: '1:12',
-    expectedTime: '3:00',
-    method: 'Hybrid',
-  },
-  {
+    icon: 'Icicle',
     tools: 'Timemore Icicle Cold Brewer',
-    grinderSetting: '1Zpresso 7 ticks',
+    grinder: '1Zpresso',
+    ticks: '7',
     coffeeBeans: '34g',
     output: '340g',
     ratio: '1:10',
@@ -38,8 +35,21 @@ export const coffeeRecipes: CoffeeRecipe[] = [
     method: 'Cold Brew',
   },
   {
+    icon: 'AeroPress',
+    tools: 'AeroPress',
+    grinder: '1Zpresso',
+    ticks: '7–7.5',
+    coffeeBeans: '15g',
+    output: '180g',
+    ratio: '1:12',
+    expectedTime: '3:00',
+    method: 'Hybrid',
+  },
+  {
+    icon: 'AeroPress',
     tools: 'AeroPress with Fellow Prismo',
-    grinderSetting: '1Zpresso 4 ticks',
+    grinder: '1Zpresso',
+    ticks: '4',
     coffeeBeans: '20g',
     output: '50g',
     ratio: '1:2.5',
@@ -48,8 +58,9 @@ export const coffeeRecipes: CoffeeRecipe[] = [
     note: 'Stir 20s, wait 40s',
   },
   {
+    icon: 'V60',
     tools: 'V60',
-    grinderSetting: '比Pour-over再幼',
+    grinder: 'Finer than Pour-over',
     coffeeBeans: '20g',
     output: '110g',
     ratio: '1:5.5',
@@ -57,8 +68,10 @@ export const coffeeRecipes: CoffeeRecipe[] = [
     method: 'Cold Pour-over',
   },
   {
+    icon: 'Kalita',
     tools: 'Kalita 155',
-    grinderSetting: 'Nuttii OX 10 ticks',
+    grinder: 'Nuttii OX',
+    ticks: '10',
     coffeeBeans: '20g',
     output: '300g',
     ratio: '1:15',
@@ -67,8 +80,10 @@ export const coffeeRecipes: CoffeeRecipe[] = [
     note: '40g bloom > 250 > 300',
   },
   {
+    icon: 'Kalita',
     tools: 'Kalita 155',
-    grinderSetting: 'C40 22 ticks',
+    grinder: 'C40',
+    ticks: '22',
     coffeeBeans: '15g',
     output: '225g',
     ratio: '1:15',
@@ -76,4 +91,4 @@ export const coffeeRecipes: CoffeeRecipe[] = [
     method: 'Pour-over',
     note: '30g bloom > 95 > 160 > 225',
   },
-]
+] satisfies CoffeeRecipe[]
