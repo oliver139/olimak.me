@@ -21,6 +21,12 @@ The [refresh workflow](../.github/workflows/refresh-pull-requests.yml) runs only
 
 The workflow uses GitHub’s built-in token. Only a changed snapshot triggers a frozen install, lint and build. After those checks pass, the bot commits just the generated TypeScript module and pushes to `main`. Branch rules must allow this push. If it fails, inspect the run log and rerun from the latest `main` after resolving the issue.
 
-When deploying to Cloudflare, connect the repository through Git integration and enable production builds on `main`, including changes to the snapshot. The next successful deployment publishes the updated list. There is no runtime GitHub token or separate storage service to configure.
-
 GitHub can [disable scheduled workflows after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). If this happens, re-enable the workflow in Actions and run it manually to catch up.
+
+## Cloudflare deployment
+
+1. Build from the committed `app/data/pull-requests.ts` on `main`. Keep `pnpm pr:refresh` out of the Cloudflare build. The list needs no GitHub token, scheduled Worker or separate storage on Cloudflare.
+2. While the repository is private, both workflow triggers skip the refresh job. The site can still deploy. To update the list, follow the local refresh steps above and commit the resulting snapshot. Keep the repository visibility and workflow guard unchanged during deployment.
+3. With Cloudflare Git integration, enable production builds for `main` and make sure any build watch paths include `app/data/pull-requests.ts`. A change to that file alone should trigger a deployment.
+4. If deploying through GitHub Actions instead, account for [GitHub’s workflow trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow). The refresh bot pushes with `GITHUB_TOKEN`, so a separate workflow listening only for `push` will miss those updates. In that setup, explicitly deploy the new commit after a successful refresh that changed the snapshot.
+5. Verify `/side-quests` against the deployed commit. Compare the first PR link, status icon and desktop star count with the snapshot. After the first snapshot-only update, confirm that Cloudflare deployed the new commit SHA. An unchanged refresh produces no commit.
