@@ -79,17 +79,7 @@
     "avatar": "Repository owner’s avatar for {repository}",
     "stars": "Repository stars",
     "screenshot": "Screenshot placeholder for {name}",
-    "visit": "Visit {name}",
-    "lingder": {
-      "name": "Lingder",
-      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "details": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    },
-    "maru": {
-      "name": "Maru.re",
-      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.",
-      "details": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-    }
+    "visit": "Visit {name}"
   },
   "use": {
     "description": "Things I am using in daily life",

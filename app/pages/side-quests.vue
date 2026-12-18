@@ -14,11 +14,7 @@ useHead({ title })
 
     <section aria-labelledby="creation-heading">
       <h2 id="creation-heading">{{ t('sideQuests.creation') }}</h2>
-      <ul class="flex flex-wrap gap-4">
-        <li v-for="product in creations" :key="product.id">
-          <CreationPreview :product="product" />
-        </li>
-      </ul>
+      <CreationList :items="creations" />
     </section>
 
     <section aria-labelledby="pull-request-heading">
