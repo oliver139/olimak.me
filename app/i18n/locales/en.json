@@ -74,9 +74,10 @@
   },
   "sideQuests": {
     "creation": "Creation",
-    "pullRequest": "Pull Request",
+    "pullRequest": "Pull Requests",
     "empty": "No pull requests to show yet.",
-    "avatar": "View the repository owner’s avatar for {repository}",
+    "avatar": "Repository owner’s avatar for {repository}",
+    "stars": "Repository stars",
     "screenshot": "Screenshot placeholder for {name}",
     "visit": "Visit {name}",
     "lingder": {
