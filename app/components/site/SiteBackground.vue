@@ -88,7 +88,7 @@ function onWaveIteration() {
 
 <style scoped>
 #site-bg {
-  --site-bg-line-color: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+  --site-bg-line-color: light-dark(var(--color-neutral-200), var(--color-neutral-700));
   --site-bg-fade: radial-gradient(ellipse 80% 80% at 0% 100%, #000 50%, transparent 90%);
   --site-bg-wave-color: light-dark(var(--color-neutral-500), var(--color-neutral-400));
   --site-bg-wave-width: 80px;
