@@ -34,7 +34,7 @@ In `app/app.vue`, the outer `NuxtPage` uses the route’s base name as its key, 
 - `app/utils/view-transition.client.ts` exports `toggleDark` and its style type. The theme button invokes it on click. It uses browser APIs, feature-detects View Transitions, and bypasses animation for reduced motion; the filename alone is not proof that arbitrary new call sites are SSR-safe.
 - `SiteBackground.vue` starts its preference watcher after mounting. When leaving home, an active wave finishes its cycle; reduced motion stops it. SVG animation controls live in component CSS variables.
 
-The server middleware handles the language preference for unprefixed page requests. There are no application API endpoints, stores, or composables yet. Add future endpoints under `server/api/`, stores under `app/stores/`, and reusable composables under `app/composables/` when needed. No explicit deployment preset or Wrangler configuration is checked in; do not infer a hosting target from the dependencies.
+There are no application `server/`, `app/stores/`, or `app/composables/` implementations. Add future endpoints under `server/api/`, stores under `app/stores/`, and reusable composables under `app/composables/` when needed. No explicit deployment preset or Wrangler configuration is checked in; do not infer a hosting target from the dependencies.
 
 ## Markdown pages
 
@@ -69,9 +69,9 @@ The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Ma
 
 ## Localization and metadata
 
-Locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`). The `prefix` strategy gives every page a language prefix, including `/en` for English. An explicit prefix sets the active language and updates the `i18n_redirected` cookie. Unprefixed page URLs, including `/`, redirect to the same page in the last active language or to English if the cookie is missing or invalid.
+Locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`). The `prefix` strategy gives every page a language prefix, including `/en` for English. An explicit prefix sets the active language and updates the `i18n_redirected` cookie.
 
-`server/middleware/default-locale.ts` removes `Accept-Language` from unprefixed page requests before Nuxt i18n checks the cookie and chooses a redirect. This keeps the browser’s language preference from overriding the English default. `app/i18n/i18n.config.ts` separately sets the fallback for missing translations to English and suppresses missing/fallback warnings.
+Nuxt i18n redirects unprefixed URLs, including `/`, to the same page in the last active language. If the cookie is missing or invalid, it uses the browser’s preferred supported language and falls back to English. `app/i18n/i18n.config.ts` separately sets the fallback for missing translations to English and suppresses missing/fallback warnings.
 
 The header’s language dropdown lists the configured locales by their native names. It uses `setLocale()` to switch languages on the current page and remember the selection. The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes the reactive `useLocaleHead()` output to `useHead`.
 

@@ -184,6 +184,7 @@ export default defineNuxtConfig({
       useCookie: true,
       cookieKey: 'i18n_redirected',
       redirectOn: 'no prefix',
+      fallbackLocale: 'en',
     },
     baseUrl: process.env.SITE_URL,
   },
