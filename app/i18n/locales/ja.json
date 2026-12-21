@@ -81,6 +81,15 @@
       "collectionsLink": "コレクション"
     }
   },
+  "sideQuests": {
+    "creation": "プロダクト",
+    "pullRequest": "最近のプルリクエスト",
+    "empty": "表示できるプルリクエストはまだありません。",
+    "avatar": "{repository}のオーナーのアバター",
+    "stars": "リポジトリのスター数",
+    "screenshot": "{name}のスクリーンショット（準備中）",
+    "visit": "{name}を開く"
+  },
   "use": {
     "description": "普段使っている道具やアプリを紹介します。",
     "hardware": {

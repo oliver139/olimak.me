@@ -120,8 +120,8 @@
     }
   },
   "sideQuests": {
-    "creation": "Creation",
-    "pullRequest": "Pull Requests",
+    "creation": "Creations",
+    "pullRequest": "Recent Pull Requests",
     "empty": "No pull requests to show yet.",
     "avatar": "Repository owner’s avatar for {repository}",
     "stars": "Repository stars",

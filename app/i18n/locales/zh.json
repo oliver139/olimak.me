@@ -81,6 +81,15 @@
       "collectionsLink": "我的收藏"
     }
   },
+  "sideQuests": {
+    "creation": "我的作品",
+    "pullRequest": "最近提交的 PRs",
+    "empty": "暫時沒有可顯示的 Pull Request。",
+    "avatar": "{repository} 擁有人的頭像",
+    "stars": "程式碼庫獲得的星數",
+    "screenshot": "{name} 螢幕截圖的預留位置",
+    "visit": "前往 {name}"
+  },
   "use": {
     "description": "這些都是我平日用的工具和設備。",
     "hardware": {

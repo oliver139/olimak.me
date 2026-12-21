@@ -24,9 +24,9 @@ const { t } = useI18n()
       type="button"
       class="
         flex cursor-pointer flex-col items-center gap-2
-        px-3 py-2 font-medium
-        hover:bg-elevated
-        focus-visible:bg-elevated
+        px-3 py-2 font-medium transition-none
+        hover:bg-inverted hover:text-inverted
+        focus-visible:bg-inverted focus-visible:text-inverted
       "
     >
       <NuxtImg
