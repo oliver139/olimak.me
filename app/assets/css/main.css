@@ -38,9 +38,9 @@
 }
 
 @layer base {
-  * {
+  /* * {
     @apply transition-[var(--transition-property-font),var(--transition-property-space),var(--transition-property-opacity)];
-  }
+  } */
   /* Set after the old page is captured so the new theme renders live underneath. */
   .theme-square {
     view-transition-name: none;
