@@ -154,7 +154,7 @@ export default defineNuxtConfig({
 
   i18n: {
     restructureDir: 'app/i18n',
-    strategy: 'prefix_and_default',
+    strategy: 'prefix',
     defaultLocale: 'en',
 
     locales: [
@@ -183,7 +183,7 @@ export default defineNuxtConfig({
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
+      redirectOn: 'no prefix',
     },
     baseUrl: process.env.SITE_URL,
   },

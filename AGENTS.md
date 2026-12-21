@@ -71,7 +71,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 
 - Active locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`, language `ja`).
 - Put user-facing text, including accessible labels, in `app/i18n/locales/`. During development, add new copy to English (`en.json`) first; Traditional Chinese and Japanese translations are deferred to a final translation pass. English fallback for new copy is intentional during this phase. Preserve existing translations and locale-aware behavior.
-- Use `NuxtLinkLocale` or the configured locale-aware routing helpers for internal links. Preserve the `prefix_and_default` strategy unless routing changes are requested.
+- Use `NuxtLinkLocale` or the configured locale-aware routing helpers for internal links. Preserve the `prefix` strategy and redirect unprefixed page URLs to the last active language unless routing changes are requested.
 - Keep `UApp`'s Nuxt UI locale synchronized with the active i18n locale and preserve `useLocaleHead()` metadata when changing the shell.
 - Site metadata reads `SITE_NAME`, `SITE_DESC`, `SITE_IMG`, and `SITE_URL` from the environment in `nuxt.config.ts`. Keep descriptions, URLs, and image metadata semantically correct.
 - `.env` is currently tracked and its ignore rules are commented out. Never put secrets there or expose environment values in logs or client bundles. Document new variable names with safe examples.
