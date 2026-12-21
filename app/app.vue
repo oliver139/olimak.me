@@ -167,7 +167,6 @@ useHead(() => ({
                   content: 'max-w-md rounded-none motion-reduce:animate-none!',
                   header: 'min-h-16',
                   title: 'm-0 font-sans text-2xl font-normal',
-                  body: 'divide-y space-y-6 [&>section]:not-last:pb-6',
                 }"
               >
                 <button type="button" class="cursor-pointer p-0 hover:underline focus-visible:underline">
@@ -175,36 +174,7 @@ useHead(() => ({
                 </button>
 
                 <template #body>
-                  <section>
-                    <h3>{{ $t('site.bgm.creditTitle') }}</h3>
-                    <p lang="ja" class="mb-1 text-lg">{{ $t('site.bgm.track') }}</p>
-                    <I18nT keypath="site.bgm.byline" tag="p" scope="global">
-                      <template #composer>
-                        <a href="https://opentracks.com/creator/detail/418" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-muted">
-                          <span lang="ja">{{ $t('site.bgm.composer') }}</span> ({{ $t('site.bgm.composerRomanized') }})
-                        </a>
-                      </template>
-                    </I18nT>
-                    <a
-                      href="https://opentracks.com/bgm/detail/16441"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="
-                        mt-5 inline-flex items-center gap-1 text-sm
-                        font-medium underline underline-offset-4
-                        hover:text-muted
-                      "
-                    >
-                      {{ $t('site.bgm.viewTrack') }}
-                      <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
-                    </a>
-                  </section>
-
-                  <section>
-                    <h3>{{ $t('site.discogs.creditTitle') }}</h3>
-                    <p>{{ $t('site.discogs.attribution') }}</p>
-                    <p class="mt-3 text-sm/relaxed text-toned">{{ $t('site.discogs.disclaimer') }}</p>
-                  </section>
+                  <SiteCredits variant="dialog" />
                 </template>
               </UModal>
             </small>
