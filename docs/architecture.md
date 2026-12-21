@@ -11,7 +11,7 @@ This describes the checked-in application, not a roadmap. Recheck source when ch
 | `nuxt.config.ts` | Enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse modules |
 | `@nuxt/ui` + Tailwind CSS 4 | `U*` components, semantic colors, and CSS utilities; `@tailwindcss/vite` is also explicitly registered |
 | `@nuxtjs/i18n` | Locale-aware routes, translations, and locale head metadata |
-| `@nuxtjs/color-mode` | Theme preference consumed by the theme button and transition utility; light preference and fallback |
+| `@nuxtjs/color-mode` | The theme button and transition utility use the saved preference. Dark is the default and fallback. |
 | `@vueuse/nuxt` + `@vueuse/core` | Auto-imported utilities; the shell uses reusable templates and the background reads reduced-motion preferences |
 | `@pinia/nuxt` + Pinia | Enabled, but there are no application stores yet |
 | `@nuxt/content` + `better-sqlite3` | Declared dependencies; Content is commented out in the module list, and no application database access is implemented |
