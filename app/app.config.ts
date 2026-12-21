@@ -29,7 +29,7 @@ export default defineAppConfig({
       },
     },
     main: {
-      base: 'min-h-[calc(100dvh-var(--ui-header-height))]',
+      base: 'min-h-0 grow',
     },
     modal: {
       slots: {

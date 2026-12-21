@@ -145,7 +145,7 @@ useHead(() => ({
 
     <NuxtRouteAnnouncer />
     <NuxtPage v-slot="{ Component, route: pageRoute }" :page-key="page => String(routeBaseName(page) ?? page.path)" :transition="{ name: 'page', mode: 'out-in' }">
-      <div>
+      <div class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col">
         <UMain>
           <NuxtLayout>
             <component :is="Component" />
