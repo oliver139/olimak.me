@@ -75,7 +75,7 @@ Nuxt i18n redirects unprefixed URLs, including `/`, to the same page in the last
 
 The header’s language dropdown lists the configured locales by their native names. It uses `setLocale()` to switch languages on the current page and remember the selection. The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes the reactive `useLocaleHead()` output to `useHead`.
 
-`nuxt.config.ts` reads `SITE_NAME`, `SITE_DESC`, and `SITE_IMG` for head metadata and `SITE_URL` for the i18n base URL. The current `og:url` entry uses `SITE_DESC`, not `SITE_URL`; this is an existing discrepancy, not a convention to copy. `.env` is tracked and its ignore rules are commented out: do not store secrets there.
+`nuxt.config.ts` reads `SITE_NAME`, `SITE_DESC`, and `SITE_IMG` for head metadata and uses `SITE_URL` for both the default `og:url` and the i18n base URL. On localized pages, `useLocaleHead()` sets `og:url` to the page’s canonical URL. Git tracks `.env`, so keep secrets out of it.
 
 ## Development and validation
 

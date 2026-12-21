@@ -64,7 +64,7 @@ export default defineNuxtConfig({
 
         { property: 'og:title', content: process.env.SITE_NAME },
         { property: 'og:description', content: process.env.SITE_DESC },
-        { property: 'og:url', content: process.env.SITE_DESC },
+        { property: 'og:url', content: process.env.SITE_URL },
         { property: 'og:image', content: process.env.SITE_IMG },
         { property: 'og:image:type', content: 'image/jpeg' },
         { property: 'og:image:width', content: '1200' },
