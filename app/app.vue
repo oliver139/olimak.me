@@ -130,7 +130,7 @@ useHead({
           </template>
           <template #right>
             <ul class="flex gap-3">
-              <li v-for="contact in contactList" :key="contact.name">
+              <li v-for="contact in contactList" :key="contact.href">
                 <UButton
                   color="primary"
                   class="flex p-0"
@@ -141,7 +141,7 @@ useHead({
                   :ui="{
                     leadingIcon: 'size-6',
                   }"
-                  :aria-label="contact.name"
+                  :aria-label="$t(contact.labelKey)"
                 />
               </li>
             </ul>

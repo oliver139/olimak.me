@@ -70,6 +70,12 @@
   "site": {
     "logoText": "Oliver's personal site",
     "githubProfile": "GitHub profile (opens in a new tab)",
+    "contact": {
+      "github": "GitHub",
+      "bluesky": "Bluesky",
+      "x": "X",
+      "email": "Email"
+    },
     "bgm": {
       "mute": "Mute background music",
       "play": "Play background music"
@@ -88,8 +94,7 @@
   "home": {
     "hero": {
       "title": "Hello! This is Oliver Mak",
-      "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor",
-      "slogan": "Coding is not about how to write, but how to think."
+      "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor"
     }
   },
   "nav": {

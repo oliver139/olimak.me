@@ -2,10 +2,6 @@
 import { contactList } from '@/data/personal'
 </script>
 
-<script setup lang="ts">
-
-</script>
-
 <template>
   <div
     class="
@@ -18,7 +14,7 @@ import { contactList } from '@/data/personal'
     <HomeHeroGraphic class="size-40 shrink-0 self-end sm:size-48 lg:size-56" />
     <div class="space-y-4 pb-4 lg:space-y-6">
       <ul class="flex gap-2">
-        <li v-for="contact in contactList" :key="contact.name">
+        <li v-for="contact in contactList" :key="contact.href">
           <UButton
             color="primary"
             class="size-12 p-0"
@@ -29,7 +25,7 @@ import { contactList } from '@/data/personal'
             :ui="{
               leadingIcon: 'size-9',
             }"
-            :aria-label="contact.name"
+            :aria-label="$t(contact.labelKey)"
           />
         </li>
       </ul>

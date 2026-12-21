@@ -55,7 +55,19 @@
     }
   },
   "site": {
+    "contact": {
+      "github": "GitHub",
+      "bluesky": "Bluesky",
+      "x": "X",
+      "email": "電郵"
+    },
     "title": "你好，我是奧利"
+  },
+  "home": {
+    "hero": {
+      "title": "你好，我是Oliver Mak",
+      "subtitle": "是個前端開發者，閒時也會遊走於不同的開源項目"
+    }
   },
   "about": {
     "description": "我是 Oliver Mak，在香港從事前端開發工作。平日喜歡參與開源項目、沖咖啡，也收藏黑膠唱片和卡式錄音帶。",

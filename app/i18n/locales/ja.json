@@ -55,7 +55,19 @@
     }
   },
   "site": {
+    "contact": {
+      "github": "GitHub",
+      "bluesky": "Bluesky",
+      "x": "X",
+      "email": "メール"
+    },
     "title": "どうも オリバーです"
+  },
+  "home": {
+    "hero": {
+      "title": "どうも オリバーです",
+      "subtitle": "フロントエンドエンジニア兼さすらいのOSSコントリビューター"
+    }
   },
   "about": {
     "description": "香港でフロントエンドエンジニアをしているOliver Makです。オープンソースの開発に参加したり、コーヒーを淹れたり、レコードやカセットテープを集めたりしています。",
