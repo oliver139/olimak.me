@@ -16,21 +16,22 @@ useHead({ title })
       <p class="text-lg/relaxed text-toned">{{ $t('unlockJapan.intro') }}</p>
     </div>
 
-    <div
+    <!-- <div
       class="
         border border-transparent px-4 py-8 transition-all
         lg:border-current
       "
-    >
+    > -->
+    <div class="border border-transparent px-4 py-8 transition-all">
       <JapanPrefectureMap :visits="visits" class="mx-auto max-w-200" />
     </div>
 
-    <section class="space-y-4" aria-labelledby="places-heading">
+    <!-- <section class="space-y-4" aria-labelledby="places-heading">
       <h2 id="places-heading" class="font-serif text-3xl text-balance text-highlighted">{{ $t('unlockJapan.places') }}</h2>
       <ul class="list-disc space-y-3 pl-6 text-lg/relaxed text-toned">
         <li v-for="item in 3" :key="item">{{ $t('unlockJapan.placePlaceholder', { number: item }) }}</li>
       </ul>
-    </section>
+    </section> -->
   </div>
 </template>
 
