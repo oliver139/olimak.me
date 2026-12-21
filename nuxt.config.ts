@@ -177,6 +177,7 @@ export default defineNuxtConfig({
         name: '日本語',
         file: 'ja.json',
         language: 'ja',
+        nuxtUiCode: 'ja',
       },
     ],
     detectBrowserLanguage: {

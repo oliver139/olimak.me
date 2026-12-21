@@ -22,7 +22,7 @@ The checked-in `pnpm-lock.yaml` contains multiple YAML documents: package-manage
 
 ## Rendering and component ownership
 
-In `app/app.vue`, the outer `NuxtPage` uses the route path as its key. Its scoped slot groups `UMain`, the layout and page content, and the optional footer under one element. Nuxt fades that element out before fading in the next one. The header, navigation, route announcer, theme button, and fixed background stay mounted across routes.
+In `app/app.vue`, the outer `NuxtPage` uses the route’s base name as its key, falling back to the path for unnamed routes. Its scoped slot groups `UMain`, the layout and page content, and the optional footer under one element. Nuxt fades that element out before fading in the next one when navigating between pages. Switching languages on the same page keeps the key unchanged and skips the fade. The header, navigation, route announcer, theme button, and fixed background stay mounted across routes.
 
 - `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
 - `app/layouts/default.vue` supplies the minimum-height section around page content. The home route disables its vertical padding through the `noYPadding` layout prop and hides the shell's `UFooter` through `showFooter` page metadata.
@@ -71,7 +71,7 @@ The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Ma
 
 Locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`). Routing uses `prefix_and_default`; browser-language detection redirects at the root and uses the `i18n_redirected` cookie. `app/i18n/i18n.config.ts` selects English fallback and suppresses missing/fallback warnings.
 
-The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes `useLocaleHead()` output to `useHead`. English and Chinese currently configure `nuxtUiCode`; Japanese does not. Preserve the intended locale synchronization without assuming all mappings are complete.
+The header’s language dropdown lists the configured locales by their native names. It uses `setLocale()` to switch languages on the current page and remember the selection. The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes the reactive `useLocaleHead()` output to `useHead`.
 
 `nuxt.config.ts` reads `SITE_NAME`, `SITE_DESC`, and `SITE_IMG` for head metadata and `SITE_URL` for the i18n base URL. The current `og:url` entry uses `SITE_DESC`, not `SITE_URL`; this is an existing discrepancy, not a convention to copy. `.env` is tracked and its ignore rules are commented out: do not store secrets there.
 

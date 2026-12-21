@@ -70,6 +70,7 @@
   "site": {
     "logoText": "Oliver's personal site",
     "githubProfile": "GitHub profile (opens in a new tab)",
+    "switchLanguage": "Switch language",
     "footer": "© 2026 by Oliver Mak",
     "credits": "Credits",
     "contact": {

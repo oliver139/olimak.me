@@ -1,4 +1,17 @@
 {
+  "app": {
+    "theme": {
+      "name": {
+        "light": "ライトモード",
+        "dark": "ダークモード"
+      },
+      "switch": {
+        "theme": "テーマを切り替える",
+        "light": "@:app.theme.name.light{'に切り替える'}",
+        "dark": "@:app.theme.name.dark{'に切り替える'}"
+      }
+    }
+  },
   "collections": {
     "intro": "コレクションの始まりは、ふと出会ったお気に入りの一品。その隣に少しずつ仲間が増えていくのも、集める楽しみのひとつです。気になるカテゴリーから、ぜひのぞいてみてください。",
     "vinyl": {
@@ -55,6 +68,9 @@
     }
   },
   "site": {
+    "logoText": "Oliverの個人サイト",
+    "githubProfile": "GitHubのプロフィール（新しいタブで開きます）",
+    "switchLanguage": "言語を切り替える",
     "footer": "© 2026 Oliver Mak",
     "credits": "クレジット",
     "contact": {
@@ -67,13 +83,25 @@
       "mute": "BGMをミュートする",
       "play": "BGMを再生する"
     },
-    "title": "どうも オリバーです"
+    "closeMenu": "メニューを閉じる",
+    "menu": {
+      "home": "ホーム",
+      "about": "私のこと",
+      "sideQuests": "サイドクエスト",
+      "use": "ツール",
+      "collections": "コレクション",
+      "japan": "日本を巡る",
+      "blog": "ブログ"
+    }
   },
   "home": {
     "hero": {
       "title": "どうも オリバーです",
       "subtitle": "フロントエンドエンジニア兼さすらいのOSSコントリビューター"
     }
+  },
+  "nav": {
+    "home": "ホーム"
   },
   "about": {
     "description": "香港でフロントエンドエンジニアをしているOliver Makです。オープンソースの開発に参加したり、コーヒーを淹れたり、レコードやカセットテープを集めたりしています。",

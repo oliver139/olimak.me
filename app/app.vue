@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
+import * as uiLocales from '@nuxt/ui/locale'
 import { contactList } from '@/data/personal'
 
-const { localeProperties } = useI18n()
+const { locale, locales, localeProperties, setLocale, t } = useI18n()
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
 const isHomePage = computed(() => routeBaseName(route) === 'index')
@@ -19,19 +19,29 @@ const menuItems = shallowRef([
   // { label: 'site.menu.blog', to: '/blog' },
 ])
 
+const languageItems = computed(() => locales.value.map(({ code, name, language }) => ({
+  label: name,
+  language,
+  type: 'checkbox' as const,
+  checked: code === locale.value,
+  onSelect: code === locale.value
+    ? undefined
+    : () => setLocale(code),
+})))
+
 const i18nHead = useLocaleHead()
 
-useHead({
+useHead(() => ({
   htmlAttrs: i18nHead.value.htmlAttrs,
-  title: $t('nav.home'),
+  title: t('nav.home'),
   titleTemplate: '%s | Oliver Mak',
   link: i18nHead.value.link || [],
   meta: i18nHead.value.meta || [],
-})
+}))
 </script>
 
 <template>
-  <UApp :locale="locales[localeProperties.nuxtUiCode as keyof typeof locales]">
+  <UApp :locale="uiLocales[localeProperties.nuxtUiCode as keyof typeof uiLocales]">
     <DefineMenu v-slot="{ sidebar }">
       <ul
         class="flex"
@@ -76,7 +86,6 @@ useHead({
       }"
     >
       <template #title>
-        <!-- <SiteLogo class="w-9" /> -->
         <SiteAnimatedLogo class="h-[50px]" effect-type="hover" />
       </template>
       <template #right>
@@ -92,6 +101,29 @@ useHead({
           :aria-label="$t('site.githubProfile')"
         />
         <SiteBgmToggle />
+        <UDropdownMenu
+          :items="languageItems"
+          checked-icon="i-iconoir-fast-arrow-left"
+          size="lg"
+          :content="{ align: 'end' }"
+          :ui="{
+            content: 'w-40 rounded-none motion-reduce:animate-none! ring-0',
+            group: 'space-y-2 p-0',
+            item: 'min-h-10 cursor-pointer items-center before:rounded-none border hover:bg-inverted hover:text-inverted!',
+          }"
+        >
+          <UButton
+            color="primary"
+            class="size-10 p-0"
+            variant="ghost"
+            icon="i-iconoir-translate"
+            size="xl"
+            :aria-label="$t('site.switchLanguage')"
+          />
+          <template #item-label="{ item }">
+            <span :lang="item.language">{{ item.label }}</span>
+          </template>
+        </UDropdownMenu>
         <ThemeToggler toggle-style="square" />
       </template>
       <template #content="{ close }">
@@ -112,7 +144,7 @@ useHead({
     </UHeader>
 
     <NuxtRouteAnnouncer />
-    <NuxtPage v-slot="{ Component, route: pageRoute }" :page-key="page => page.path" :transition="{ name: 'page', mode: 'out-in' }">
+    <NuxtPage v-slot="{ Component, route: pageRoute }" :page-key="page => String(routeBaseName(page) ?? page.path)" :transition="{ name: 'page', mode: 'out-in' }">
       <div>
         <UMain>
           <NuxtLayout>

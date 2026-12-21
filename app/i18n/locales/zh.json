@@ -1,4 +1,17 @@
 {
+  "app": {
+    "theme": {
+      "name": {
+        "light": "淺色模式",
+        "dark": "深色模式"
+      },
+      "switch": {
+        "theme": "切換顯示模式",
+        "light": "切換至@:app.theme.name.light",
+        "dark": "切換至@:app.theme.name.dark"
+      }
+    }
+  },
   "collections": {
     "intro": "收藏往往由一件心頭好開始。日子久了，回頭看看第一件藏品旁邊多了些甚麼，也別有一番趣味。不妨按類別瀏覽，看看哪一件最吸引你。",
     "vinyl": {
@@ -55,6 +68,9 @@
     }
   },
   "site": {
+    "logoText": "Oliver 的個人網站",
+    "githubProfile": "GitHub 個人檔案（在新分頁開啟）",
+    "switchLanguage": "切換語言",
     "footer": "© 2026 Oliver Mak",
     "credits": "鳴謝",
     "contact": {
@@ -67,13 +83,25 @@
       "mute": "將背景音樂靜音",
       "play": "播放背景音樂"
     },
-    "title": "你好，我是奧利"
+    "closeMenu": "關閉選單",
+    "menu": {
+      "home": "主頁",
+      "about": "關於我",
+      "sideQuests": "支線任務",
+      "use": "工具",
+      "collections": "收藏品",
+      "japan": "解鎖日本",
+      "blog": "網誌"
+    }
   },
   "home": {
     "hero": {
       "title": "你好，我是Oliver Mak",
       "subtitle": "是個前端開發者，閒時也會遊走於不同的開源項目"
     }
+  },
+  "nav": {
+    "home": "主頁"
   },
   "about": {
     "description": "我是 Oliver Mak，在香港從事前端開發工作。平日喜歡參與開源項目、沖咖啡，也收藏黑膠唱片和卡式錄音帶。",
