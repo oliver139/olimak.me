@@ -83,6 +83,7 @@ Use `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` alongside in
 - After lint configuration or dependency changes, use `pnpm exec eslint . --no-cache` when an uncached lint pass is needed. If dependencies are unavailable, report the blocked check instead of treating an attempted install as validation.
 - There is currently no test suite, test script, or dedicated typecheck script. Do not claim that tests or typechecking passed based on lint/build alone. If a task needs automated tests, establish the tooling explicitly and use Vitest and Vue Test Utils for unit/component coverage.
 - Perform additional tests or UI checks when explicitly requested; they are not required after every task.
+- Mute each browser test tab before loading the site and keep it muted throughout testing. Leave system audio settings unchanged.
 - For documentation changes, verify claims against source and review the diff. Distinguish intended conventions from current implementation.
 - Do not edit generated `.nuxt/`, `.output/`, `.data/`, or `node_modules/` files. Change source/configuration and regenerate through Nuxt when needed.
 - Preserve the existing license files and asset attribution.
