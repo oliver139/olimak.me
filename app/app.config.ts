@@ -31,5 +31,12 @@ export default defineAppConfig({
     main: {
       base: 'min-h-[calc(100dvh-var(--ui-header-height))]',
     },
+    modal: {
+      slots: {
+        header: 'border-b-current p-0! items-stretch gap-0',
+        wrapper: 'grow p-4 sm:px-6',
+        close: 'static w-16 border-l shrink-0 size',
+      },
+    },
   },
 })

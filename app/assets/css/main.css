@@ -11,6 +11,7 @@
   /* Colors */
   --color-white: var(--color-zinc-200);
   --color-black: var(--color-zinc-800);
+  --ring-color-default: currentColor;
 
   /* Fonts */
   --font-sans: "Metropolis", sans-serif;

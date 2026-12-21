@@ -55,11 +55,17 @@
     }
   },
   "site": {
+    "footer": "© 2026 Oliver Mak",
+    "credits": "クレジット",
     "contact": {
       "github": "GitHub",
       "bluesky": "Bluesky",
       "x": "X",
       "email": "メール"
+    },
+    "bgm": {
+      "mute": "BGMをミュートする",
+      "play": "BGMを再生する"
     },
     "title": "どうも オリバーです"
   },

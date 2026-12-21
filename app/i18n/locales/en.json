@@ -70,6 +70,8 @@
   "site": {
     "logoText": "Oliver's personal site",
     "githubProfile": "GitHub profile (opens in a new tab)",
+    "footer": "© 2026 by Oliver Mak",
+    "credits": "Credits",
     "contact": {
       "github": "GitHub",
       "bluesky": "Bluesky",
@@ -78,7 +80,13 @@
     },
     "bgm": {
       "mute": "Mute background music",
-      "play": "Play background music"
+      "play": "Play background music",
+      "creditTitle": "Background music",
+      "track": "魂の還る場所",
+      "byline": "Composed by {composer}",
+      "composer": "蒲鉾さちこ",
+      "composerRomanized": "Kamaboko Sachiko",
+      "viewTrack": "View track on OpenTracks"
     },
     "closeMenu": "Close menu",
     "menu": {

@@ -55,11 +55,17 @@
     }
   },
   "site": {
+    "footer": "© 2026 Oliver Mak",
+    "credits": "鳴謝",
     "contact": {
       "github": "GitHub",
       "bluesky": "Bluesky",
       "x": "X",
       "email": "電郵"
+    },
+    "bgm": {
+      "mute": "將背景音樂靜音",
+      "play": "播放背景音樂"
     },
     "title": "你好，我是奧利"
   },
