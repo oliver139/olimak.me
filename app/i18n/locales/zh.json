@@ -1,4 +1,59 @@
 {
+  "collections": {
+    "intro": "收藏往往由一件心頭好開始。日子久了，回頭看看第一件藏品旁邊多了些甚麼，也別有一番趣味。不妨按類別瀏覽，看看哪一件最吸引你。",
+    "vinyl": {
+      "title": "黑膠唱片",
+      "intro": "這些是我收藏的黑膠唱片。我一直覺得，能把音樂捧在手裏，是一件很特別的事。放下唱針時記得要輕一點！"
+    },
+    "cassette": {
+      "title": "卡式錄音帶",
+      "intro": "這些都是我收藏的卡式錄音帶。錄音帶跟黑膠唱片一樣有懷舊的味道，帶出門卻方便得多。只是偶爾會遇上磁帶卡在機裏的情況…"
+    },
+    "recipe": {
+      "title": "配方",
+      "intro": "這些是我收藏的黑膠唱片。我一直覺得，能把音樂捧在手裏，是一件很特別的事。",
+      "tools": "器具：",
+      "method": "沖煮方式：",
+      "grinderSetting": "研磨設定：",
+      "coffeeBeans": "咖啡豆用量：",
+      "output": "成品份量：",
+      "ratio": "粉水比例：",
+      "expectedTime": "預計需時："
+    },
+    "coffee": {
+      "title": "咖啡",
+      "grinderTitle": "座檯式磨豆機",
+      "ticks": "{count} 格",
+      "minutes": "{count} 分鐘",
+      "hours": "{count} 小時",
+      "tools": {
+        "tricolate": "Tricolate",
+        "icicle": "Timemore Icicle Cold Brewer",
+        "aeroPress": "AeroPress",
+        "aeroPressPrismo": "AeroPress 配 Fellow Prismo",
+        "v60": "V60",
+        "kalita": "Kalita 155"
+      },
+      "grinders": {
+        "nuttii": "Nuttii OX",
+        "oneZpresso": "1Zpresso",
+        "finerThanPourOver": "比手沖咖啡磨得更細",
+        "c40": "C40"
+      },
+      "methods": {
+        "pourOver": "手沖",
+        "coldBrew": "冷泡",
+        "hybrid": "混合式沖煮",
+        "espresso": "意式濃縮咖啡",
+        "coldPourOver": "冰手沖"
+      },
+      "notes": {
+        "aeroPressPrismo": "攪拌 20 秒，靜置 40 秒",
+        "kalitaNuttii": "先注水 40 克悶蒸，再分兩次注水至 250 克和 300 克",
+        "kalitaC40": "先注水 30 克悶蒸，再分三次注水至 95 克、160 克和 225 克"
+      }
+    }
+  },
   "site": {
     "title": "你好，我是奧利"
   }

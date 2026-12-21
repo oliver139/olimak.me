@@ -1,4 +1,59 @@
 {
+  "collections": {
+    "intro": "コレクションの始まりは、ふと出会ったお気に入りの一品。その隣に少しずつ仲間が増えていくのも、集める楽しみのひとつです。気になるカテゴリーから、ぜひのぞいてみてください。",
+    "vinyl": {
+      "title": "レコード",
+      "intro": "これまでに集めたレコードを紹介します。音楽をこうして手に取れるのって、やっぱり特別な感じがします。針を落とすときは、そっとね！"
+    },
+    "cassette": {
+      "title": "カセットテープ",
+      "intro": "こちらはカセットテープのコレクションです。レコードは持ち歩くのが大変ですが、カセットならレトロな雰囲気もそのままに、どこへでも持っていけます。たまにテープが絡まっちゃうんですけどね…。"
+    },
+    "recipe": {
+      "title": "レシピ",
+      "intro": "これまでに集めたレコードを紹介します。音楽をこうして手に取れるのって、やっぱり特別な感じがします。",
+      "tools": "使用器具：",
+      "method": "抽出方法：",
+      "grinderSetting": "ミルの設定：",
+      "coffeeBeans": "豆の量：",
+      "output": "抽出量：",
+      "ratio": "豆と水の比率：",
+      "expectedTime": "所要時間の目安："
+    },
+    "coffee": {
+      "title": "コーヒー",
+      "grinderTitle": "卓上コーヒーミル",
+      "ticks": "{count}目盛り",
+      "minutes": "{count}分",
+      "hours": "{count}時間",
+      "tools": {
+        "tricolate": "Tricolate",
+        "icicle": "Timemore Icicle Cold Brewer",
+        "aeroPress": "AeroPress",
+        "aeroPressPrismo": "AeroPress（Fellow Prismo装着）",
+        "v60": "V60",
+        "kalita": "Kalita 155"
+      },
+      "grinders": {
+        "nuttii": "Nuttii OX",
+        "oneZpresso": "1Zpresso",
+        "finerThanPourOver": "ハンドドリップより細め",
+        "c40": "C40"
+      },
+      "methods": {
+        "pourOver": "ハンドドリップ",
+        "coldBrew": "水出し",
+        "hybrid": "ハイブリッド",
+        "espresso": "エスプレッソ",
+        "coldPourOver": "アイスドリップ"
+      },
+      "notes": {
+        "aeroPressPrismo": "20秒かき混ぜて、40秒待つ",
+        "kalitaNuttii": "40gで蒸らす → 250gまで注ぐ → 300gまで注ぐ",
+        "kalitaC40": "30gで蒸らす → 95gまで注ぐ → 160gまで注ぐ → 225gまで注ぐ"
+      }
+    }
+  },
   "site": {
     "title": "どうも オリバーです"
   }

@@ -1,94 +1,97 @@
 export interface CoffeeRecipe {
   icon: 'Tricolate' | 'AeroPress' | 'Icicle' | 'V60' | 'Kalita'
-  tools: string
-  grinder: string
+  toolsKey: string
+  grinderKey: string
   ticks?: string
   coffeeBeans: string
   output: string
   ratio: string
   expectedTime: string
-  method: string
-  note?: string
+  timeUnitKey?: string
+  methodKey: string
+  noteKey?: string
 }
 
 export const coffeeRecipes = [
   {
     icon: 'Tricolate',
-    tools: 'Tricolate',
-    grinder: 'Nuttii OX',
+    toolsKey: 'collections.coffee.tools.tricolate',
+    grinderKey: 'collections.coffee.grinders.nuttii',
     ticks: '13',
     coffeeBeans: '15g',
     output: '250g',
     ratio: '1:16.7',
-    expectedTime: '3–4 mins',
-    method: 'Pour-over',
+    expectedTime: '3–4',
+    timeUnitKey: 'collections.coffee.minutes',
+    methodKey: 'collections.coffee.methods.pourOver',
   },
   {
     icon: 'Icicle',
-    tools: 'Timemore Icicle Cold Brewer',
-    grinder: '1Zpresso',
+    toolsKey: 'collections.coffee.tools.icicle',
+    grinderKey: 'collections.coffee.grinders.oneZpresso',
     ticks: '7',
     coffeeBeans: '34g',
     output: '340g',
     ratio: '1:10',
-    expectedTime: '17 hours',
-    method: 'Cold Brew',
+    expectedTime: '17',
+    timeUnitKey: 'collections.coffee.hours',
+    methodKey: 'collections.coffee.methods.coldBrew',
   },
   {
     icon: 'AeroPress',
-    tools: 'AeroPress',
-    grinder: '1Zpresso',
+    toolsKey: 'collections.coffee.tools.aeroPress',
+    grinderKey: 'collections.coffee.grinders.oneZpresso',
     ticks: '7–7.5',
     coffeeBeans: '15g',
     output: '180g',
     ratio: '1:12',
     expectedTime: '3:00',
-    method: 'Hybrid',
+    methodKey: 'collections.coffee.methods.hybrid',
   },
   {
     icon: 'AeroPress',
-    tools: 'AeroPress w/ Fellow Prismo',
-    grinder: '1Zpresso',
+    toolsKey: 'collections.coffee.tools.aeroPressPrismo',
+    grinderKey: 'collections.coffee.grinders.oneZpresso',
     ticks: '4',
     coffeeBeans: '20g',
     output: '50g',
     ratio: '1:2.5',
     expectedTime: '1:00',
-    method: 'Espresso',
-    note: 'Stir 20s, wait 40s',
+    methodKey: 'collections.coffee.methods.espresso',
+    noteKey: 'collections.coffee.notes.aeroPressPrismo',
   },
   {
     icon: 'V60',
-    tools: 'V60',
-    grinder: 'Finer than Pour-over',
+    toolsKey: 'collections.coffee.tools.v60',
+    grinderKey: 'collections.coffee.grinders.finerThanPourOver',
     coffeeBeans: '20g',
     output: '110g',
     ratio: '1:5.5',
     expectedTime: '3:00',
-    method: 'Cold Pour-over',
+    methodKey: 'collections.coffee.methods.coldPourOver',
   },
   {
     icon: 'Kalita',
-    tools: 'Kalita 155',
-    grinder: 'Nuttii OX',
+    toolsKey: 'collections.coffee.tools.kalita',
+    grinderKey: 'collections.coffee.grinders.nuttii',
     ticks: '10',
     coffeeBeans: '20g',
     output: '300g',
     ratio: '1:15',
     expectedTime: '3:00',
-    method: 'Pour-over',
-    note: '40g bloom > 250 > 300',
+    methodKey: 'collections.coffee.methods.pourOver',
+    noteKey: 'collections.coffee.notes.kalitaNuttii',
   },
   {
     icon: 'Kalita',
-    tools: 'Kalita 155',
-    grinder: 'C40',
+    toolsKey: 'collections.coffee.tools.kalita',
+    grinderKey: 'collections.coffee.grinders.c40',
     ticks: '22',
     coffeeBeans: '15g',
     output: '225g',
     ratio: '1:15',
     expectedTime: '3:00',
-    method: 'Pour-over',
-    note: '30g bloom > 95 > 160 > 225',
+    methodKey: 'collections.coffee.methods.pourOver',
+    noteKey: 'collections.coffee.notes.kalitaC40',
   },
 ] satisfies CoffeeRecipe[]

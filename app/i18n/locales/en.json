@@ -13,32 +13,58 @@
     }
   },
   "collections": {
-    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "intro": "A collection often starts with a single find. Part of the fun is seeing what ends up alongside it over time. Browse the collections below by category and see what catches your eye.",
     "vinyl": {
       "title": "Vinyl Records",
-      "discogsAttribution": "Data provided by Discogs.",
       "intro": "Showing my collections of vinyl records here. I think there’s something special about holding the music in your hands. Be careful when placing the needle!"
     },
     "cassette": {
       "title": "Cassette Tapes",
       "intro": "Here are my collections of cassette tape. While vinyls are not portable, cassette keep the vintage feel and being portable. But just sometime the tape would get eaten..."
-
     },
     "recipe": {
       "title": "Recipes",
-      "intro": "Showing my collections of vinyl records here. I think there’s something special about holding the music in your hands."
+      "intro": "Showing my collections of vinyl records here. I think there’s something special about holding the music in your hands.",
+      "tools": "Tools:",
+      "method": "Method:",
+      "grinderSetting": "Grinder Setting:",
+      "coffeeBeans": "Coffee Beans:",
+      "output": "Output:",
+      "ratio": "Ratio:",
+      "expectedTime": "Expected Time:"
     },
     "coffee": {
       "title": "Coffee",
-      "placeholder": "Coffee recipe placeholder {number}"
-    },
-    "tea": {
-      "title": "Tea",
-      "placeholder": "Tea recipe placeholder {number}"
-    },
-    "cocktail": {
-      "title": "Cocktail",
-      "placeholder": "Cocktail recipe placeholder {number}"
+      "grinderTitle": "Tabletop coffee grinder",
+      "ticks": "{count} ticks",
+      "minutes": "{count} mins",
+      "hours": "{count} hours",
+      "tools": {
+        "tricolate": "Tricolate",
+        "icicle": "Timemore Icicle Cold Brewer",
+        "aeroPress": "AeroPress",
+        "aeroPressPrismo": "AeroPress w/ Fellow Prismo",
+        "v60": "V60",
+        "kalita": "Kalita 155"
+      },
+      "grinders": {
+        "nuttii": "Nuttii OX",
+        "oneZpresso": "1Zpresso",
+        "finerThanPourOver": "Finer than Pour-over",
+        "c40": "C40"
+      },
+      "methods": {
+        "pourOver": "Pour-over",
+        "coldBrew": "Cold Brew",
+        "hybrid": "Hybrid",
+        "espresso": "Espresso",
+        "coldPourOver": "Cold Pour-over"
+      },
+      "notes": {
+        "aeroPressPrismo": "Stir 20s, wait 40s",
+        "kalitaNuttii": "40g bloom > 250 > 300",
+        "kalitaC40": "30g bloom > 95 > 160 > 225"
+      }
     }
   },
   "site": {

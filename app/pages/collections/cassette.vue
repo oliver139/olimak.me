@@ -48,7 +48,7 @@ useHead({ title })
             <p>{{ tape.author }}</p>
             <p class="text-sm">{{ tape.id }}</p>
             <p class="text-sm text-muted">{{ tape.year }} · {{ tape.label }}</p>
-            <!-- {{ $t('collections.vinyl.discogsAttribution') }} -->
+            <!-- Data provided by Discogs. -->
           </div>
         </a>
       </li>

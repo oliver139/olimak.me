@@ -40,7 +40,7 @@ useHead({ title })
             <p>{{ record.author }}</p>
             <p class="text-sm">{{ record.id }}</p>
             <p class="text-sm text-muted">{{ record.size }}" · {{ record.year }} · {{ record.label }}</p>
-            <!-- {{ $t('collections.vinyl.discogsAttribution') }} -->
+            <!-- Data provided by Discogs. -->
           </div>
         </a>
       </li>

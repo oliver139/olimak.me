@@ -23,7 +23,7 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
     </div>
 
     <article class="space-y-3">
-      <h2 class="font-serif text-3xl">{{ $t(`collections.coffee.title`) }}</h2>
+      <h2 class="font-serif text-3xl">{{ $t('collections.coffee.title') }}</h2>
       <ul class="grid grid-col-auto-fill-150 justify-center gap-4 text-lg">
         <li
           v-for="(recipe, index) in coffeeRecipes"
@@ -46,8 +46,8 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
               class="block size-16 shrink-0"
             />
             <div>
-              <div class="font-medium" aria-hidden="true">{{ recipe.tools }}</div>
-              <div class="text-sm italic" aria-hidden="true">{{ recipe.method }}</div>
+              <div class="font-medium" aria-hidden="true">{{ $t(recipe.toolsKey) }}</div>
+              <div class="text-sm italic" aria-hidden="true">{{ $t(recipe.methodKey) }}</div>
             </div>
           </div>
           <dl
@@ -62,53 +62,53 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
             "
           >
             <div class="sr-only">
-              <dt>Tools:</dt>
-              <dd>{{ recipe.tools }}</dd>
+              <dt>{{ $t('collections.recipe.tools') }}</dt>
+              <dd>{{ $t(recipe.toolsKey) }}</dd>
             </div>
             <div class="sr-only">
-              <dt>Method:</dt>
-              <dd>{{ recipe.method }}</dd>
+              <dt>{{ $t('collections.recipe.method') }}</dt>
+              <dd>{{ $t(recipe.methodKey) }}</dd>
             </div>
             <div class="col-span-full flex items-center gap-2">
               <dt>
-                <UIcon name="i-coffee150-grinder-classic" class="mx-auto block size-12" mode="svg" />
-                <span class="sr-only">Grinder Setting:</span>
+                <UIcon name="i-coffee150-grinder-classic" class="mx-auto block size-12" :title="$t('collections.coffee.grinderTitle')" aria-hidden="true" />
+                <span class="sr-only">{{ $t('collections.recipe.grinderSetting') }}</span>
               </dt>
               <dd class="text-start!">
-                {{ recipe.grinder }}
+                {{ $t(recipe.grinderKey) }}
                 <template v-if="recipe.ticks">
                   <br>
-                  <span class="italic">{{ recipe.ticks }} ticks</span>
+                  <span class="italic">{{ $t('collections.coffee.ticks', { count: recipe.ticks }) }}</span>
                 </template>
               </dd>
             </div>
             <div>
               <dt>
                 <UIcon name="i-ph-coffee-bean-light" class="mx-auto block size-10" mode="svg" />
-                <span class="sr-only">Coffee Beans:</span>
+                <span class="sr-only">{{ $t('collections.recipe.coffeeBeans') }}</span>
               </dt>
               <dd>{{ recipe.coffeeBeans }}</dd>
             </div>
             <div>
               <dt>
                 <UIcon name="i-ph-coffee-light" class="mx-auto block size-10" mode="svg" />
-                <div class="sr-only">Output:</div>
+                <div class="sr-only">{{ $t('collections.recipe.output') }}</div>
               </dt>
               <dd>{{ recipe.output }}</dd>
             </div>
             <div>
               <dt>
                 <UIcon name="i-ph-percent-light" class="mx-auto block size-10" mode="svg" />
-                <div class="sr-only">Ratio:</div>
+                <div class="sr-only">{{ $t('collections.recipe.ratio') }}</div>
               </dt>
               <dd>{{ recipe.ratio }}</dd>
             </div>
             <div>
               <dt>
                 <UIcon name="i-ph-hourglass-high-light" class="mx-auto block size-10" mode="svg" />
-                <div class="sr-only">Expected Time:</div>
+                <div class="sr-only">{{ $t('collections.recipe.expectedTime') }}</div>
               </dt>
-              <dd>{{ recipe.expectedTime }}</dd>
+              <dd>{{ recipe.timeUnitKey ? $t(recipe.timeUnitKey, { count: recipe.expectedTime }) : recipe.expectedTime }}</dd>
             </div>
           </dl>
         </li>
