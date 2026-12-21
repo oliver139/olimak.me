@@ -29,10 +29,17 @@ import { contactList } from '@/data/personal'
           />
         </li>
       </ul>
-      <h1 id="home-hero-title" class="font-serif text-4xl/tight text-highlighted sm:text-6xl lg:text-7xl">
+      <h1
+        id="home-hero-title"
+        class="
+          font-serif text-4xl/tight text-highlighted transition-font
+          sm:text-6xl
+          lg:text-7xl
+        "
+      >
         {{ $t('home.hero.title') }}
       </h1>
-      <p class="text-xl/relaxed text-toned sm:text-2xl lg:text-3xl">
+      <p class="text-xl/relaxed text-toned transition-font sm:text-2xl lg:text-3xl">
         {{ $t('home.hero.subtitle') }}
       </p>
     </div>
