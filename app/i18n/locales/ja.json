@@ -81,7 +81,18 @@
     },
     "bgm": {
       "mute": "BGMをミュートする",
-      "play": "BGMを再生する"
+      "play": "BGMを再生する",
+      "creditTitle": "BGM",
+      "track": "魂の還る場所",
+      "byline": "作曲：{composer}",
+      "composer": "蒲鉾さちこ",
+      "composerRomanized": "Kamaboko Sachiko",
+      "viewTrack": "OpenTracksで楽曲の詳細を見る"
+    },
+    "discogs": {
+      "creditTitle": "レコードのジャケット画像",
+      "attribution": "各ジャケット画像は、出典となるDiscogsのリリースページにリンクしています。",
+      "disclaimer": "当サイトではDiscogsのAPIを使用していますが、Discogsとの提携関係はなく、同社からの協賛や公認も受けていません。「Discogs」はZink Media, LLCの商標です。"
     },
     "closeMenu": "メニューを閉じる",
     "menu": {

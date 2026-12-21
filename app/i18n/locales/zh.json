@@ -81,7 +81,18 @@
     },
     "bgm": {
       "mute": "將背景音樂靜音",
-      "play": "播放背景音樂"
+      "play": "播放背景音樂",
+      "creditTitle": "背景音樂",
+      "track": "魂の還る場所",
+      "byline": "作曲：{composer}",
+      "composer": "蒲鉾さちこ",
+      "composerRomanized": "Kamaboko Sachiko",
+      "viewTrack": "在 OpenTracks 查看樂曲詳情"
+    },
+    "discogs": {
+      "creditTitle": "黑膠唱片封面",
+      "attribution": "黑膠唱片的封面圖片均來自 Discogs。點選封面即可前往該唱片的發行頁面。",
+      "disclaimer": "本站使用 Discogs 的 API，與 Discogs 並無關聯，亦未獲其贊助或認可。「Discogs」是 Zink Media, LLC 的商標。"
     },
     "closeMenu": "關閉選單",
     "menu": {

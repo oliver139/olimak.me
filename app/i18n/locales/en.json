@@ -89,6 +89,11 @@
       "composerRomanized": "Kamaboko Sachiko",
       "viewTrack": "View track on OpenTracks"
     },
+    "discogs": {
+      "creditTitle": "Vinyl cover artwork",
+      "attribution": "The vinyl collection links each cover to the Discogs release that supplied it.",
+      "disclaimer": "This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC."
+    },
     "closeMenu": "Close menu",
     "menu": {
       "home": "Home",

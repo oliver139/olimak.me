@@ -167,6 +167,7 @@ useHead(() => ({
                   content: 'max-w-md rounded-none motion-reduce:animate-none!',
                   header: 'min-h-16',
                   title: 'm-0 font-sans text-2xl font-normal',
+                  body: 'divide-y space-y-6 [&>section]:not-last:pb-6',
                 }"
               >
                 <button type="button" class="cursor-pointer p-0 hover:underline focus-visible:underline">
@@ -197,6 +198,12 @@ useHead(() => ({
                       {{ $t('site.bgm.viewTrack') }}
                       <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
                     </a>
+                  </section>
+
+                  <section>
+                    <h3>{{ $t('site.discogs.creditTitle') }}</h3>
+                    <p>{{ $t('site.discogs.attribution') }}</p>
+                    <p class="mt-3 text-sm/relaxed text-toned">{{ $t('site.discogs.disclaimer') }}</p>
                   </section>
                 </template>
               </UModal>
