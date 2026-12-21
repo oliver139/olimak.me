@@ -23,7 +23,7 @@ useSeoMeta({
 
 <template>
   <div id="self-intro" class="space-y-8 text-justify">
-    <h1 class="text-5xl">Nice to meet you!</h1>
+    <h1 class="text-5xl">{{ $t('about.greeting') }}</h1>
 
     <DefineAboutCard v-slot="{ title: sectionTitle, icon: titleIcon, $slots }">
       <section
@@ -48,22 +48,30 @@ useSeoMeta({
       </section>
     </DefineAboutCard>
 
-    <AboutCard title="About Me" icon="i-iconoir-user">
-      <p>I am a frontend developer based in Hong Kong and a true believer of VueJS. Apart from daily work, I also roam around the web and find Open Source projects that I may contribute to.</p>
+    <AboutCard :title="$t('about.profile.title')" icon="i-iconoir-user">
+      <p>{{ $t('about.profile.intro') }}</p>
     </AboutCard>
 
-    <AboutCard title="Open Source Project" icon="i-iconoir-git-pull-request">
-      <p>I always think that Open Source Projects are so amazing. A group of people driven by passion work on something for free and many of these projects are actually affecting major of the website we browse today. This is so awesome and make me feel excited to join the community! On the other hand, I also believe that contributing makes people code better.</p>
-      <p>Recently, I am still surfing around and try to contribute more or even become a team member of any OSS project, but that would be a long story I believe.</p>
+    <AboutCard :title="$t('about.openSource.title')" icon="i-iconoir-git-pull-request">
+      <p>{{ $t('about.openSource.community') }}</p>
+      <p>{{ $t('about.openSource.contributing') }}</p>
     </AboutCard>
 
-    <AboutCard title="Recent Thought" icon="i-hugeicons-thought-bubble">
-      <p>In this AI era, everything are changing so quickly and no one knows how would the things go. Currently being confused but still working hard to catch up and hope I can successfully survive in this era.</p>
+    <AboutCard :title="$t('about.thoughts.title')" icon="i-hugeicons-thought-bubble">
+      <p>{{ $t('about.thoughts.ai') }}</p>
     </AboutCard>
 
-    <AboutCard title="Interest" icon="i-ph-puzzle-piece">
-      <p>Outside of programming, I enjoy brewing coffee and currently having a bit interest in making cocktails. Recently I am thinking of taking relevant courses to learn more about it. I shared some of my recipe <NuxtLinkLocale to="/collections/recipes" class="italic underline underline-offset-4">here</NuxtLinkLocale>.</p>
-      <p>I am also collecting vinyl records and cassette tapes. See my collection <NuxtLinkLocale to="/collections" class="italic underline underline-offset-4">here</NuxtLinkLocale></p>
+    <AboutCard :title="$t('about.interests.title')" icon="i-ph-puzzle-piece">
+      <I18nT keypath="about.interests.recipes" tag="p" scope="global">
+        <template #link>
+          <NuxtLinkLocale to="/collections/recipes" class="italic underline underline-offset-4">{{ $t('about.interests.recipesLink') }}</NuxtLinkLocale>
+        </template>
+      </I18nT>
+      <I18nT keypath="about.interests.collections" tag="p" scope="global">
+        <template #link>
+          <NuxtLinkLocale to="/collections" class="italic underline underline-offset-4">{{ $t('about.interests.collectionsLink') }}</NuxtLinkLocale>
+        </template>
+      </I18nT>
     </AboutCard>
   </div>
 </template>
