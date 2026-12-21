@@ -15,8 +15,8 @@
 
   /* Fonts */
   --font-sans: "Metropolis", sans-serif;
-  --font-serif: "Newsreader", serif;
-  --font-mono: "Fira Code", monospace;
+  --font-serif: "Newsreader", "Source Han Serif VF", serif;
+  --font-mono: "Fira Code", "Unifont", monospace;
 
   /* Screens / Breakpoints */
   --breakpoint-sssm: 480px;

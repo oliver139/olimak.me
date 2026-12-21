@@ -149,6 +149,16 @@ export default defineNuxtConfig({
       { name: 'Metropolis' },
       { name: 'Fira Code' },
       { name: 'Newsreader' },
+      // Nuxt only auto-detects the first font in each stack.
+      { name: 'Unifont', global: true, preload: false },
+      {
+        name: 'Source Han Serif VF',
+        global: true,
+        preload: false,
+        // Fontsource lists the full CJK variable font under Japanese.
+        subsets: ['japanese'],
+        weights: ['250 900'],
+      },
     ],
   },
 
