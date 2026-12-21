@@ -26,7 +26,8 @@ In `app/app.vue`, the outer `NuxtPage` uses the route path as its key. Its scope
 
 - `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
 - `app/layouts/default.vue` supplies the minimum-height section around page content. The home route disables its vertical padding through the `noYPadding` layout prop and hides the shell's `UFooter` through `showFooter` page metadata.
-- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`. The `/use` route is a Markdown page.
+- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`.
+- `app/pages/use.vue` translates the title and description with `site.menu.use` and `use.description`. The cards use `use.hardware` and `use.development` messages. Links and strikethrough markup stay in the template.
 - `app/pages/side-quests.vue` keeps a translated document title, renders a `CreationPreview` modal for each entry in `app/data/creations.ts`, and imports the checked-in [pull request snapshot](pull-requests.md). The page never queries GitHub during rendering.
 - `app/components/site/` holds the logo, theme button, background, and sidebar decoration. Component discovery has `pathPrefix: false`, so names must be unique across folders.
 - `app/components/HiddenRow.vue` is a reusable grid-row reveal component with an inert hidden state; it has no current application consumer.
@@ -43,22 +44,22 @@ Automatic typographic quote replacement is disabled so JavaScript strings in Vue
 
 The compiler automatically wraps Markdown pages in `app/components/markdown/MarkdownPage.vue`, passing parsed frontmatter through its typed `frontmatter` prop and the rendered body through its default slot. The template owns the heading, subtitle, Tailwind typography, and reactive `useSeoMeta()` metadata. The plugin's extra wrapper div is disabled.
 
-Each Markdown page supplies `title` and `description` as translation keys in frontmatter. The template resolves them with `useI18n()`; the body uses global `$t()` expressions with the same locale JSON dictionaries. For example:
+There are currently no Markdown pages. A Markdown page would supply `title` and `description` as translation keys in frontmatter. The template resolves them with `useI18n()`. The body can use global `$t()` expressions with the same locale JSON dictionaries.
 
 ```md
 ---
-title: site.menu.use
-description: use.description
+title: site.menu.collections
+description: collections.intro
 ---
 
-- **{{ $t('use.items.editor.label') }}** — {{ $t('use.items.editor.description') }} [{{ $t('use.items.editor.link') }}](https://code.visualstudio.com/)
+## {{ $t('collections.vinyl.title') }}
+
+{{ $t('collections.vinyl.intro') }}
 ```
 
 Page files need only frontmatter and Markdown with translation expressions; no HTML or script block is needed. The compiler still supports Vue setup scripts and auto-imported components when required by a future page. These pages need no separate Vue route or Content query, and compilation does not apply Nuxt UI's prose components.
 
 The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Markdown documents under `content/` are outside this compilation pipeline. Nuxt Content remains disabled until its own collection system is configured.
-
-`app/pages/use.md` supplies the Use page's frontmatter and four dummy bullets with external links. Copy lives in `app/i18n/locales/en.json`, with the existing English fallback for untranslated locales. Its shared presentation comes from `MarkdownPage.vue`; no separate route wrapper, Content document, collection, or TOC is involved.
 
 ## Styling and assets
 

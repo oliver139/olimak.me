@@ -80,5 +80,125 @@
       "collections": "我也喜歡收藏黑膠唱片和卡式錄音帶，歡迎看看{link}。",
       "collectionsLink": "我的收藏"
     }
+  },
+  "use": {
+    "description": "這些都是我平日用的工具和設備。",
+    "hardware": {
+      "title": "硬件",
+      "device": {
+        "title": "電腦及周邊設備",
+        "laptop": "手提電腦：13 吋 MacBook Air（M4） / 14 吋 MacBook Pro（M1 Pro）",
+        "mouse": "滑鼠：Logitech MX Master 4 / Logitech MX Ergo S / {previous}",
+        "previousMouse": "Logitech Lift",
+        "keyboard": "鍵盤：Keychron K8 無背光版 / NuPhy Node100 矮軸版 / Logitech G512",
+        "monitor": "顯示器：27 吋 MSI Optix G27CQ4"
+      },
+      "gaming": {
+        "title": "遊戲",
+        "pc": "電腦：AMD Ryzen 5600X + AMD RX 6700 XT",
+        "switch": "Nintendo Switch 2",
+        "threeDs": "New Nintendo 3DS LL",
+        "controller": "遊戲手掣：",
+        "eightBitDo": "8BitDo：8BitDo Pro 3 / 8BitDo 64 / 8BitDo Ultimate Mobile Gaming Controller",
+        "gameSir": "GameSir：GameSir Super Nova",
+        "iine": "良值：IINE Chronos Controller / IINE Kairos Axis Controller",
+        "note": "不知不覺間，竟然買了這麼多手掣…"
+      },
+      "coffee": {
+        "title": "咖啡",
+        "grinder": "磨豆機：1ZPresso K-MAX / Comandante C40（配 Lilydrip 手柄） / Nuttii OX Pro / Outin Fino",
+        "funnel": "濾杯：Hario V60-02 / Hario V60-02 Switch / Kalita Wave 155 / {previous}",
+        "previousFunnel": "Tricolate Brewer",
+        "kettle": "手沖壺：Timemore Fish / Minos Pour Over Kettle",
+        "scale": "電子磅：Timemore Black Mirror Basic+ / Timemore Black Mirror Nano / Nuttii Geometry Cube / Grinista Tempo（等待到貨）",
+        "brewer": "沖煮器具：AeroPress Clear（配 Fellow Prismo） / Outin Mino / Timemore Icicle Cold Brewer",
+        "other": "其他：Subminimal NanoFoamer PRO / ANKOMN 真空保鮮盒 / Nitori 按壓式真空保鮮盒",
+        "note": "我怎麼會有這麼多咖啡工具！？"
+      },
+      "music": {
+        "title": "音樂",
+        "earphone": "耳機：Sony WF-1000XM5（黑色）",
+        "vinylPlayer": "黑膠唱盤：Audio-Technica Sound Burger",
+        "cassettePlayer": "卡式錄音帶機：AUREX Walky AX-W10C",
+        "musicPlayer": "音樂播放器：Onkyo DP-X1A（使用 2.5 毫米輸出）"
+      },
+      "tea": {
+        "title": "茶",
+        "teaCha": "TEA CHA x HARIO お茶の実験室"
+      }
+    },
+    "development": {
+      "title": "開發工具",
+      "links": {
+        "firaCode": "FiraCode Nerd Font Mono",
+        "tokyoNight": "Tokyo Night",
+        "materialIconTheme": "Material Icon Theme",
+        "carbonIcons": "Carbon Icons",
+        "sourceTree": "SourceTree",
+        "eslint": "ESLint",
+        "waterfox": "Waterfox",
+        "simpleTabGroups": "Simple Tab Groups",
+        "vaultwarden": "Vaultwarden",
+        "refinedGithub": "Refined GitHub",
+        "fileIcons": "File Icons for GitHub and GitLab",
+        "stylus": "Stylus",
+        "wappalyzer": "Wappalyzer",
+        "figma": "Figma",
+        "affinity": "Affinity",
+        "artCraft": "ArtCraft",
+        "ghostty": "Ghostty",
+        "iTerm": "iTerm2",
+        "raycast": "Raycast",
+        "macMouseFix": "Mac Mouse Fix"
+      },
+      "coding": {
+        "title": "編程",
+        "editor": "編輯器：VSCode + Codex",
+        "font": "字體：",
+        "theme": "佈景主題：",
+        "iconTheme": "檔案圖示主題：",
+        "productTheme": "介面圖示主題：",
+        "git": "Git：",
+        "formatting": "程式碼格式化及檢查：{eslint} 配合 {config}"
+      },
+      "browser": {
+        "title": "瀏覽器",
+        "waterfox": "我想擺脫 Chromium，也不想被迫使用 Firefox 的 Nova 主題，所以改用了 Waterfox。",
+        "simpleTabGroups": "把分頁分組，管理起來更方便",
+        "vaultwarden": "管理密碼和通行密鑰",
+        "refinedGithub": "讓 GitHub 更好用",
+        "fileIcons": "加上檔案圖示，程式碼庫看起來就順眼多了",
+        "stylus": "自訂網頁的 CSS！",
+        "wappalyzer": "滿足你對網站用了什麼技術的好奇心"
+      },
+      "design": {
+        "title": "設計",
+        "figma": "容易上手，用起來也很方便",
+        "affinity": "用來取代 Adobe 系列軟件",
+        "artCraft": "（PhotoCraft / VectorCraft）- 實在太奇妙了！"
+      },
+      "cli": {
+        "title": "命令列工具",
+        "terminal": "終端機：",
+        "config": "設定檔：",
+        "zsh": "命令列直譯器",
+        "starship": "自訂命令提示符號",
+        "pnpm": "我一直用的套件管理工具",
+        "ncu": "更新項目所依賴的套件",
+        "tsx": "直接執行 TypeScript 檔案，毋須事先編譯",
+        "eslint": "檢查程式碼並統一格式"
+      },
+      "starter": {
+        "title": "項目範本",
+        "typescript": "TypeScript 項目範本",
+        "vue": "按我的習慣設定好的 Vue 項目範本",
+        "nuxt": "按我的習慣設定好的 Nuxt 項目範本"
+      },
+      "productivity": {
+        "title": "macOS 效率工具",
+        "raycast": "比 macOS 內置的 Spotlight 更好用",
+        "macMouseFix": "讓我在 macOS 上更靈活地設定滑鼠"
+      }
+    }
   }
 }

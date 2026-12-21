@@ -80,5 +80,125 @@
       "collections": "レコードやカセットテープも集めています。よかったら{link}ものぞいてみてください。",
       "collectionsLink": "コレクション"
     }
+  },
+  "use": {
+    "description": "普段使っている道具やアプリを紹介します。",
+    "hardware": {
+      "title": "ハードウェア",
+      "device": {
+        "title": "パソコンと周辺機器",
+        "laptop": "ノートパソコン：MacBook Air 13インチ（M4） / MacBook Pro 14インチ（M1 Pro）",
+        "mouse": "マウス：Logitech MX Master 4 / Logitech MX Ergo S / {previous}",
+        "previousMouse": "Logitech Lift",
+        "keyboard": "キーボード：Keychron K8（バックライトなし） / NuPhy Node100（ロープロファイル） / Logitech G512",
+        "monitor": "モニター：MSI Optix G27CQ4（27インチ）"
+      },
+      "gaming": {
+        "title": "ゲーム",
+        "pc": "PC：AMD Ryzen 5600X + AMD RX 6700 XT",
+        "switch": "Nintendo Switch 2",
+        "threeDs": "New Nintendo 3DS LL",
+        "controller": "コントローラー：",
+        "eightBitDo": "8BitDo：8BitDo Pro 3 / 8BitDo 64 / 8BitDo Ultimate Mobile Gaming Controller",
+        "gameSir": "GameSir：GameSir Super Nova",
+        "iine": "IINE：IINE Chronos Controller",
+        "note": "気づいたらコントローラーがこんなに…"
+      },
+      "coffee": {
+        "title": "コーヒー",
+        "grinder": "ミル：1ZPresso K-MAX / Comandante C40（Lilydrip Handle装着） / Nuttii OX Pro / Outin Fino",
+        "funnel": "ドリッパー：Hario V60-02 / Hario V60-02 Switch / Kalita Wave 155 / {previous}",
+        "previousFunnel": "Tricolate Brewer",
+        "kettle": "ケトル：Timemore Fish / Minos Pour Over Kettle",
+        "scale": "スケール：Timemore Black Mirror Basic+ / Timemore Black Mirror Nano / Nuttii Geometry Cube / Grinista Tempo（到着待ち）",
+        "brewer": "抽出器具：AeroPress Clear（Fellow Prismo装着） / Outin Mino / Timemore Icicle Cold Brewer",
+        "other": "その他：Subminimal NanoFoamer PRO / ANKOMNの真空保存容器 / ニトリのプッシュ式真空保存容器",
+        "note": "どうしてこんなに道具が増えたんだろう…"
+      },
+      "music": {
+        "title": "音楽",
+        "earphone": "イヤホン：Sony WF-1000XM5（ブラック）",
+        "vinylPlayer": "レコードプレーヤー：Audio-Technica Sound Burger",
+        "cassettePlayer": "カセットプレーヤー：AUREX Walky AX-W10C",
+        "musicPlayer": "音楽プレーヤー：Onkyo DP-X1A（2.5mm出力）"
+      },
+      "tea": {
+        "title": "お茶",
+        "teaCha": "TEA CHA x HARIO お茶の実験室"
+      }
+    },
+    "development": {
+      "title": "開発環境",
+      "links": {
+        "firaCode": "FiraCode Nerd Font Mono",
+        "tokyoNight": "Tokyo Night",
+        "materialIconTheme": "Material Icon Theme",
+        "carbonIcons": "Carbon Icons",
+        "sourceTree": "SourceTree",
+        "eslint": "ESLint",
+        "waterfox": "Waterfox",
+        "simpleTabGroups": "Simple Tab Groups",
+        "vaultwarden": "Vaultwarden",
+        "refinedGithub": "Refined GitHub",
+        "fileIcons": "File Icons for GitHub and GitLab",
+        "stylus": "Stylus",
+        "wappalyzer": "Wappalyzer",
+        "figma": "Figma",
+        "affinity": "Affinity",
+        "artCraft": "ArtCraft",
+        "ghostty": "Ghostty",
+        "iTerm": "iTerm2",
+        "raycast": "Raycast",
+        "macMouseFix": "Mac Mouse Fix"
+      },
+      "coding": {
+        "title": "コーディング",
+        "editor": "エディター：VSCode + Codex",
+        "font": "フォント：",
+        "theme": "テーマ：",
+        "iconTheme": "ファイルアイコンのテーマ：",
+        "productTheme": "製品アイコンのテーマ：",
+        "git": "Gitクライアント：",
+        "formatting": "コードの整形と静的解析：{eslint}（設定は{config}）"
+      },
+      "browser": {
+        "title": "ブラウザー",
+        "waterfox": "Chromium系のブラウザーをやめたくて。FirefoxもNovaテーマが強制になったので、こちらに乗り換えました",
+        "simpleTabGroups": "タブをグループごとに整理",
+        "vaultwarden": "パスワードとパスキーを管理",
+        "refinedGithub": "GitHubをもっと使いやすく",
+        "fileIcons": "リポジトリのファイル一覧を見やすく",
+        "stylus": "好きなCSSでサイトをカスタマイズ！",
+        "wappalyzer": "気になるサイトがどんな技術で作られているのか調べるのに便利"
+      },
+      "design": {
+        "title": "デザイン",
+        "figma": "手軽で使いやすい",
+        "affinity": "Adobe製品の代わりに愛用",
+        "artCraft": "（PhotoCraft / VectorCraft）- とにかく素晴らしい！"
+      },
+      "cli": {
+        "title": "CLI",
+        "terminal": "ターミナル：",
+        "config": "設定ファイル：",
+        "zsh": "シェル",
+        "starship": "シェルのプロンプト",
+        "pnpm": "ずっと愛用しているパッケージマネージャー",
+        "ncu": "依存パッケージを更新",
+        "tsx": "TypeScriptファイルを事前にコンパイルせずに実行",
+        "eslint": "リンター兼フォーマッター"
+      },
+      "starter": {
+        "title": "スターターテンプレート",
+        "typescript": "TypeScript用のスターターテンプレート",
+        "vue": "自分好みに設定したVue用のスターターテンプレート",
+        "nuxt": "自分好みに設定したNuxt用のスターターテンプレート"
+      },
+      "productivity": {
+        "title": "macOSの便利ツール",
+        "raycast": "Spotlightの代わりに使っている高機能なランチャー",
+        "macMouseFix": "macOSでマウスの動作を細かく設定"
+      }
+    }
   }
 }

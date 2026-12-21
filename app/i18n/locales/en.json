@@ -130,26 +130,121 @@
   },
   "use": {
     "description": "Things I am using in daily life",
-    "items": {
-      "editor": {
-        "label": "Editor",
-        "description": "Dummy example: a code editor for everyday projects.",
-        "link": "Visual Studio Code"
+    "hardware": {
+      "title": "Hardware",
+      "device": {
+        "title": "Device",
+        "laptop": "Laptop: MacBook Air 13’ M4 / Macbook Pro 14\" M1 Pro",
+        "mouse": "Mouse: Logitech MX Master 4 / Logitech MX Ergo S / {previous}",
+        "previousMouse": "Logitech Lift",
+        "keyboard": "Keyboard: Keychron K8 Non-Backlight / NuPhy Node100 Low-profile / Logitech G512",
+        "monitor": "Monitor: MSI Optix G27CQ4 27\""
       },
-      "development": {
-        "label": "Development tools",
-        "description": "Dummy example: a framework for building websites.",
-        "link": "Nuxt"
+      "gaming": {
+        "title": "Gaming",
+        "pc": "PC: AMD Ryzen 5600X + AMD RX 6700 XT",
+        "switch": "Nintendo Switch 2",
+        "threeDs": "New Nintendo 3DS LL",
+        "controller": "Controller:",
+        "eightBitDo": "8BitDo: 8BitDo Pro 3 / 8BitDo 64 / 8BitDo Ultimate Mobile Gaming Controller",
+        "gameSir": "GameSir: GameSir Super Nova",
+        "iine": "IINE: IINE Chronos Controller",
+        "note": "Seems I am getting so many controllers..."
       },
-      "desk": {
-        "label": "Desk setup",
-        "description": "Dummy example: a keyboard for a simple workspace.",
-        "link": "Keychron"
+      "coffee": {
+        "title": "Coffee",
+        "grinder": "Grinder: 1ZPresso K-MAX / Comandante C40 (w/ Lilydrip Handle) / Nuttii OX Pro / Outin Fino",
+        "funnel": "Funnel: Hario V60-02 / Hario V60-02 Switch / Kalita Wave 155 / {previous}",
+        "previousFunnel": "Tricolate Brewer",
+        "kettle": "Kettle: Timemore Fish / Minos Pour Over Kettle",
+        "scale": "Scale: Timemore Black Mirror Basic+ / Timemore Black Mirror Nano / Nuttii Geometry Cube / Grinista Tempo (waiting)",
+        "brewer": "Brewer: AeroPress Clear (w/ Fellow Prismo) / Outin Mino / Timemore Icicle Cold Brewer",
+        "other": "Other: Subminimal NanoFoamer PRO / ANKOMN vacuum container / Nitori push vacuum container",
+        "note": "How come I got this many tools.."
       },
-      "everyday": {
-        "label": "Everyday essentials",
-        "description": "Dummy example: a notebook for quick ideas.",
-        "link": "MUJI"
+      "music": {
+        "title": "Music",
+        "earphone": "Earphone: Sony WF-1000XM5 Black",
+        "vinylPlayer": "Vinyl Player: Audio-Technica Sound Burger",
+        "cassettePlayer": "Cassette Player: AUREX Walky AX-W10C",
+        "musicPlayer": "Music Player: Onkyo DP-X1A with 2.5mm output"
+      },
+      "tea": {
+        "title": "Tea",
+        "teaCha": "TEA CHA x HARIO お茶の実験室"
+      }
+    },
+    "development": {
+      "title": "Development",
+      "links": {
+        "firaCode": "FiraCode Nerd Font Mono",
+        "tokyoNight": "Tokyo Night",
+        "materialIconTheme": "Material Icon Theme",
+        "carbonIcons": "Carbon Icons",
+        "sourceTree": "SourceTree",
+        "eslint": "ESLint",
+        "waterfox": "Waterfox",
+        "simpleTabGroups": "Simple Tab Groups",
+        "vaultwarden": "Vaultwarden",
+        "refinedGithub": "Refined GitHub",
+        "fileIcons": "File Icons for GitHub and GitLab",
+        "stylus": "Stylus",
+        "wappalyzer": "Wappalyzer",
+        "figma": "Figma",
+        "affinity": "Affinity",
+        "artCraft": "ArtCraft",
+        "ghostty": "Ghostty",
+        "iTerm": "iTerm2",
+        "raycast": "Raycast",
+        "macMouseFix": "Mac Mouse Fix"
+      },
+      "coding": {
+        "title": "Coding",
+        "editor": "Editor: VSCode + Codex",
+        "font": "Font:",
+        "theme": "Theme:",
+        "iconTheme": "Icon Theme:",
+        "productTheme": "Product Theme:",
+        "git": "Git:",
+        "formatting": "Formatting & Linting: {eslint} with {config}"
+      },
+      "browser": {
+        "title": "Browser",
+        "waterfox": "Getting rid of chromium, and Firefox due to forcing people to use Nova theme",
+        "simpleTabGroups": "Group the tabs better",
+        "vaultwarden": "Manage my passwords and passkeys",
+        "refinedGithub": "A better GitHub",
+        "fileIcons": "Make repos looks much nice",
+        "stylus": "Custom CSS!",
+        "wappalyzer": "Satisfy the curiosity on the tech stack of websites"
+      },
+      "design": {
+        "title": "Design",
+        "figma": "Easy and handy to use",
+        "affinity": "Substitute of the Adobe Suite",
+        "artCraft": "(PhotoCraft / VectorCraft) - I mean, it is so cool!"
+      },
+      "cli": {
+        "title": "CLI",
+        "terminal": "Terminal:",
+        "config": "Config:",
+        "zsh": "Shell",
+        "starship": "Shell prompt",
+        "pnpm": "All-time package managers",
+        "ncu": "Upgrade dependencies",
+        "tsx": "Run TypeScript files without compilation",
+        "eslint": "Linter & Formatter"
+      },
+      "starter": {
+        "title": "Starter Template",
+        "typescript": "TypeScript starter template",
+        "vue": "Opinionated Vue starter template",
+        "nuxt": "Opinionated Nuxt starter template"
+      },
+      "productivity": {
+        "title": "MacOS Productivity",
+        "raycast": "A better spotlight for MacOS",
+        "macMouseFix": "Better mouse config for MacOS"
       }
     }
   },

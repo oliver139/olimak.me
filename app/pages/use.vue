@@ -61,61 +61,65 @@ useSeoMeta({
     </DefineReuseCard>
 
     <section>
-      <h2 class="mb-6 font-sans text-2xl font-medium">Hardware</h2>
+      <h2 class="mb-6 font-sans text-2xl font-medium">{{ t('use.hardware.title') }}</h2>
 
       <UPageColumns class="columns-[25rem_var(--use-max-columns)]!">
-        <ReuseCard title="Device" icon="i-ph-devices-light">
+        <ReuseCard :title="t('use.hardware.device.title')" icon="i-ph-devices-light">
           <ul>
-            <li>Laptop: MacBook Air 13’ M4 / Macbook Pro 14" M1 Pro</li>
-            <li>Mouse: Logitech MX Master 4 / Logitech MX Ergo S / <s>Logitech Lift</s></li>
-            <li>Keyboard: Keychron K8 Non-Backlight / NuPhy Node100 Low-profile / Logitech G512</li>
-            <li>Monitor: MSI Optix G27CQ4 27"</li>
+            <li>{{ t('use.hardware.device.laptop') }}</li>
+            <I18nT keypath="use.hardware.device.mouse" tag="li" scope="global">
+              <template #previous><s>{{ t('use.hardware.device.previousMouse') }}</s></template>
+            </I18nT>
+            <li>{{ t('use.hardware.device.keyboard') }}</li>
+            <li>{{ t('use.hardware.device.monitor') }}</li>
           </ul>
         </ReuseCard>
 
-        <ReuseCard title="Gaming" icon="i-ph-game-controller-light">
+        <ReuseCard :title="t('use.hardware.gaming.title')" icon="i-ph-game-controller-light">
           <ul>
-            <li>PC: AMD Ryzen 5600X + AMD RX 6700 XT</li>
-            <li>Nintendo Switch 2</li>
-            <li>New Nintendo 3DS LL</li>
+            <li>{{ t('use.hardware.gaming.pc') }}</li>
+            <li>{{ t('use.hardware.gaming.switch') }}</li>
+            <li>{{ t('use.hardware.gaming.threeDs') }}</li>
             <li>
-              Controller:
+              {{ t('use.hardware.gaming.controller') }}
               <ul>
-                <li>8BitDo: 8BitDo Pro 3 / 8BitDo 64 / 8BitDo Ultimate Mobile Gaming Controller</li>
-                <li>GameSir: GameSir Super Nova</li>
-                <li>IINE: IINE Chronos Controller</li>
+                <li>{{ t('use.hardware.gaming.eightBitDo') }}</li>
+                <li>{{ t('use.hardware.gaming.gameSir') }}</li>
+                <li>{{ t('use.hardware.gaming.iine') }}</li>
               </ul>
             </li>
           </ul>
 
-          <p class="mt-4 text-muted"><small class="heading-prompt before:mr-1.5">Seems I am getting so many controllers..</small></p>
+          <p class="mt-4 text-muted"><small class="heading-prompt before:mr-1.5">{{ t('use.hardware.gaming.note') }}</small></p>
         </ReuseCard>
 
-        <ReuseCard title="Coffee" icon="i-ph-coffee-light">
+        <ReuseCard :title="t('use.hardware.coffee.title')" icon="i-ph-coffee-light">
           <ul>
-            <li>Grinder: 1ZPresso K-MAX / Comandante C40 (w/ Lilydrip Handle) / Nuttii OX Pro / Outin Fino</li>
-            <li>Funnel: Hario V60-02 / Hario V60-02 Switch / Kalita Wave 155 / <s>Tricolate Brewer</s></li>
-            <li>Kettle: Timemore Fish / Minos Pour Over Kettle</li>
-            <li>Scale: Timemore Black Mirror Basic+ / Timemore Black Mirror Nano / Nuttii Geometry Cube / Grinista Tempo (waiting)</li>
-            <li>Brewer: AeroPress Clear (w/ Fellow Prismo) / Outin Mino / Timemore Icicle Cold Brewer</li>
-            <li>Other: Subminimal NanoFoamer PRO / ANKOMN vacuum container / Nitori push vacuum container</li>
+            <li>{{ t('use.hardware.coffee.grinder') }}</li>
+            <I18nT keypath="use.hardware.coffee.funnel" tag="li" scope="global">
+              <template #previous><s>{{ t('use.hardware.coffee.previousFunnel') }}</s></template>
+            </I18nT>
+            <li>{{ t('use.hardware.coffee.kettle') }}</li>
+            <li>{{ t('use.hardware.coffee.scale') }}</li>
+            <li>{{ t('use.hardware.coffee.brewer') }}</li>
+            <li>{{ t('use.hardware.coffee.other') }}</li>
           </ul>
 
-          <p class="mt-4 text-muted"><small class="heading-prompt before:mr-1.5">How come I got this many tools..</small></p>
+          <p class="mt-4 text-muted"><small class="heading-prompt before:mr-1.5">{{ t('use.hardware.coffee.note') }}</small></p>
         </ReuseCard>
 
-        <ReuseCard title="Music" icon="i-ph-music-notes-light">
+        <ReuseCard :title="t('use.hardware.music.title')" icon="i-ph-music-notes-light">
           <ul>
-            <li>Earphone: Sony WF-1000XM5 Black</li>
-            <li>Vinyl Player: Audio-Technica Sound Burger</li>
-            <li>Cassette Player: AUREX Walky AX-W10C</li>
-            <li>Music Player: Onkyo DP-X1A with 2.5mm output</li>
+            <li>{{ t('use.hardware.music.earphone') }}</li>
+            <li>{{ t('use.hardware.music.vinylPlayer') }}</li>
+            <li>{{ t('use.hardware.music.cassettePlayer') }}</li>
+            <li>{{ t('use.hardware.music.musicPlayer') }}</li>
           </ul>
         </ReuseCard>
 
-        <ReuseCard title="Tea" icon="i-ph-leaf-light">
+        <ReuseCard :title="t('use.hardware.tea.title')" icon="i-ph-leaf-light">
           <ul>
-            <li>TEA CHA x HARIO お茶の実験室</li>
+            <li>{{ t('use.hardware.tea.teaCha') }}</li>
           </ul>
         </ReuseCard>
       </UPageColumns>
@@ -124,90 +128,88 @@ useSeoMeta({
     <hr>
 
     <section>
-      <h2 class="mb-6 font-sans text-2xl font-medium">Development</h2>
+      <h2 class="mb-6 font-sans text-2xl font-medium">{{ t('use.development.title') }}</h2>
 
       <UPageColumns class="columns-[25rem_var(--use-max-columns)]!">
-        <ReuseCard title="Coding" icon="i-ph-code-light">
+        <ReuseCard :title="t('use.development.coding.title')" icon="i-ph-code-light">
           <ul>
-            <li>Editor: VSCode + Codex</li>
-            <li>Font: <a href="https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode" target="_blank">FiraCode Nerd Font Mono</a></li>
-            <li>Theme: <a href="https://github.com/tokyo-night/tokyo-night-vscode-theme" target="_blank">Tokyo Night</a></li>
-            <li>Icon Theme: <a href="https://github.com/material-extensions/vscode-material-icon-theme" target="_blank">Material Icon Theme</a></li>
-            <li>Product Theme: <a href="https://github.com/antfu/vscode-icons-carbon" target="_blank">Carbon Icons</a></li>
-            <li>Git: <a href="https://www.sourcetreeapp.com/" target="_blank">SourceTree</a></li>
+            <li>{{ t('use.development.coding.editor') }}</li>
+            <li>{{ t('use.development.coding.font') }} <a href="https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode" target="_blank">{{ t('use.development.links.firaCode') }}</a></li>
+            <li>{{ t('use.development.coding.theme') }} <a href="https://github.com/tokyo-night/tokyo-night-vscode-theme" target="_blank">{{ t('use.development.links.tokyoNight') }}</a></li>
+            <li>{{ t('use.development.coding.iconTheme') }} <a href="https://github.com/material-extensions/vscode-material-icon-theme" target="_blank">{{ t('use.development.links.materialIconTheme') }}</a></li>
+            <li>{{ t('use.development.coding.productTheme') }} <a href="https://github.com/antfu/vscode-icons-carbon" target="_blank">{{ t('use.development.links.carbonIcons') }}</a></li>
+            <li>{{ t('use.development.coding.git') }} <a href="https://www.sourcetreeapp.com/" target="_blank">{{ t('use.development.links.sourceTree') }}</a></li>
+            <I18nT keypath="use.development.coding.formatting" tag="li" scope="global">
+              <template #eslint><a href="https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint" target="_blank">{{ t('use.development.links.eslint') }}</a></template>
+              <template #config><a href="https://github.com/oliver139/eslint-config-3" target="_blank">@oliver139/eslint-config-3</a></template>
+            </I18nT>
+          </ul>
+        </ReuseCard>
+
+        <ReuseCard :title="t('use.development.browser.title')" icon="i-ph-globe-light">
+          <ul>
+            <li><a href="https://www.waterfox.com/" target="_blank">{{ t('use.development.links.waterfox') }}</a> - {{ t('use.development.browser.waterfox') }}</li>
+            <li><a href="https://github.com/drive4ik/simple-tab-groups" target="_blank">{{ t('use.development.links.simpleTabGroups') }}</a> - {{ t('use.development.browser.simpleTabGroups') }}</li>
+            <li><a href="https://vaultwarden.com/" target="_blank">{{ t('use.development.links.vaultwarden') }}</a> - {{ t('use.development.browser.vaultwarden') }}</li>
+            <li><a href="https://github.com/refined-github/refined-github" target="_blank">{{ t('use.development.links.refinedGithub') }}</a> - {{ t('use.development.browser.refinedGithub') }}</li>
+            <li><a href="https://github.com/homerchen19/github-file-icons" target="_blank">{{ t('use.development.links.fileIcons') }}</a> - {{ t('use.development.browser.fileIcons') }}</li>
+            <li><a href="https://github.com/openstyles/stylus" target="_blank">{{ t('use.development.links.stylus') }}</a> - {{ t('use.development.browser.stylus') }}</li>
+            <li><a href="https://www.wappalyzer.com/" target="_blank">{{ t('use.development.links.wappalyzer') }}</a> - {{ t('use.development.browser.wappalyzer') }}</li>
+          </ul>
+        </ReuseCard>
+
+        <ReuseCard :title="t('use.development.design.title')" icon="i-ph-paint-brush-light">
+          <ul>
+            <li><a href="https://www.figma.com" target="_blank">{{ t('use.development.links.figma') }}</a> - {{ t('use.development.design.figma') }}</li>
+            <li><a href="https://www.affinity.studio/" target="_blank">{{ t('use.development.links.affinity') }}</a> - {{ t('use.development.design.affinity') }}</li>
+            <li><a href="https://getartcraft.com/" target="_blank">{{ t('use.development.links.artCraft') }}</a> {{ t('use.development.design.artCraft') }}</li>
+          </ul>
+        </ReuseCard>
+
+        <ReuseCard :title="t('use.development.cli.title')" icon="i-ph-terminal-light">
+          <ul>
             <li>
-              Formatting & Linting:
-              <a href="https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint" target="_blank">ESLint</a>
-              with
-              <a href="https://github.com/oliver139/eslint-config-3" target="_blank">@oliver139/eslint-config-3</a>
+              {{ t('use.development.cli.terminal') }}
+              <a href="https://ghostty.org/" target="_blank">{{ t('use.development.links.ghostty') }}</a> /
+              <a href="https://iterm2.com/" target="_blank"><s>{{ t('use.development.links.iTerm') }}</s></a>
+              <ul><li>{{ t('use.development.cli.config') }} <a href="https://github.com/oliver139/static-things/blob/main/configs/cli/config.ghostty" target="_blank">config.ghostty</a></li></ul>
+            </li>
+            <li>
+              <a href="https://zsh.org/" target="_blank"><code>zsh</code></a> - {{ t('use.development.cli.zsh') }}
+              <ul><li>{{ t('use.development.cli.config') }} <a href="https://github.com/oliver139/static-things/blob/main/configs/cli/.zshrc" target="_blank"><code>.zshrc</code></a></li></ul>
+            </li>
+            <li>
+              <a href="https://starship.rs/" target="_blank"><code>starship.rs</code></a> - {{ t('use.development.cli.starship') }}
+              <ul><li>{{ t('use.development.cli.config') }} <a href="https://github.com/oliver139/static-things/blob/main/configs/cli/starship.toml" target="_blank"><code>starship.toml</code></a></li></ul>
+            </li>
+            <li>
+              <a href="https://pnpm.io/" target="_blank"><code>pnpm</code></a> - {{ t('use.development.cli.pnpm') }}
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/npm-check-updates" target="_blank"><code>ncu</code></a> - {{ t('use.development.cli.ncu') }}
+            </li>
+            <li>
+              <a href="https://github.com/privatenumber/tsx" target="_blank"><code>tsx</code></a> - {{ t('use.development.cli.tsx') }}
+            </li>
+            <li>
+              <a href="https://eslint.org/" target="_blank"><code>eslint</code></a> - {{ t('use.development.cli.eslint') }}
+              <ul><li>{{ t('use.development.cli.config') }} <a href="https://github.com/oliver139/eslint-config-3" target="_blank">@oliver139/eslint-config-3</a></li></ul>
             </li>
           </ul>
         </ReuseCard>
 
-        <ReuseCard title="Browser" icon="i-ph-globe-light">
+        <ReuseCard :title="t('use.development.starter.title')" icon="i-ph-codesandbox-logo-light">
           <ul>
-            <li><a href="https://www.waterfox.com/" target="_blank">Waterfox</a> - Getting rid of chromium, and Firefox due to forcing people to use Nova theme</li>
-            <li><a href="https://github.com/drive4ik/simple-tab-groups" target="_blank">Simple Tab Groups</a> - Group the tabs better</li>
-            <li><a href="https://vaultwarden.com/" target="_blank">Vaultwarden</a> - Manage my passwords and passkeys</li>
-            <li><a href="https://github.com/refined-github/refined-github" target="_blank">Refined GitHub</a> - A better GitHub</li>
-            <li><a href="https://github.com/homerchen19/github-file-icons" target="_blank">File Icons for GitHub and GitLab</a> - Make repos looks much nice</li>
-            <li><a href="https://github.com/openstyles/stylus" target="_blank">Stylus</a> - Custom CSS!</li>
-            <li><a href="https://www.wappalyzer.com/" target="_blank">Wappalyzer</a> - Satisfy the curiosity on the tech stack of websites</li>
+            <li><a href="https://github.com/oliver139/ts-eslint-base" target="_blank">ts-eslint-base</a> - {{ t('use.development.starter.typescript') }}</li>
+            <li><a href="https://github.com/oliver139/vue3-vite-base" target="_blank">vue3-vite-base</a> - {{ t('use.development.starter.vue') }}</li>
+            <li><a href="https://github.com/oliver139/nuxt-starter" target="_blank">nuxt-starter</a> - {{ t('use.development.starter.nuxt') }}</li>
           </ul>
         </ReuseCard>
 
-        <ReuseCard title="Design" icon="i-ph-paint-brush-light">
+        <ReuseCard :title="t('use.development.productivity.title')" icon="i-ph-apple-logo-light">
           <ul>
-            <li><a href="https://www.figma.com" target="_blank">Figma</a> - Easy and handy to use</li>
-            <li><a href="https://www.affinity.studio/" target="_blank">Affinity</a> - Substitute of the Adobe Suite</li>
-            <li><a href="https://getartcraft.com/" target="_blank">ArtCraft</a> (PhotoCraft / VectorCraft) - I mean, it is so cool!</li>
-          </ul>
-        </ReuseCard>
-
-        <ReuseCard title="CLI" icon="i-ph-terminal-light">
-          <ul>
-            <li>
-              Terminal:
-              <a href="https://ghostty.org/" target="_blank">Ghostty</a> /
-              <a href="https://iterm2.com/" target="_blank"><s>iTerm2</s></a>
-              <ul><li>Config: <a href="https://github.com/oliver139/static-things/blob/main/configs/cli/config.ghostty" target="_blank">config.ghostty</a></li></ul>
-            </li>
-            <li>
-              <a href="https://zsh.org/" target="_blank"><code>zsh</code></a> - Shell
-              <ul><li>Config: <a href="https://github.com/oliver139/static-things/blob/main/configs/cli/.zshrc" target="_blank"><code>.zshrc</code></a></li></ul>
-            </li>
-            <li>
-              <a href="https://starship.rs/" target="_blank"><code>starship.rs</code></a> - Shell prompt
-              <ul><li>Config: <a href="https://github.com/oliver139/static-things/blob/main/configs/cli/starship.toml" target="_blank"><code>starship.toml</code></a></li></ul>
-            </li>
-            <li>
-              <a href="https://pnpm.io/" target="_blank"><code>pnpm</code></a> - All-time package managers
-            </li>
-            <li>
-              <a href="https://www.npmjs.com/package/npm-check-updates" target="_blank"><code>ncu</code></a> - Upgrade dependencies
-            </li>
-            <li>
-              <a href="https://github.com/privatenumber/tsx" target="_blank"><code>tsx</code></a> - Run TypeScript files without compilation
-            </li>
-            <li>
-              <a href="https://eslint.org/" target="_blank"><code>eslint</code></a> - Linter & Formatter
-              <ul><li>Config: <a href="https://github.com/oliver139/eslint-config-3" target="_blank">@oliver139/eslint-config-3</a></li></ul>
-            </li>
-          </ul>
-        </ReuseCard>
-
-        <ReuseCard title="Starter Template" icon="i-ph-codesandbox-logo-light">
-          <ul>
-            <li><a href="https://github.com/oliver139/ts-eslint-base" target="_blank">ts-eslint-base</a> - TypeScript starter template</li>
-            <li><a href="https://github.com/oliver139/vue3-vite-base" target="_blank">vue3-vite-base</a> - Opinionated Vue starter template</li>
-            <li><a href="https://github.com/oliver139/nuxt-starter" target="_blank">nuxt-starter</a> - Opinionated Nuxt starter template</li>
-          </ul>
-        </ReuseCard>
-
-        <ReuseCard title="MacOS Productivity" icon="i-ph-apple-logo-light">
-          <ul>
-            <li><a href="https://raycast.com/" target="_blank">Raycast</a> - A better spotlight for MacOS</li>
-            <li><a href="https://macmousefix.com/" target="_blank">Mac Mouse Fix</a> - Better mouse config for MacOS</li>
+            <li><a href="https://raycast.com/" target="_blank">{{ t('use.development.links.raycast') }}</a> - {{ t('use.development.productivity.raycast') }}</li>
+            <li><a href="https://macmousefix.com/" target="_blank">{{ t('use.development.links.macMouseFix') }}</a> - {{ t('use.development.productivity.macMouseFix') }}</li>
           </ul>
         </ReuseCard>
       </UPageColumns>
