@@ -54,6 +54,10 @@
     --ui-primary: var(--color-primary-100);
   } */
 
+  ::selection {
+    @apply bg-inverted text-inverted;
+  }
+
   h1 {
     @apply font-serif text-4xl sm:text-6xl mb-6;
   }
