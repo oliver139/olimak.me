@@ -79,7 +79,9 @@ The header’s language dropdown lists the configured locales by their native na
 
 HTML, Open Graph, and Twitter share one description per page. The `pageDescriptions` keys in the locale files match Nuxt’s route base names, including `index` for the homepage and `collections-vinyl` for `/collections/vinyl`. Missing translations fall back to English. The homepage uses `about.description`, which also serves as the fallback for pages without a description key.
 
-`nuxt.config.ts` reads `SITE_NAME` and `SITE_IMG` for head metadata and uses `SITE_URL` for both the default `og:url` and the i18n base URL. On localized pages, `useLocaleHead()` sets `og:url` to the page’s canonical URL. Git tracks `.env`, so keep secrets out of it.
+`nuxt.config.ts` reads `SITE_NAME` for the default title and uses `SITE_URL` for both the default `og:url` and the i18n base URL. On localized pages, `useLocaleHead()` sets `og:url` to the page’s canonical URL. Git tracks `.env`, so keep secrets out of it.
+
+`app/app.vue` uses the i18n base URL and active locale code for both `og:image` and `twitter:image`. Each locale needs a 1200 × 630 JPEG at `public/images/og-<code>.jpg`, such as `og-zh.jpg` for Traditional Chinese.
 
 ## Development and validation
 

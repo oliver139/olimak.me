@@ -1,14 +1,20 @@
 <script setup lang="ts">
+import type { VNode } from 'vue'
 import * as uiLocales from '@nuxt/ui/locale'
 import { contactList } from '@/data/personal'
 
-const { locale, locales, localeProperties, setLocale, t } = useI18n()
+const { baseUrl, locale, locales, localeProperties, setLocale, t } = useI18n()
+const localePath = useLocalePath()
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
 const pageName = computed(() => routeBaseName(route))
 const isHomePage = computed(() => pageName.value === 'index')
+const isNotFound = !!useSlots().notFound
 
 const [DefineMenu, ReuseMenu] = createReusableTemplate<{ sidebar?: boolean }>()
+const [DefinePage, ReusePage] = createReusableTemplate<{ page?: VNode, showFooter?: boolean }>({
+  props: { page: null, showFooter: null },
+})
 
 const menuItems = shallowRef([
   { label: 'site.menu.home', to: '/' },
@@ -27,35 +33,57 @@ const languageItems = computed(() => locales.value.map(({ code, name, language }
   checked: code === locale.value,
   onSelect: code === locale.value
     ? undefined
-    : () => setLocale(code),
+    : () => {
+        if (route.name) {
+          return setLocale(code)
+        }
+
+        // Unmatched URLs have no named route for i18n to switch.
+        const prefix = localePath('/')
+        const path = route.path.startsWith(`${prefix}/`)
+          ? route.path.slice(prefix.length)
+          : route.path
+        return navigateTo({ path: localePath('/', code) + path, query: route.query, hash: route.hash })
+      },
 })))
 
-const i18nHead = useLocaleHead()
-const titleTemplate = computed(() => `%s | ${t('site.title')}`)
-const description = computed(() => {
-  const fallback = t('about.description')
-  return pageName.value
-    ? t(`pageDescriptions.${pageName.value}`, fallback)
-    : fallback
-})
+// The error page supplies its own title and language metadata.
+if (!isNotFound) {
+  const i18nHead = useLocaleHead()
+  const siteUrl = new URL(baseUrl.value, useRequestURL())
+  const socialImage = computed(() => new URL(`/images/og-${locale.value}.jpg`, siteUrl).href)
+  const titleTemplate = computed(() => `%s | ${t('site.title')}`)
+  const description = computed(() => {
+    const fallback = t('about.description')
+    return pageName.value
+      ? t(`pageDescriptions.${pageName.value}`, fallback)
+      : fallback
+  })
 
-useSeoMeta({
-  description,
-  ogTitle: () => isHomePage.value
-    ? t('home.ogTitle')
-    : titleTemplate.value,
-  ogDescription: description,
-  twitterTitle: titleTemplate,
-  twitterDescription: description,
-})
+  useSeoMeta({
+    description,
+    ogTitle: () => isHomePage.value
+      ? t('home.ogTitle')
+      : titleTemplate.value,
+    ogDescription: description,
+    ogImage: socialImage,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    twitterCard: 'summary_large_image',
+    twitterImage: socialImage,
+    twitterTitle: titleTemplate,
+    twitterDescription: description,
+  })
 
-useHead(() => ({
-  htmlAttrs: i18nHead.value.htmlAttrs,
-  title: t('nav.home'),
-  titleTemplate: titleTemplate.value,
-  link: i18nHead.value.link || [],
-  meta: i18nHead.value.meta || [],
-}))
+  useHead(() => ({
+    htmlAttrs: i18nHead.value.htmlAttrs,
+    title: t('nav.home'),
+    titleTemplate: titleTemplate.value,
+    link: i18nHead.value.link || [],
+    meta: i18nHead.value.meta || [],
+  }))
+}
 </script>
 
 <template>
@@ -92,6 +120,7 @@ useHead(() => ({
 
     <UHeader
       :title="$t('site.logoText')"
+      :to="localePath('/')"
       mode="slideover"
       :toggle="{
         class: 'size-10 p-0',
@@ -162,16 +191,18 @@ useHead(() => ({
     </UHeader>
 
     <NuxtRouteAnnouncer />
-    <NuxtPage v-slot="{ Component, route: pageRoute }" :page-key="page => String(routeBaseName(page) ?? page.path)" :transition="{ name: 'page', mode: 'out-in' }">
+    <DefinePage v-slot="{ page, showFooter }">
       <div class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col">
-        <UMain>
-          <NuxtLayout>
-            <component :is="Component" />
+        <UMain :class="isNotFound && 'flex flex-col'">
+          <NuxtLayout :class="isNotFound && 'grow'">
+            <slot name="notFound">
+              <component :is="page" />
+            </slot>
           </NuxtLayout>
         </UMain>
 
         <UFooter
-          v-if="pageRoute.meta.showFooter !== false"
+          v-if="showFooter !== false"
           class="border-t"
         >
           <template #left>
@@ -217,9 +248,14 @@ useHead(() => ({
           </template>
         </UFooter>
       </div>
+    </DefinePage>
+
+    <ReusePage v-if="isNotFound" />
+    <NuxtPage v-else v-slot="{ Component, route: pageRoute }" :page-key="page => String(routeBaseName(page) ?? page.path)" :transition="{ name: 'page', mode: 'out-in' }">
+      <ReusePage :page="Component" :show-footer="pageRoute.meta.showFooter" />
     </NuxtPage>
 
-    <SiteBackground :wave-active="isHomePage" />
+    <SiteBackground :wave-active="isHomePage || isNotFound" />
   </UApp>
 </template>
 

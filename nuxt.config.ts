@@ -56,14 +56,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'theme-color', content: '#000000' },
 
-        { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: process.env.SITE_IMG },
-
         { property: 'og:url', content: process.env.SITE_URL },
-        { property: 'og:image', content: process.env.SITE_IMG },
-        { property: 'og:image:type', content: 'image/jpeg' },
-        { property: 'og:image:width', content: '1200' },
-        { property: 'og:image:height', content: '630' },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'en' },
         { property: 'og:locale:alternate', content: 'zh_Hant' },
@@ -196,6 +189,7 @@ export default defineNuxtConfig({
 
   icon: {
     customCollections: [
+      { prefix: 'custom', dir: './public/icons/custom' },
       { prefix: 'coffee150', dir: './public/icons/coffee/1.5px' },
       { prefix: 'coffee175', dir: './public/icons/coffee/1.75px' },
     ],

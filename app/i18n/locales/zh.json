@@ -67,6 +67,10 @@
       }
     }
   },
+  "error": {
+    "notFound": "找不到網頁",
+    "generic": "發生錯誤"
+  },
   "site": {
     "title": "Oliver Mak",
     "logoText": "Oliver 的個人網站",
