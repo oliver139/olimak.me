@@ -36,7 +36,9 @@ The [PR refresh script](../scripts/pull-requests/refresh.ts) queries GitHub and 
 
 [nuxt.config.ts](../nuxt.config.ts) prefixes every page with `/en` (English, default), `/zh` (Traditional Chinese, `zh-Hant`), or `/ja` (Japanese). An explicit prefix selects the locale and updates the `i18n_redirected` cookie. Unprefixed URLs redirect to the same page using the saved locale, then the browser's preferred supported language, then English. [Missing translations](../app/i18n/i18n.config.ts) fall back to English with warnings disabled.
 
-The header uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell selects the `UApp` locale via `localeProperties.nuxtUiCode` and passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
+The header uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
+
+Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a regional Chinese locale from `zh-Hant`, so the shell passes `zh_tw` to `UApp` only when the site locale is `zh`.
 
 | Output | Source |
 | --- | --- |

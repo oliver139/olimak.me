@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { VNode } from 'vue'
-import * as uiLocales from '@nuxt/ui/locale'
+import zhTw from '@nuxt/ui/runtime/locale/zh_tw.js'
 import { contactList } from '@/data/personal'
 
-const { baseUrl, locale, locales, localeProperties, setLocale, t } = useI18n()
+const { baseUrl, locale, locales, setLocale, t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
@@ -87,7 +87,7 @@ if (!isNotFound) {
 </script>
 
 <template>
-  <UApp :locale="uiLocales[localeProperties.nuxtUiCode as keyof typeof uiLocales]">
+  <UApp :locale="locale === 'zh' ? zhTw : undefined">
     <DefineMenu v-slot="{ sidebar }">
       <ul
         class="flex"
