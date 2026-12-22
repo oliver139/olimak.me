@@ -13,7 +13,7 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 ### Persistent controls and effects
 
 - [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time to fetch the track and attempt playback. A trusted click or keypress retries blocked playback.
-- [ThemeToggler](../app/components/site/ThemeToggler.vue) calls [toggleDark](../app/utils/view-transition.client.ts) on click. Color mode defaults and falls back to dark. The toggle changes preference immediately if View Transitions are unavailable or reduced motion is enabled.
+- [ThemeToggler](../app/components/site/ThemeToggler.vue) stays disabled until it mounts and the color mode is known, keeping the initial render consistent with the server. Color mode defaults and falls back to dark. On click, [toggleDark](../app/utils/view-transition.client.ts) changes the preference immediately if View Transitions are unavailable or reduced motion is enabled.
 - [SiteBackground](../app/components/site/SiteBackground.vue) watches motion preferences after mount. The wave runs on home and error views, finishes its cycle when deactivated, and stops immediately for reduced motion. Component CSS variables control the SVG animation.
 
 ## Pages and data

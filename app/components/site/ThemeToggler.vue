@@ -4,6 +4,13 @@ interface Props {
 }
 
 defineProps<Props>()
+
+// The async shell can resolve after Nuxt has read the saved color mode.
+const mounted = useMounted()
+const colorMode = useColorMode()
+const mode = computed(() => mounted.value && !colorMode.unknown
+  ? colorMode.value
+  : undefined)
 </script>
 
 <template>
@@ -11,10 +18,10 @@ defineProps<Props>()
     color="primary"
     class="size-10 p-0"
     variant="ghost"
-    :icon="$colorMode.value === 'dark' ? 'i-lucide-moon' : 'i-lucide-sun'"
+    :icon="mode === 'light' ? 'i-lucide-sun' : 'i-lucide-moon'"
     size="xl"
-    :disabled="$colorMode.unknown"
-    :aria-label="$colorMode.unknown ? $t('app.theme.switch.theme') : $colorMode.value === 'dark' ? $t('app.theme.switch.light') : $t('app.theme.switch.dark')"
+    :disabled="!mode"
+    :aria-label="!mode ? $t('app.theme.switch.theme') : mode === 'dark' ? $t('app.theme.switch.light') : $t('app.theme.switch.dark')"
     @click="toggleDark($event, toggleStyle)"
   >
     <!-- <template #leading="{ ui }">
