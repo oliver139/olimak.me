@@ -187,7 +187,7 @@ useHead(() => ({
                   title: 'm-0 font-sans text-2xl font-normal',
                 }"
               >
-                <button type="button" class="cursor-pointer p-0 hover:underline focus-visible:underline">
+                <button type="button" class="cursor-pointer p-0 hocus:underline">
                   {{ $t('site.credits') }}
                 </button>
 
