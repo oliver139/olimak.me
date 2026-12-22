@@ -106,6 +106,19 @@
       "blog": "Blog"
     }
   },
+  "pageDescriptions": {
+    "index": "@:about.description",
+    "about": "Let me introduce myself!",
+    "side-quests": "My open-source footprint and some of my products created casually.",
+    "use": "What am I using daily and at work!",
+    "collections": "Check out my collections!",
+    "collections-vinyl": "Showing my collections of vinyl records here. I think there’s something special about holding the music in your hands.",
+    "collections-cassette": "Oh..another smell of the vintage music form!",
+    "collections-recipes": "How I make my food and drinks.",
+    "unlock-japan": "A Japan travel record from a Japan lover",
+    "blog": "Check out my blog! The content may not be interesting though",
+    "credits": "A little thank you to everyone whose work made this site possible!"
+  },
   "home": {
     "ogTitle": "Oliver",
     "hero": {

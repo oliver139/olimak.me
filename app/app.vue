@@ -5,7 +5,8 @@ import { contactList } from '@/data/personal'
 const { locale, locales, localeProperties, setLocale, t } = useI18n()
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
-const isHomePage = computed(() => routeBaseName(route) === 'index')
+const pageName = computed(() => routeBaseName(route))
+const isHomePage = computed(() => pageName.value === 'index')
 
 const [DefineMenu, ReuseMenu] = createReusableTemplate<{ sidebar?: boolean }>()
 
@@ -31,7 +32,12 @@ const languageItems = computed(() => locales.value.map(({ code, name, language }
 
 const i18nHead = useLocaleHead()
 const titleTemplate = computed(() => `%s | ${t('site.title')}`)
-const description = computed(() => t('about.description'))
+const description = computed(() => {
+  const fallback = t('about.description')
+  return pageName.value
+    ? t(`pageDescriptions.${pageName.value}`, fallback)
+    : fallback
+})
 
 useSeoMeta({
   description,

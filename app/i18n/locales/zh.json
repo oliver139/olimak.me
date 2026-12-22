@@ -106,6 +106,19 @@
       "blog": "網誌"
     }
   },
+  "pageDescriptions": {
+    "index": "@:about.description",
+    "about": "讓我自我介紹一下吧！",
+    "side-quests": "我參與過的開源項目，還有一些閒來做的小作品。",
+    "use": "來看看我平日和工作時都用些甚麼吧！",
+    "collections": "來看看我的收藏吧！",
+    "collections-vinyl": "這些是我收藏的黑膠唱片。我一直覺得，能把音樂捧在手裏，是一件很特別的事。",
+    "collections-cassette": "啊……用卡式錄音帶聽歌，又有另一番懷舊的味道！",
+    "collections-recipes": "分享一下我平日做菜和調製飲品的方法。",
+    "unlock-japan": "一個日本迷的遊日足跡。",
+    "blog": "有空來看看我的網誌吧！不過，內容未必有趣就是了……",
+    "credits": "在這裏向每一位為這個網站出過力的人說聲多謝！"
+  },
   "home": {
     "ogTitle": "Oliver",
     "hero": {
