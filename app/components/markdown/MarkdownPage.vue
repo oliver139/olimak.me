@@ -11,11 +11,7 @@ const { t } = useI18n()
 const title = computed(() => t(props.frontmatter.title))
 const description = computed(() => t(props.frontmatter.description))
 
-useSeoMeta({
-  title,
-  ogTitle: title,
-  twitterTitle: title,
-})
+useHead({ title })
 </script>
 
 <template>

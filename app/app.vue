@@ -30,18 +30,21 @@ const languageItems = computed(() => locales.value.map(({ code, name, language }
 })))
 
 const i18nHead = useLocaleHead()
+const titleTemplate = computed(() => `%s | ${t('site.title')}`)
 const description = computed(() => t('about.description'))
 
 useSeoMeta({
   description,
+  ogTitle: titleTemplate,
   ogDescription: description,
+  twitterTitle: titleTemplate,
   twitterDescription: description,
 })
 
 useHead(() => ({
   htmlAttrs: i18nHead.value.htmlAttrs,
   title: t('nav.home'),
-  titleTemplate: '%s | Oliver Mak',
+  titleTemplate: titleTemplate.value,
   link: i18nHead.value.link || [],
   meta: i18nHead.value.meta || [],
 }))

@@ -68,7 +68,8 @@
     }
   },
   "site": {
-    "logoText": "Oliverの個人サイト",
+    "title": "オリバー",
+    "logoText": "オリバーの個人サイト",
     "githubProfile": "GitHubのプロフィール（新しいタブで開きます）",
     "switchLanguage": "言語を切り替える",
     "footer": "© 2026 Oliver Mak",

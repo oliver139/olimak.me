@@ -68,6 +68,7 @@
     }
   },
   "site": {
+    "title": "Oliver Mak",
     "logoText": "Oliver 的個人網站",
     "githubProfile": "GitHub 個人檔案（在新分頁開啟）",
     "switchLanguage": "切換語言",

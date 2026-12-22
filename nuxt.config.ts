@@ -57,10 +57,8 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#000000' },
 
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: process.env.SITE_NAME },
         { name: 'twitter:image', content: process.env.SITE_IMG },
 
-        { property: 'og:title', content: process.env.SITE_NAME },
         { property: 'og:url', content: process.env.SITE_URL },
         { property: 'og:image', content: process.env.SITE_IMG },
         { property: 'og:image:type', content: 'image/jpeg' },

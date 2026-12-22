@@ -8,11 +8,7 @@ const [DefineAboutCard, AboutCard] = createReusableTemplate<AboutCardProps>({ in
 const { t } = useI18n()
 const title = computed(() => t('site.menu.about'))
 
-useSeoMeta({
-  title,
-  ogTitle: title,
-  twitterTitle: title,
-})
+useHead({ title })
 
 // const menu =
 </script>

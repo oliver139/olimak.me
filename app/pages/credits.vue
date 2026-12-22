@@ -2,11 +2,7 @@
 const { t } = useI18n()
 const title = computed(() => t('site.credits'))
 
-useSeoMeta({
-  title,
-  ogTitle: title,
-  twitterTitle: title,
-})
+useHead({ title })
 </script>
 
 <template>
