@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cassetteTapes } from '@/data/casette'
+import { cassetteTapes } from '@/data/cassette'
 
 const title = computed(() => $t('collections.cassette.title'))
 
