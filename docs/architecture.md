@@ -4,10 +4,10 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ## Application shell
 
-[app/app.vue](../app/app.vue) owns `UApp`, the header, desktop and mobile navigation, route announcer, and fixed background. They stay mounted during page changes. VueUse's `createReusableTemplate` shares menu markup across screen sizes and the page wrapper across normal and error views.
+[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The header shares one navigation template across desktop and mobile. The shell uses VueUse's `createReusableTemplate` to share a page wrapper across normal and error views.
 
 - **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. Its slot groups `UMain`, `NuxtLayout`, page content, and the optional footer so they fade out and in together. Switching languages on the same named route keeps the key and skips the fade.
-- **The page wrapper** fills the viewport below the header. `UMain` grows to keep the footer at the bottom on short pages. [Home](../app/pages/index.vue) sets `showFooter: false` in [page metadata](../app/types/page-meta.d.ts) and passes `noYPadding: true` to the [default layout](../app/layouts/default.vue).
+- **The page wrapper** fills the viewport below the header. `UMain` grows to keep [SiteFooter](../app/components/site/SiteFooter.vue) at the bottom on short pages. The footer owns the credits dialog and contact links. [Home](../app/pages/index.vue) sets `showFooter: false` in [page metadata](../app/types/page-meta.d.ts) and passes `noYPadding: true` to the [default layout](../app/layouts/default.vue).
 - **Error views** in [app/error.vue](../app/error.vue) render `UError` through the shell's `#notFound` slot for both 404 and other errors. This bypasses `NuxtPage` and the usual page metadata. The error view sets its own localized title, HTML language, and home link.
 
 ### Persistent controls and effects
@@ -36,7 +36,7 @@ The [PR refresh script](../scripts/pull-requests/refresh.ts) queries GitHub and 
 
 [nuxt.config.ts](../nuxt.config.ts) prefixes every page with `/en` (English, default), `/zh` (Traditional Chinese, `zh-Hant`), or `/ja` (Japanese). An explicit prefix selects the locale and updates the `i18n_redirected` cookie. Unprefixed URLs redirect to the same page using the saved locale, then the browser's preferred supported language, then English. [Missing translations](../app/i18n/i18n.config.ts) fall back to English with warnings disabled.
 
-The header uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
+[SiteLanguageSwitcher](../app/components/site/SiteLanguageSwitcher.vue) uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
 
 Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a regional Chinese locale from `zh-Hant`, so the shell loads `zh_tw` on an initial Chinese request or before the first switch to `zh`. It reuses the loaded translations on later visits and passes them to `UApp` only while `zh` is active.
 
