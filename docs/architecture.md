@@ -75,7 +75,7 @@ Nuxt i18n redirects unprefixed URLs, including `/`, to the same page in the last
 
 The header’s language dropdown lists the configured locales by their native names. It uses `setLocale()` to switch languages on the current page and remember the selection. The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes the reactive `useLocaleHead()` output to `useHead`.
 
-`app/app.vue` shares one title template across HTML, Open Graph, and Twitter. It appends the localized `site.title` to each page’s title. All three descriptions use the active locale’s `about.description`.
+`app/app.vue` appends the localized `site.title` to each page’s HTML and Twitter titles. Open Graph follows the HTML title except on the homepage, where it uses `home.ogTitle` alone. All three descriptions use the active locale’s `about.description`.
 
 `nuxt.config.ts` reads `SITE_NAME` and `SITE_IMG` for head metadata and uses `SITE_URL` for both the default `og:url` and the i18n base URL. On localized pages, `useLocaleHead()` sets `og:url` to the page’s canonical URL. Git tracks `.env`, so keep secrets out of it.
 

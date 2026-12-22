@@ -107,6 +107,7 @@
     }
   },
   "home": {
+    "ogTitle": "Oliver",
     "hero": {
       "title": "Hello! This is Oliver Mak",
       "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor"

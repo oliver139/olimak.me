@@ -107,6 +107,7 @@
     }
   },
   "home": {
+    "ogTitle": "@:site.title",
     "hero": {
       "title": "どうも オリバーです",
       "subtitle": "フロントエンドエンジニア兼さすらいのOSSコントリビューター"

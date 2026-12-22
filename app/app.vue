@@ -35,7 +35,9 @@ const description = computed(() => t('about.description'))
 
 useSeoMeta({
   description,
-  ogTitle: titleTemplate,
+  ogTitle: () => isHomePage.value
+    ? t('home.ogTitle')
+    : titleTemplate.value,
   ogDescription: description,
   twitterTitle: titleTemplate,
   twitterDescription: description,
