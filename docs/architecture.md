@@ -38,7 +38,7 @@ The [PR refresh script](../scripts/pull-requests/refresh.ts) queries GitHub and 
 
 The header uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
 
-Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a regional Chinese locale from `zh-Hant`, so the shell passes `zh_tw` to `UApp` only when the site locale is `zh`.
+Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a regional Chinese locale from `zh-Hant`, so the shell loads `zh_tw` on an initial Chinese request or before the first switch to `zh`. It reuses the loaded translations on later visits and passes them to `UApp` only while `zh` is active.
 
 | Output | Source |
 | --- | --- |

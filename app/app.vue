@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { VNode } from 'vue'
-import zhTw from '@nuxt/ui/runtime/locale/zh_tw.js'
 import { contactList } from '@/data/personal'
 
 const { baseUrl, locale, locales, setLocale, t } = useI18n()
@@ -10,6 +9,23 @@ const routeBaseName = useRouteBaseName()
 const pageName = computed(() => routeBaseName(route))
 const isHomePage = computed(() => pageName.value === 'index')
 const isNotFound = !!useSlots().notFound
+
+// Nuxt UI can't infer zh_tw from zh-Hant. Keep its English fallback if loading fails.
+function loadZhTw() {
+  return import('@nuxt/ui/runtime/locale/zh_tw.js')
+    .then(module => module.default)
+    .catch(() => undefined)
+}
+
+const zhTw = shallowRef(locale.value === 'zh'
+  ? await loadZhTw()
+  : undefined)
+
+useRuntimeHook('i18n:beforeLocaleSwitch', async ({ newLocale }) => {
+  if (newLocale === 'zh' && !zhTw.value) {
+    zhTw.value = await loadZhTw()
+  }
+})
 
 const [DefineMenu, ReuseMenu] = createReusableTemplate<{ sidebar?: boolean }>()
 const [DefinePage, ReusePage] = createReusableTemplate<{ page?: VNode, showFooter?: boolean }>({
