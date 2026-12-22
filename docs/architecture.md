@@ -1,50 +1,65 @@
 # Architecture reference
 
-This describes the checked-in application, not a roadmap. Recheck source when changing the architecture; `notes/ideas.md` is exploratory. Agent workflow and coding policies live in [AGENTS.md](../AGENTS.md).
+This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md](../AGENTS.md) for coding conventions, commands, and validation.
 
-## Stack and dependency boundaries
+## Application shell
 
-`package.json` declares Nuxt `^4.6.2`, Vue `^3.5.44`, Vue Router `^5.4.0`, TypeScript `^6.0.3`, pnpm `12.16.1`, and Node `^26.13.0` (including runtime download configuration). These are manifest requirements, not verified installed versions.
+[app/app.vue](../app/app.vue) owns `UApp`, the header, desktop and mobile navigation, route announcer, and fixed background. They stay mounted during page changes. VueUse's `createReusableTemplate` shares menu markup across screen sizes and the page wrapper across normal and error views.
 
-| Configuration | Role and dependencies |
+- **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. Its slot groups `UMain`, `NuxtLayout`, page content, and the optional footer so they fade out and in together. Switching languages on the same named route keeps the key and skips the fade.
+- **The page wrapper** fills the viewport below the header. `UMain` grows to keep the footer at the bottom on short pages. [Home](../app/pages/index.vue) sets `showFooter: false` in [page metadata](../app/types/page-meta.d.ts) and passes `noYPadding: true` to the [default layout](../app/layouts/default.vue).
+- **Error views** in [app/error.vue](../app/error.vue) render `UError` through the shell's `#notFound` slot for both 404 and other errors. This bypasses `NuxtPage` and the usual page metadata. The error view sets its own localized title, HTML language, and home link.
+
+### Persistent controls and effects
+
+- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time to fetch the track and attempt playback. A trusted click or keypress retries blocked playback.
+- [ThemeToggler](../app/components/site/ThemeToggler.vue) calls [toggleDark](../app/utils/view-transition.client.ts) on click. Color mode defaults and falls back to dark. The toggle changes preference immediately if View Transitions are unavailable or reduced motion is enabled.
+- [SiteBackground](../app/components/site/SiteBackground.vue) watches motion preferences after mount. The wave runs on home and error views, finishes its cycle when deactivated, and stops immediately for reduced motion. Component CSS variables control the SVG animation.
+
+## Pages and data
+
+Routes below omit the locale prefix. [app/pages/](../app/pages/) defines routes and [app/data/](../app/data/) holds the site's TypeScript data.
+
+| Route | Rendering and data |
 | --- | --- |
-| `nuxt.config.ts` | Enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse modules |
-| `@nuxt/ui` + Tailwind CSS 4 | `U*` components, semantic colors, and CSS utilities; `@tailwindcss/vite` is also explicitly registered |
-| `@nuxtjs/i18n` | Locale-aware routes, translations, and locale head metadata |
-| `@nuxtjs/color-mode` | The theme button and transition utility use the saved preference. Dark is the default and fallback. |
-| `@vueuse/nuxt` + `@vueuse/core` | Auto-imported utilities; the shell uses reusable templates and the background reads reduced-motion preferences |
-| `@pinia/nuxt` + Pinia | Enabled, but there are no application stores yet |
-| `@nuxt/content` + `better-sqlite3` | Declared dependencies; Content is commented out in the module list, and no application database access is implemented |
-| `eslint.config.mts` | Generated Nuxt config composed with Antfu and `@oliver139/eslint-config`; Tailwind entry point and script-first Vue blocks |
-| `tsconfig.json` | References Nuxt-generated app, server, shared, and Node configurations |
+| [`/`](../app/pages/index.vue) | [HomeHero](../app/components/home/HomeHero.vue) renders `HomeHeroGraphic` and links the translated name to About. The hero and footer share [contactList](../app/data/personal.ts). |
+| [`/about`](../app/pages/about.vue), [`/use`](../app/pages/use.vue) | Each page defines a reusable card template. Card text comes from `about`, `use.hardware`, and `use.development` messages. Links and formatting stay in the templates. |
+| [`/side-quests`](../app/pages/side-quests.vue) | `CreationList` renders a `CreationPreview` modal for each [creation](../app/data/creations.ts). `PullRequestList` displays the [committed PR snapshot](../app/data/pull-requests.ts). |
+| [`/collections`](../app/pages/collections.vue) | A nested `NuxtPage` renders the [index](../app/pages/collections/index.vue) or a child page. The vinyl, cassette, and recipes pages import [vinylRecords](../app/data/vinyl.ts), [cassetteTapes](../app/data/cassette.ts), and [coffeeRecipes](../app/data/recipes.ts). |
+| [`/unlock-japan`](../app/pages/unlock-japan.vue) | Each page instance copies [visit data](../app/data/japan-visits.ts). `JapanPrefectureMap` combines it with [prefecture shapes](../app/data/japan-prefectures.ts) and localized labels. |
+| [`/credits`](../app/pages/credits.vue) | The standalone page and footer dialog share [SiteCredits](../app/components/site/SiteCredits.vue) through its `page` and `dialog` variants. |
+| [`/blog`](../app/pages/blog.vue) | A heading-only placeholder outside the header menu. It inherits the shell's default document title. |
 
-The checked-in `pnpm-lock.yaml` contains multiple YAML documents: package-manager dependencies first, then application dependencies. Inspect the application importer as well as the manifest when checking resolved versions. Keep intentional dependency changes and lockfile updates together.
+The [PR refresh script](../scripts/pull-requests/refresh.ts) queries GitHub and writes `app/data/pull-requests.ts`. Side Quests reads this data locally. The [scheduled and manual workflow](../.github/workflows/refresh-pull-requests.yml) runs only on `main` in a public, non-fork repository. It validates and pushes the snapshot only when it changes. See [refresh instructions and filters](pull-requests.md#change-the-exclusions-or-refresh-locally).
 
-## Rendering and component ownership
+## Localization and metadata
 
-In `app/app.vue`, the outer `NuxtPage` uses the route’s base name as its key, falling back to the path for unnamed routes. Its scoped slot groups `UMain`, the layout and page content, and the optional footer under one element. Nuxt fades that element out before fading in the next one when navigating between pages. Switching languages on the same page keeps the key unchanged and skips the fade. The header, navigation, route announcer, theme button, and fixed background stay mounted across routes.
+[nuxt.config.ts](../nuxt.config.ts) prefixes every page with `/en` (English, default), `/zh` (Traditional Chinese, `zh-Hant`), or `/ja` (Japanese). An explicit prefix selects the locale and updates the `i18n_redirected` cookie. Unprefixed URLs redirect to the same page using the saved locale, then the browser's preferred supported language, then English. [Missing translations](../app/i18n/i18n.config.ts) fall back to English with warnings disabled.
 
-- `app/app.vue` shares menu markup through VueUse `createReusableTemplate`, uses `NuxtLinkLocale`, and identifies the home route with `useRouteBaseName` to control the background wave.
-- The page wrapper in `app/app.vue` fills at least the viewport below the header. `UMain` grows to keep the footer at the bottom on short pages. The home route disables vertical padding in `app/layouts/default.vue` through the `noYPadding` layout prop and hides the shell's `UFooter` through `showFooter` page metadata.
-- `app/pages/index.vue` contains the home hero, contact links, and `HomeHeroGraphic`. Other pages include `/side-quests`, `/collections`, `/unlock-japan`, and `/blog`.
-- `app/pages/use.vue` translates the title and description with `site.menu.use` and `use.description`. The cards use `use.hardware` and `use.development` messages. Links and strikethrough markup stay in the template.
-- `app/pages/side-quests.vue` keeps a translated document title, renders a `CreationPreview` modal for each entry in `app/data/creations.ts`, and imports the checked-in [pull request snapshot](pull-requests.md). The page never queries GitHub during rendering.
-- `app/components/site/` holds the logo, theme button, background, and sidebar decoration. Component discovery has `pathPrefix: false`, so names must be unique across folders.
-- `app/components/HiddenRow.vue` is a reusable grid-row reveal component with an inert hidden state; it has no current application consumer.
-- `app/utils/view-transition.client.ts` exports `toggleDark` and its style type. The theme button invokes it on click. It uses browser APIs, feature-detects View Transitions, and bypasses animation for reduced motion; the filename alone is not proof that arbitrary new call sites are SSR-safe.
-- `SiteBackground.vue` starts its preference watcher after mounting. When leaving home, an active wave finishes its cycle; reduced motion stops it. SVG animation controls live in component CSS variables.
+The header uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell selects the `UApp` locale via `localeProperties.nuxtUiCode` and passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
 
-There are no application `server/`, `app/stores/`, or `app/composables/` implementations. Add future endpoints under `server/api/`, stores under `app/stores/`, and reusable composables under `app/composables/` when needed. No explicit deployment preset or Wrangler configuration is checked in; do not infer a hosting target from the dependencies.
+| Output | Source |
+| --- | --- |
+| HTML and Twitter titles | Pages set a title via `useHead()`. The shell defaults to `nav.home` and appends the localized `site.title`. |
+| Open Graph title | Matches the HTML title except on home, which uses `home.ogTitle` alone. |
+| HTML, Open Graph, and Twitter descriptions | [Locale files](../app/i18n/locales/) use `pageDescriptions.<route-base-name>`, e.g. `pageDescriptions.collections-vinyl`. The `index` entry references `about.description`, also the fallback for missing page keys. |
+| Default title and URLs | Nuxt reads `SITE_NAME` for its initial title and `SITE_URL` for the i18n base URL and default `og:url`. Locale head metadata supplies the page's canonical URL. |
+| Social images | The shell resolves `/images/og-<code>.jpg` against the site URL for Open Graph and Twitter. [public/images/](../public/images/) holds a 1200 × 630 JPEG per locale. |
+
+## Styling and assets
+
+- [main.css](../app/assets/css/main.css) imports Tailwind 4, Nuxt UI, and `tw-module/` utilities and variants. It defines typography, breakpoints, color schemes, focus outlines, and page and theme transitions. White maps to zinc-200 and black to zinc-800.
+- [app.config.ts](../app/app.config.ts) sets zinc primary and neutral colors and overrides Nuxt UI buttons, header, footer, main, and modals.
+- [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
+- The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
+- Production preloads Newsreader and the applicable Noto subset. About, Use, and Credits also preload Fira Code and, for Chinese and Japanese, Unifont Headings.
+- [public/](../public/) holds static images, favicons, icons, and asset licenses. Nuxt Icon supplements Iconify with the `custom`, `coffee150`, and `coffee175` collections.
 
 ## Markdown pages
 
-`unplugin-vue-markdown` compiles Markdown under `app/pages/` into Vue components. Nuxt discovers `.md` page files alongside its usual extensions; Vue compilation, composable auto-imports, and component auto-imports include these Markdown files. `app/types/markdown.d.ts` supplies the module declaration for TypeScript consumers.
+The Markdown pipeline is configured but has no current pages. `unplugin-vue-markdown` compiles only `app/pages/**/*.md` and their Vue subrequests. Nuxt discovers these routes and applies component and composable auto-imports. [markdown.d.ts](../app/types/markdown.d.ts) declares the module type.
 
-Automatic typographic quote replacement is disabled so JavaScript strings in Vue expressions remain valid. Frontmatter parsing remains enabled; named frontmatter exports, component exposure, and automatic head handling are disabled.
-
-The compiler automatically wraps Markdown pages in `app/components/markdown/MarkdownPage.vue`, passing parsed frontmatter through its typed `frontmatter` prop and the rendered body through its default slot. The template owns the heading, subtitle, Tailwind typography, and document title. The plugin's extra wrapper div is disabled.
-
-There are currently no Markdown pages. A Markdown page would supply `title` and `description` as translation keys in frontmatter. The template resolves them with `useI18n()`. The body can use global `$t()` expressions with the same locale JSON dictionaries.
+[MarkdownPage](../app/components/markdown/MarkdownPage.vue) receives frontmatter as a typed prop and the body in its default slot. It translates the title and subtitle, sets the document title, and styles the body with Tailwind. The frontmatter `description` supplies the visible subtitle. Search and social descriptions still use `pageDescriptions`.
 
 ```md
 ---
@@ -57,42 +72,13 @@ description: collections.intro
 {{ $t('collections.vinyl.intro') }}
 ```
 
-Page files need only frontmatter and Markdown with translation expressions; no HTML or script block is needed. The compiler still supports Vue setup scripts and auto-imported components when required by a future page. These pages need no separate Vue route or Content query, and compilation does not apply Nuxt UI's prose components.
+Linkification is enabled. External web links open in a new tab with `noopener noreferrer`, using `SITE_URL` to identify same-origin links. Typographic quote substitution is off to protect Vue expressions. The plugin disables automatic head handling, frontmatter exports and exposure, and the extra wrapper div.
 
-The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Markdown documents under `content/` are outside this compilation pipeline. Nuxt Content remains disabled until its own collection system is configured.
+## Configuration and boundaries
 
-## Styling and assets
-
-`app/assets/css/main.css` imports Tailwind, Nuxt UI, and custom utilities/variants from `tw-module/`. It defines font roles, breakpoints, transition tokens, page transitions, and theme-transition selectors. White and black intentionally map to zinc-200 and zinc-800.
-
-`app/app.config.ts` sets zinc primary/neutral colors and Nuxt UI button, header, and main overrides. Iconify collections include BXL, Iconoir, and Lucide. Static assets and favicons live in `public/`.
-
-`nuxt.config.ts` imports font families and preload rules from `config/fonts.ts`. Metropolis, Newsreader, and Fira Code handle Latin text. The CSS serif stack selects Noto Serif HK for Traditional Chinese and Noto Serif JP for Japanese. Mono headings share a Unifont subset with the full font available on demand.
-
-Nuxt Fonts creates the subsets as part of `pnpm build` using the translated headings listed in `config/fonts.ts`. Changes to those strings are picked up on the next build. Add new Chinese and Japanese heading keys to the corresponding list. Production preloads Newsreader and the active locale's Noto subset where applicable. About, Use, and Credits also preload Fira Code and, for Chinese and Japanese, the Unifont subset.
-
-## Localization and metadata
-
-Locales are English (`en`, default), Traditional Chinese (`zh`, language `zh-Hant`), and Japanese (`ja`). The `prefix` strategy gives every page a language prefix, including `/en` for English. An explicit prefix sets the active language and updates the `i18n_redirected` cookie.
-
-Nuxt i18n redirects unprefixed URLs, including `/`, to the same page in the last active language. If the cookie is missing or invalid, it uses the browser’s preferred supported language and falls back to English. `app/i18n/i18n.config.ts` separately sets the fallback for missing translations to English and suppresses missing/fallback warnings.
-
-The header’s language dropdown lists the configured locales by their native names. It uses `setLocale()` to switch languages on the current page and remember the selection. The shell selects a Nuxt UI locale from `localeProperties.nuxtUiCode` and passes the reactive `useLocaleHead()` output to `useHead`.
-
-`app/app.vue` appends the localized `site.title` to each page’s HTML and Twitter titles. Open Graph follows the HTML title except on the homepage, where it uses `home.ogTitle` alone.
-
-HTML, Open Graph, and Twitter share one description per page. The `pageDescriptions` keys in the locale files match Nuxt’s route base names, including `index` for the homepage and `collections-vinyl` for `/collections/vinyl`. Missing translations fall back to English. The homepage uses `about.description`, which also serves as the fallback for pages without a description key.
-
-`nuxt.config.ts` reads `SITE_NAME` for the default title and uses `SITE_URL` for both the default `og:url` and the i18n base URL. On localized pages, `useLocaleHead()` sets `og:url` to the page’s canonical URL. Git tracks `.env`, so keep secrets out of it.
-
-`app/app.vue` uses the i18n base URL and active locale code for both `og:image` and `twitter:image`. Each locale needs a 1200 × 630 JPEG at `public/images/og-<code>.jpg`, such as `og-zh.jpg` for Traditional Chinese.
-
-## Development and validation
-
-Use the commands and validation policy in [AGENTS.md](../AGENTS.md). `pnpm install` runs `nuxi prepare` through `postinstall`; ESLint and TypeScript configuration depend on generated `.nuxt/` files. If dependencies or generated configuration are missing, report validation as blocked.
-
-There is no application test suite, test runner configuration, test script, or dedicated typecheck script. The GitHub Actions workflow refreshes the PR snapshot on public `main`. Testing skill reference files under `.agents/skills/` are not application tests. Lint success is not evidence of passing tests or typechecking.
-
-`pnpm lint` is the routine check, including for documentation. Run `pnpm build` before a push and do not push if it fails. `pnpm generate` is available for requested static output; it does not establish that production uses static hosting. Browser checks are task-dependent, not an existing automated workflow.
-
-`pnpm-workspace.yaml` holds build permissions and dependency trust exceptions. Both `.ncurc.mjs` and `taze.config.ts` enable dependency-writing behavior; do not run updaters as checks. VS Code hides some stylistic diagnostics but still uses ESLint fixes; CLI rules remain authoritative.
+- [package.json](../package.json) declares Node, pnpm, and dependency versions. [pnpm-lock.yaml](../pnpm-lock.yaml) has separate YAML documents for the package manager and application, in that order.
+- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse. It also registers Tailwind's Vite plugin and sets `pathPrefix: false` for component discovery.
+- There are no application stores in `app/stores/`, composables in `app/composables/`, or endpoints in `server/api/` yet.
+- Nuxt Content and `better-sqlite3` are dependencies. Content is disabled, the app has no database access, and `content/` is outside the Markdown page pipeline.
+- [ESLint](../eslint.config.mts) combines Nuxt's generated config, Antfu, and `@oliver139/eslint-config`. [tsconfig.json](../tsconfig.json) references generated Nuxt projects. [Scripts](../scripts/tsconfig.json) have a separate TypeScript configuration.
+- The repository specifies no deployment preset or Wrangler configuration.
