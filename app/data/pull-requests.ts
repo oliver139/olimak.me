@@ -63,7 +63,7 @@ export const pullRequests: PullRequest[] = [
     owner: 'antfu',
     repositoryName: 'eslint-plugin-slop',
     ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/11247099?s=128',
-    stars: '138',
+    stars: '139',
     number: 9,
     title: 'fix: add url and add script for inspecting config',
     status: 'open',
