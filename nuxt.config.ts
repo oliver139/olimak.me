@@ -54,16 +54,13 @@ export default defineNuxtConfig({
         { rel: 'shortcut icon', href: '/favicon.ico' },
       ],
       meta: [
-        { name: 'description', content: process.env.SITE_DESC },
         { name: 'theme-color', content: '#000000' },
 
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: process.env.SITE_NAME },
-        { name: 'twitter:description', content: process.env.SITE_DESC },
         { name: 'twitter:image', content: process.env.SITE_IMG },
 
         { property: 'og:title', content: process.env.SITE_NAME },
-        { property: 'og:description', content: process.env.SITE_DESC },
         { property: 'og:url', content: process.env.SITE_URL },
         { property: 'og:image', content: process.env.SITE_IMG },
         { property: 'og:image:type', content: 'image/jpeg' },

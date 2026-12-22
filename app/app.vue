@@ -30,6 +30,13 @@ const languageItems = computed(() => locales.value.map(({ code, name, language }
 })))
 
 const i18nHead = useLocaleHead()
+const description = computed(() => t('about.description'))
+
+useSeoMeta({
+  description,
+  ogDescription: description,
+  twitterDescription: description,
+})
 
 useHead(() => ({
   htmlAttrs: i18nHead.value.htmlAttrs,

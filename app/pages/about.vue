@@ -7,15 +7,11 @@ interface AboutCardProps {
 const [DefineAboutCard, AboutCard] = createReusableTemplate<AboutCardProps>({ inheritAttrs: false })
 const { t } = useI18n()
 const title = computed(() => t('site.menu.about'))
-const description = computed(() => t('about.description'))
 
 useSeoMeta({
   title,
-  description,
   ogTitle: title,
-  ogDescription: description,
   twitterTitle: title,
-  twitterDescription: description,
 })
 
 // const menu =

@@ -11,11 +11,8 @@ const description = computed(() => t('use.description'))
 
 useSeoMeta({
   title,
-  description,
   ogTitle: title,
-  ogDescription: description,
   twitterTitle: title,
-  twitterDescription: description,
 })
 
 // const menu =

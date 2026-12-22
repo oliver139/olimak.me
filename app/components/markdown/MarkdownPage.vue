@@ -13,11 +13,8 @@ const description = computed(() => t(props.frontmatter.description))
 
 useSeoMeta({
   title,
-  description,
   ogTitle: title,
-  ogDescription: description,
   twitterTitle: title,
-  twitterDescription: description,
 })
 </script>
 

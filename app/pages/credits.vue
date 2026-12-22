@@ -1,15 +1,11 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const title = computed(() => t('site.credits'))
-const description = computed(() => `${t('site.bgm.creditTitle')} · ${t('site.discogs.creditTitle')}`)
 
 useSeoMeta({
   title,
-  description,
   ogTitle: title,
-  ogDescription: description,
   twitterTitle: title,
-  twitterDescription: description,
 })
 </script>
 
