@@ -36,9 +36,11 @@ The [PR refresh script](../scripts/pull-requests/refresh.ts) queries GitHub and 
 
 [nuxt.config.ts](../nuxt.config.ts) prefixes every page with `/en` (English, default), `/zh` (Traditional Chinese, `zh-Hant`), or `/ja` (Japanese). An explicit prefix selects the locale and updates the `i18n_redirected` cookie. Unprefixed URLs redirect to the same page using the saved locale, then the browser's preferred supported language, then English. [Missing translations](../app/i18n/i18n.config.ts) fall back to English with warnings disabled.
 
-[SiteLanguageSwitcher](../app/components/site/SiteLanguageSwitcher.vue) uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash. The shell passes reactive `useLocaleHead()` attributes, links, and metadata to `useHead()`.
+[SiteLanguageSwitcher](../app/components/site/SiteLanguageSwitcher.vue) uses `setLocale()` on named routes. For unmatched URLs it replaces the locale prefix while preserving the path, query, and hash.
 
-Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a regional Chinese locale from `zh-Hant`, so the shell loads `zh_tw` on an initial Chinese request or before the first switch to `zh`. It reuses the loaded translations on later visits and passes them to `UApp` only while `zh` is active.
+Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a regional Chinese locale from `zh-Hant`, so [useSiteUiLocale](../app/composables/useSiteUiLocale.ts) loads `zh_tw` on an initial Chinese request or before the first switch to `zh`. It reuses the loaded translations and returns an override for `UApp` only while `zh` is active.
+
+For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the reactive route base name and locale, passes `useLocaleHead()` attributes, links, and metadata to `useHead()`, and sets social metadata with `useSeoMeta()`.
 
 | Output | Source |
 | --- | --- |
@@ -46,7 +48,7 @@ Nuxt UI handles English and lazy-loads Japanese automatically. It cannot infer a
 | Open Graph title | Matches the HTML title except on home, which uses `home.ogTitle` alone. |
 | HTML, Open Graph, and Twitter descriptions | [Locale files](../app/i18n/locales/) use `pageDescriptions.<route-base-name>`, e.g. `pageDescriptions.collections-vinyl`. The `index` entry references `about.description`, also the fallback for missing page keys. |
 | Default title and URLs | Nuxt reads `SITE_NAME` for its initial title and `SITE_URL` for the i18n base URL and default `og:url`. Locale head metadata supplies the page's canonical URL. |
-| Social images | The shell resolves `/images/og-<code>.jpg` against the site URL for Open Graph and Twitter. [public/images/](../public/images/) holds a 1200 × 630 JPEG per locale. |
+| Social images | `useSiteSeo` resolves `/images/og-<code>.jpg` against the site URL for Open Graph and Twitter. [public/images/](../public/images/) holds a 1200 × 630 JPEG per locale. |
 
 ## Styling and assets
 
@@ -80,7 +82,7 @@ Linkification is enabled. External web links open in a new tab with `noopener no
 
 - [package.json](../package.json) declares Node, pnpm, and dependency versions. [pnpm-lock.yaml](../pnpm-lock.yaml) has separate YAML documents for the package manager and application, in that order.
 - [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse. It also registers Tailwind's Vite plugin and sets `pathPrefix: false` for component discovery.
-- There are no application stores in `app/stores/`, composables in `app/composables/`, or endpoints in `server/api/` yet.
+- Nuxt auto-imports the shell's [composables](../app/composables/). There are no application stores in `app/stores/` or endpoints in `server/api/` yet.
 - Nuxt Content and `better-sqlite3` are dependencies. Content is disabled, the app has no database access, and `content/` is outside the Markdown page pipeline.
 - [ESLint](../eslint.config.mts) combines Nuxt's generated config, Antfu, and `@oliver139/eslint-config`. [tsconfig.json](../tsconfig.json) references generated Nuxt projects. [Scripts](../scripts/tsconfig.json) have a separate TypeScript configuration.
 - The repository specifies no deployment preset or Wrangler configuration.
