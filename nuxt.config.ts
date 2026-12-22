@@ -3,6 +3,7 @@
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 import Markdown from 'unplugin-vue-markdown/vite'
+import { fontRouteRules, fonts } from './config/fonts'
 
 const markdownPages = /\/app\/pages\/.*\.md(?:$|\?)/
 
@@ -77,6 +78,8 @@ export default defineNuxtConfig({
 
   extensions: ['.md'],
 
+  routeRules: fontRouteRules,
+
   experimental: {
     viewTransition: false,
   },
@@ -127,28 +130,7 @@ export default defineNuxtConfig({
     },
   },
 
-  fonts: {
-    defaults: {
-      weights: [300, 400, 500, 600, 700],
-      styles: ['normal', 'italic'],
-    },
-    priority: ['fontsource', 'bunny', 'google'],
-    families: [
-      { name: 'Metropolis' },
-      { name: 'Fira Code' },
-      { name: 'Newsreader' },
-      // Nuxt only auto-detects the first font in each stack.
-      { name: 'Unifont', global: true, preload: false },
-      {
-        name: 'Source Han Serif VF',
-        global: true,
-        preload: false,
-        // Fontsource lists the full CJK variable font under Japanese.
-        subsets: ['japanese'],
-        weights: ['250 900'],
-      },
-    ],
-  },
+  fonts,
 
   i18n: {
     restructureDir: 'app/i18n',

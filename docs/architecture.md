@@ -65,7 +65,11 @@ The compiler is restricted to `app/pages/**/*.md`, including Vue subrequests. Ma
 
 `app/assets/css/main.css` imports Tailwind, Nuxt UI, and custom utilities/variants from `tw-module/`. It defines font roles, breakpoints, transition tokens, page transitions, and theme-transition selectors. White and black intentionally map to zinc-200 and zinc-800.
 
-`app/app.config.ts` sets zinc primary/neutral colors and Nuxt UI button, header, and main overrides. Fonts are configured in `nuxt.config.ts`: Metropolis for sans, Newsreader for serif, and Fira Code for mono. Iconify collections include BXL, Iconoir, and Lucide. Static assets and favicons live in `public/`.
+`app/app.config.ts` sets zinc primary/neutral colors and Nuxt UI button, header, and main overrides. Iconify collections include BXL, Iconoir, and Lucide. Static assets and favicons live in `public/`.
+
+`nuxt.config.ts` imports font families and preload rules from `config/fonts.ts`. Metropolis, Newsreader, and Fira Code handle Latin text. The CSS serif stack selects Noto Serif HK for Traditional Chinese and Noto Serif JP for Japanese. Mono headings share a Unifont subset with the full font available on demand.
+
+Nuxt Fonts creates the subsets as part of `pnpm build` using the translated headings listed in `config/fonts.ts`. Changes to those strings are picked up on the next build. Add new Chinese and Japanese heading keys to the corresponding list. Production preloads Newsreader and the active locale's Noto subset where applicable. About, Use, and Credits also preload Fira Code and, for Chinese and Japanese, the Unifont subset.
 
 ## Localization and metadata
 

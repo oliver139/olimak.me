@@ -15,8 +15,8 @@
 
   /* Fonts */
   --font-sans: "Metropolis", sans-serif;
-  --font-serif: "Newsreader", "Source Han Serif VF", serif;
-  --font-mono: "Fira Code", "Unifont", monospace;
+  --font-serif: "Newsreader", serif;
+  --font-mono: "Fira Code", "Unifont Headings", "Unifont", monospace;
 
   /* Screens / Breakpoints */
   --breakpoint-sssm: 480px;
@@ -56,6 +56,21 @@
 
   ::selection {
     @apply bg-inverted text-inverted;
+  }
+
+  [lang]:lang(zh) {
+    --font-serif: "Newsreader", "Noto Serif HK", serif;
+  }
+
+  [lang]:lang(ja) {
+    --font-serif: "Newsreader", "Noto Serif JP", serif;
+  }
+
+  /* Inherited font-family is already resolved, so reapply it at language changes. */
+  @scope (:is(h1, h2, .font-serif):not(.font-sans, .font-mono)) to (.font-sans, .font-mono, code, kbd, pre, samp) {
+    [lang]:is(:lang(ja), :lang(zh)) {
+      @apply font-serif;
+    }
   }
 
   h1 {
