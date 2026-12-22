@@ -122,7 +122,7 @@
   "home": {
     "ogTitle": "Oliver",
     "hero": {
-      "title": "Hello! This is Oliver Mak",
+      "title": "Hello! This is {name}",
       "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor"
     }
   },

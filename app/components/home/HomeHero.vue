@@ -35,9 +35,23 @@ import { contactList } from '@/data/personal'
           font-serif text-4xl/tight text-highlighted transition-font
           sm:text-6xl
           lg:text-7xl
+          [&:lang(ja)]:text-balance
         "
       >
-        {{ $t('home.hero.title') }}
+        <I18nT keypath="home.hero.title" scope="global">
+          <template #name>
+            <NuxtLinkLocale
+              to="/about"
+              class="
+                whitespace-nowrap underline decoration-dashed decoration-3 underline-offset-[0.25em]
+                transition-font
+                hocus:text-muted
+              "
+            >
+              {{ $t('site.title') }}
+            </NuxtLinkLocale>
+          </template>
+        </I18nT>
       </h1>
       <p class="text-xl/relaxed text-toned transition-font sm:text-2xl lg:text-3xl">
         {{ $t('home.hero.subtitle') }}

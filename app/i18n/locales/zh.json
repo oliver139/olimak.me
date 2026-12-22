@@ -122,7 +122,7 @@
   "home": {
     "ogTitle": "Oliver",
     "hero": {
-      "title": "你好，我是Oliver Mak",
+      "title": "你好，我是{name}",
       "subtitle": "是個前端開發者，閒時也會遊走於不同的開源項目"
     }
   },
