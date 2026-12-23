@@ -12,7 +12,7 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ### Persistent controls and effects
 
-- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time to fetch the track and attempt playback. A trusted click or keypress retries blocked playback.
+- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time before assigning the [MP3](../public/audio/tamashi_no_kaeru_basho.mp3) to the audio element for streaming. Unmuting starts playback immediately. A trusted click or keypress retries blocked playback.
 - [ThemeToggler](../app/components/site/ThemeToggler.vue) stays disabled until it mounts and the color mode is known, keeping the initial render consistent with the server. Color mode defaults and falls back to dark. On click, [toggleDark](../app/utils/view-transition.client.ts) changes the preference immediately if View Transitions are unavailable or reduced motion is enabled.
 - [SiteBackground](../app/components/site/SiteBackground.vue) watches motion preferences after mount. The wave runs on home and error views, finishes its cycle when deactivated, and stops immediately for reduced motion. Component CSS variables control the SVG animation.
 
@@ -57,6 +57,8 @@ For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the react
 - [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
 - The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
 - Production preloads regular Metropolis and Newsreader (400) and the applicable Noto subset. About, Use, and Credits also preload Fira Code (500) and, for Chinese and Japanese, Unifont Headings.
+- [Image settings](../app/data/images.ts) define the collection cover sizes and the Side Quests screenshots. Nuxt Image serves WebP variants on demand in development. In production, [config/images.ts](../config/images.ts) lists the routes for Nitro to prerender, including screenshots inside closed modals. Cloudflare Pages serves `/_ipx/*` as static files.
+- New covers use the record or tape ID as the JPEG filename in [vinyl](../public/images/vinyl/) or [cassette](../public/images/cassette/). IPX maps each WebP URL to its JPEG source and fits the full artwork inside a square. Each collection loads its first six covers eagerly and leaves the rest to native lazy loading.
 - [public/](../public/) holds static images, favicons, icons, and asset licenses. Nuxt Icon supplements Iconify with the `custom`, `coffee150`, and `coffee175` collections.
 
 ## Markdown pages
