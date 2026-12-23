@@ -15,7 +15,7 @@ const coverPreset = {
   fit: 'inside',
   mobile: {
     width: 112,
-    densities: [1, 2],
+    densities: [1, 2, 3],
   },
   desktop: {
     width: 300,
