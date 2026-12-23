@@ -13,7 +13,7 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ### Persistent controls and effects
 
-- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time before assigning the [MP3](../public/audio/tamashi_no_kaeru_basho.mp3) to the audio element for streaming. Unmuting starts playback immediately. A trusted click or keypress retries blocked playback.
+- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. When visible and unmuted, it waits for page load and idle time before streaming the [MP3](../public/audio/tamashi_no_kaeru_basho.mp3). Unmuting skips the wait. Web Audio fades in over 800 ms on initial play and resume. Muting or hiding the page fades out over 500 ms, then pauses the player and suspends the audio context. Returning resumes playback unless muted. Only the toggle changes the saved preference. A trusted click or keypress retries blocked playback. Browsers without Web Audio or `createConstantSource()` use native playback without fades.
 - [ThemeToggler](../app/components/site/ThemeToggler.vue) stays disabled until it mounts and the color mode is known, keeping the initial render consistent with the server. Color mode defaults and falls back to dark. On click, [toggleDark](../app/utils/view-transition.client.ts) changes the preference immediately if View Transitions are unavailable or reduced motion is enabled.
 - [SiteBackground](../app/components/site/SiteBackground.vue) watches motion preferences after mount. The wave runs on home and error views, finishes its cycle when deactivated, and stops immediately for reduced motion. Component CSS variables control the SVG animation.
 
