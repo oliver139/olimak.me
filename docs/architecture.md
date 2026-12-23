@@ -55,6 +55,7 @@ For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the react
 
 - [main.css](../app/assets/css/main.css) imports Tailwind 4, Nuxt UI, and `tw-module/` utilities and variants. It defines typography, breakpoints, color schemes, focus outlines, and page and theme transitions. White maps to zinc-200 and black to zinc-800.
 - [app.config.ts](../app/app.config.ts) sets zinc primary and neutral colors and overrides Nuxt UI buttons, header, footer, main, and modals.
+- [nuxt.config.ts](../nuxt.config.ts) enables Nuxt UI's experimental component detection to limit Tailwind's theme scan to components in use and their dependencies.
 - [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
 - The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
 - Production preloads regular Metropolis and Newsreader (400) and the applicable Noto subset. About, Use, and Credits also preload Fira Code (500) and, for Chinese and Japanese, Unifont Headings.

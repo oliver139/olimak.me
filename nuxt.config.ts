@@ -88,6 +88,12 @@ export default defineNuxtConfig({
     fallback: 'dark',
   },
 
+  ui: {
+    experimental: {
+      componentDetection: true,
+    },
+  },
+
   extensions: ['.md'],
 
   routeRules: fontRouteRules,
