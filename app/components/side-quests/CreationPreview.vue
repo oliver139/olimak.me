@@ -30,6 +30,7 @@ const { t } = useI18n()
     >
       <NuxtImg
         :src="product.logo"
+        provider="none"
         class="size-15"
         :alt="product.name"
       />
