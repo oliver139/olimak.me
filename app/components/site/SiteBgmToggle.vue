@@ -8,7 +8,7 @@ const playback = shallowRef<'pending' | 'playing' | 'blocked' | 'paused'>('pendi
 const canMute = computed(() => !muted.value && (playback.value === 'playing' || playback.value === 'pending'))
 
 let idleCallback: number | undefined
-let pending: AbortController | undefined
+let pending: Promise<void> | undefined
 
 async function playMusic() {
   const player = audio.value
@@ -16,30 +16,18 @@ async function playMusic() {
     return
   }
 
-  const request = new AbortController()
-  pending = request
+  // Assign the URL only when playback is requested so the browser can stream it.
+  if (!player.src || player.error) {
+    player.src = '/audio/tamashi_no_kaeru_basho.mp3'
+  }
+
   playback.value = 'pending'
-
+  const request = player.play()
+  pending = request
   try {
-    if (!player.src) {
-      // Keep the track out of the app shell's preload and prefetch links.
-      const { default: trackUrl } = await import('@/assets/audio/tamashi_no_kaeru_basho.mp3?url')
-      const response = await fetch(trackUrl, { priority: 'low', signal: request.signal })
-      if (!response.ok) {
-        throw new Error(`BGM request failed (${response.status})`)
-      }
-
-      const track = await response.blob()
-      if (request.signal.aborted) {
-        return
-      }
-
-      player.src = URL.createObjectURL(track)
-    }
-
-    await player.play()
+    await request
   } catch (error) {
-    if (!request.signal.aborted) {
+    if (pending === request) {
       playback.value = error instanceof DOMException && error.name === 'NotAllowedError'
         ? 'blocked'
         : 'paused'
@@ -52,7 +40,6 @@ async function playMusic() {
 }
 
 function pauseMusic() {
-  pending?.abort()
   pending = undefined
   audio.value?.pause()
   playback.value = 'paused'
@@ -64,12 +51,9 @@ function toggleMusic() {
     return
   }
 
-  // Let WebKit authorize this player during the gesture, before the first fetch finishes.
-  if (audio.value && !audio.value.src) {
-    audio.value.load()
-  }
-
   if (muted.value) {
+    // Start within the user gesture even if the page hasn't reached idle yet.
+    ready.value = true
     muted.value = false
   } else {
     void playMusic()
@@ -113,7 +97,8 @@ onBeforeUnmount(() => {
 
   pauseMusic()
   if (audio.value?.src) {
-    URL.revokeObjectURL(audio.value.src)
+    audio.value.removeAttribute('src')
+    audio.value.load()
   }
 })
 </script>
@@ -124,8 +109,8 @@ onBeforeUnmount(() => {
       ref="audio"
       loop
       preload="none"
-      @playing="playback = 'playing'"
-      @pause="playback = 'paused'"
+      @playing="!audio?.paused && (playback = 'playing')"
+      @pause="audio?.paused && (playback = 'paused')"
     />
     <UButton
       color="primary"
