@@ -56,7 +56,7 @@ For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the react
 - [app.config.ts](../app/app.config.ts) sets zinc primary and neutral colors and overrides Nuxt UI buttons, header, footer, main, and modals.
 - [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
 - The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
-- Production preloads Newsreader and the applicable Noto subset. About, Use, and Credits also preload Fira Code and, for Chinese and Japanese, Unifont Headings.
+- Production preloads regular Metropolis and Newsreader (400) and the applicable Noto subset. About, Use, and Credits also preload Fira Code (500) and, for Chinese and Japanese, Unifont Headings.
 - [public/](../public/) holds static images, favicons, icons, and asset licenses. Nuxt Icon supplements Iconify with the `custom`, `coffee150`, and `coffee175` collections.
 
 ## Markdown pages
