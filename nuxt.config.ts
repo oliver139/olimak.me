@@ -1,7 +1,6 @@
 // eslint-disable antfu/reasonable-newline
 
 import process from 'node:process'
-import tailwindcss from '@tailwindcss/vite'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { fontRouteRules, fonts } from './config/fonts'
 
@@ -14,10 +13,8 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxt/image',
     '@nuxt/ui',
-    // '@nuxt/content',
     '@nuxtjs/color-mode',
     '@nuxtjs/i18n',
-    '@pinia/nuxt',
     '@vueuse/nuxt',
   ],
 
@@ -91,7 +88,6 @@ export default defineNuxtConfig({
       include: [/\.vue$/, markdownPages],
     },
     plugins: [
-      tailwindcss(),
       Markdown({
         include: markdownPages,
         wrapperComponent: 'MarkdownPage',

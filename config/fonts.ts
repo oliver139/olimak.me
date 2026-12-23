@@ -63,16 +63,26 @@ const unifont = {
 }
 
 export const fonts = {
-  defaults: {
-    weights: [300, 400, 500, 600, 700],
-    styles: ['normal', 'italic'],
-  },
   priority: ['fontsource', 'bunny', 'google'],
   families: [
-    { name: 'Metropolis' },
-    { name: 'Fira Code' },
+    {
+      name: 'Metropolis',
+      weights: [400, 500, 600, 700],
+      styles: ['normal', 'italic'],
+      preload: {
+        styles: ['normal'],
+        weights: [400],
+      },
+    },
+    {
+      name: 'Fira Code',
+      weights: [400, 500],
+      styles: ['normal'],
+    },
     {
       name: 'Newsreader',
+      weights: [400],
+      styles: ['normal'],
       preload: {
         subsets: ['latin'],
         styles: ['normal'],

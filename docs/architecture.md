@@ -4,7 +4,7 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ## Application shell
 
-[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
+[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The shell disables the unused toaster with `:toaster="null"`. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
 
 - **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. A `div` around `NuxtLayout` inside the page slot gives Vue a single element to fade, including the page content and footer. Switching languages on the same named route keeps the key and skips the fade.
 - **The default layout** fills the viewport below the header. `UContainer` controls content width and padding, and `UMain` grows to keep [SiteFooter](../app/components/site/SiteFooter.vue) at the bottom on short pages. The footer owns the credits dialog and contact links. [Home](../app/pages/index.vue) sets `noYPadding: true` and `showFooter: false` in `layout.props`.
@@ -56,7 +56,7 @@ For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the react
 - [app.config.ts](../app/app.config.ts) sets zinc primary and neutral colors and overrides Nuxt UI buttons, header, footer, main, and modals.
 - [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
 - The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
-- Production preloads Newsreader and the applicable Noto subset. About, Use, and Credits also preload Fira Code and, for Chinese and Japanese, Unifont Headings.
+- Production preloads regular Metropolis and Newsreader (400) and the applicable Noto subset. About, Use, and Credits also preload Fira Code (500) and, for Chinese and Japanese, Unifont Headings.
 - [public/](../public/) holds static images, favicons, icons, and asset licenses. Nuxt Icon supplements Iconify with the `custom`, `coffee150`, and `coffee175` collections.
 
 ## Markdown pages
@@ -81,8 +81,7 @@ Linkification is enabled. External web links open in a new tab with `noopener no
 ## Configuration and boundaries
 
 - [package.json](../package.json) declares Node, pnpm, and dependency versions. [pnpm-lock.yaml](../pnpm-lock.yaml) has separate YAML documents for the package manager and application, in that order.
-- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse. It also registers Tailwind's Vite plugin and sets `pathPrefix: false` for component discovery.
+- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, and VueUse. It sets `pathPrefix: false` for component discovery. Nuxt UI registers Tailwind's Vite plugin.
 - Nuxt auto-imports the shell's [composables](../app/composables/). There are no application stores in `app/stores/` or endpoints in `server/api/` yet.
-- Nuxt Content and `better-sqlite3` are dependencies. Content is disabled, the app has no database access, and `content/` is outside the Markdown page pipeline.
 - [ESLint](../eslint.config.mts) combines Nuxt's generated config, Antfu, and `@oliver139/eslint-config`. [tsconfig.json](../tsconfig.json) references generated Nuxt projects. [Scripts](../scripts/tsconfig.json) have a separate TypeScript configuration.
 - The repository specifies no deployment preset or Wrangler configuration.

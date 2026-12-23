@@ -14,7 +14,7 @@ if (!isErrorPage) {
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
+  <UApp :locale="uiLocale" :toaster="null">
     <SiteHeader />
     <NuxtRouteAnnouncer />
 
