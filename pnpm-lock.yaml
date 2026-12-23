@@ -264,6 +264,9 @@ importers:
       eslint-plugin-better-tailwindcss:
         specifier: ^4.12.0
         version: 4.12.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(tailwindcss@4.3.5)(typescript@6.0.3)
+      image-meta:
+        specifier: 0.3.0
+        version: 0.3.0
       npm-check-updates:
         specifier: latest
         version: 23.1.1

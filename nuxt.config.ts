@@ -3,7 +3,7 @@
 import process from 'node:process'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { fontRouteRules, fonts } from './config/fonts'
-import { imageAliases, imageRoutes } from './config/images'
+import { creationScreenshots, imageAliases, imageHooks } from './config/images'
 
 const markdownPages = /\/app\/pages\/.*\.md(?:$|\?)/
 
@@ -21,7 +21,7 @@ export default defineNuxtConfig({
 
   $production: {
     nitro: {
-      prerender: { routes: imageRoutes, failOnError: true },
+      prerender: { failOnError: true },
       cloudflare: {
         pages: {
           routes: {
@@ -30,6 +30,7 @@ export default defineNuxtConfig({
         },
       },
     },
+    hooks: imageHooks,
     image: { provider: 'ipxStatic' },
   },
 
@@ -93,6 +94,8 @@ export default defineNuxtConfig({
       componentDetection: true,
     },
   },
+
+  appConfig: { creationScreenshots },
 
   extensions: ['.md'],
 
