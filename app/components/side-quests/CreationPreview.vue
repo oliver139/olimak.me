@@ -1,14 +1,23 @@
 <script setup lang="ts">
 import type { Creation } from '@/data/creations'
-import { imageModifiers } from '@/data/images'
+import { LingderIntro, MaruIntro } from '#components'
+import { resolveImage } from '@/data/images'
 
 interface Props {
   product: Creation
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 
 const { t } = useI18n()
+const img = useImage()
+const { creationScreenshots } = useAppConfig()
+const introductions = { lingder: LingderIntro, maru: MaruIntro }
+const screenshot = computed(() => resolveImage(img, {
+  directory: 'creations',
+  id: props.product.id,
+  dimensions: creationScreenshots[props.product.id],
+}).attrs)
 </script>
 
 <template>
@@ -50,14 +59,14 @@ const { t } = useI18n()
           height="64"
         />
         <NuxtImg
-          v-bind="{ ...product.screenshot, ...imageModifiers }"
+          v-bind="screenshot"
           :alt="t('sideQuests.screenshot', { name: product.name })"
           decoding="async"
           class="h-auto w-full max-w-104 border border-muted"
         />
       </div>
       <div class="space-y-4 leading-relaxed">
-        <component :is="product.introduction" />
+        <component :is="introductions[product.id]" />
         <a
           :href="product.url"
           target="_blank"

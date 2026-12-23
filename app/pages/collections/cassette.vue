@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { cassetteTapes } from '@/data/cassette'
-import { coverSizes, imageModifiers } from '@/data/images'
+import { resolveImage } from '@/data/images'
 
 const title = computed(() => $t('collections.cassette.title'))
 const loadedCovers = ref(new Set<string>())
+const img = useImage()
+const tapes = cassetteTapes.map(tape => ({
+  ...tape,
+  cover: resolveImage(img, { directory: 'cassette', id: tape.id }).attrs,
+}))
 
 useHead({ title })
 </script>
@@ -17,7 +22,7 @@ useHead({ title })
 
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-col-auto-fill-60 lg:gap-8">
       <!-- <ul class="grid grid-cols-2 gap-6"> -->
-      <li v-for="(tape, index) in cassetteTapes" :key="tape.id">
+      <li v-for="(tape, index) in tapes" :key="tape.id">
         <a
           :href="`https://www.discogs.com/release/${tape.discogsReleaseId}`"
           target="_blank"
@@ -32,12 +37,8 @@ useHead({ title })
             </div>
             <!-- Capture early loads during page transitions. NuxtImg replays loads on hydration. -->
             <NuxtImg
-              v-bind="imageModifiers"
-              :src="`/images/cassette/${tape.id}.webp`"
+              v-bind="tape.cover"
               :alt="`Cover of ${tape.name}`"
-              width="600"
-              height="600"
-              :sizes="coverSizes"
               :loading="index < 6 ? 'eager' : 'lazy'"
               decoding="async"
               class="relative size-full object-contain"

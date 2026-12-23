@@ -59,9 +59,27 @@ For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the react
 - [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
 - The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
 - Production preloads regular Metropolis and Newsreader (400) and the applicable Noto subset. About, Use, and Credits also preload Fira Code (500) and, for Chinese and Japanese, Unifont Headings.
-- [Image settings](../app/data/images.ts) define the collection cover sizes and the Side Quests screenshots. Nuxt Image serves WebP variants on demand in development. In production, [config/images.ts](../config/images.ts) lists the routes for Nitro to prerender, including screenshots inside closed modals. Cloudflare Pages serves `/_ipx/*` as static files.
-- New covers use the record or tape ID as the JPEG filename in [vinyl](../public/images/vinyl/) or [cassette](../public/images/cassette/). IPX maps each WebP URL to its JPEG source and fits the full artwork inside a square. Each collection loads its first six covers eagerly and leaves the rest to native lazy loading.
 - [public/](../public/) holds static images, favicons, icons, and asset licenses. Nuxt Icon supplements Iconify with the `custom`, `coffee150`, and `coffee175` collections.
+
+### Collection covers and creation screenshots
+
+Add the original JPEG and its matching content entry together. Both `.jpg` and `.jpeg` work. Restart the development server after adding or replacing files so Nuxt reads the new metadata.
+
+| Image | Filename under `public/images/` | Content entry |
+| --- | --- | --- |
+| Vinyl cover | `vinyl/<id>.jpg` | [vinylRecords](../app/data/vinyl.ts) |
+| Cassette cover | `cassette/<id>.jpg` | [cassetteTapes](../app/data/cassette.ts) |
+| Side Quests screenshot | `creations/<id>-screenshot.jpg` | [creations](../app/data/creations.ts) |
+
+For a new Side Quests project, associate its introduction component with the same ID in [CreationPreview](../app/components/side-quests/CreationPreview.vue). The screenshot path and dimensions come from the file.
+
+When Nuxt loads its configuration, [image discovery](../config/images.ts) scans these directories, checks JPEG headers and dimensions, and maps WebP aliases to the original files. Missing referenced images, invalid headers and duplicate aliases stop configuration with the affected paths. Only screenshot dimensions pass through `appConfig`. SVG logos, social images and favicons stay outside this process.
+
+[Image presets](../app/data/images.ts) define format, fit, display widths and densities. Edit the relevant preset to change the outputs. Covers use 112px below `lg` and 300px from `lg` up, both at 1× and 2×. IPX fits the full artwork inside a square. Each collection loads its first six covers eagerly and leaves the rest to native lazy loading. Screenshots use the source aspect ratio at 416px with 1× and 2× candidates.
+
+`resolveImage` uses Nuxt Image to generate each URL once per candidate. Components pass in `useImage()` and bind the resulting attributes to `NuxtImg` with `provider="none"` to avoid a second transformation. Development uses on-demand IPX. The production `prerender:routes` hook passes in `createImage()` with `ipxStatic` and registers the same URLs for every matching file, including screenshots in closed modals. Nitro can generate the files independently of page crawling. Cloudflare Pages serves `/_ipx/*` directly without runtime resizing.
+
+For a new presentation, add a preset and its candidate rules in `getImageVariants`. If it uses a new source directory, extend `ImageSource` and the discovery rules. Use `resolveImage` in the consuming component. No separate alias or prerender list is needed.
 
 ## Markdown pages
 
