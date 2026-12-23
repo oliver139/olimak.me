@@ -5,9 +5,48 @@ interface Props {
   items: readonly PullRequest[]
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 
 const { t, localeProperties } = useI18n()
+
+// Hydrate from the server's timestamp, then share one clock across all rows.
+const now = useState('pull-request-list-now', Date.now)
+const visibility = useDocumentVisibility()
+const { pause, resume } = useIntervalFn(() => {
+  now.value = Date.now()
+}, 60_000, { immediate: false, immediateCallback: true })
+
+onMounted(() => {
+  watch(() => visibility.value === 'visible' && props.items.length > 0, (active) => {
+    if (active) {
+      resume()
+    } else {
+      pause()
+    }
+  }, { immediate: true })
+})
+
+// Match NuxtTime's unit boundaries and rounding, including 30-day months.
+const units = [
+  { unit: 'second', seconds: 1, limit: 60 },
+  { unit: 'minute', seconds: 60, limit: 60 },
+  { unit: 'hour', seconds: 3600, limit: 24 },
+  { unit: 'day', seconds: 86_400, limit: 30 },
+  { unit: 'month', seconds: 2_592_000, limit: 12 },
+] as const
+const year = { unit: 'year', seconds: 31_536_000 } as const
+const formatter = computed(() => new Intl.RelativeTimeFormat(localeProperties.value.language))
+const rows = computed(() => props.items.map((pr) => {
+  const date = new Date(pr.createdAt)
+  const diff = (date.getTime() - now.value) / 1000
+  const { unit, seconds } = units.find(item => Math.abs(diff) < item.seconds * item.limit) ?? year
+
+  return {
+    pr,
+    isoDate: date.toISOString(),
+    relativeDate: formatter.value.format(Math.round(diff / seconds), unit),
+  }
+}))
 
 // GitHub Primer foreground colors for the default light and dark themes.
 const prStatusIcon: Record<PullRequest['status'], { name: string, class: string }> = {
@@ -19,9 +58,9 @@ const prStatusIcon: Record<PullRequest['status'], { name: string, class: string 
 </script>
 
 <template>
-  <ul v-if="items.length" class="space-y-3 underline-offset-4 lg:w-7/12 lg:min-w-225">
+  <ul v-if="rows.length" class="space-y-3 underline-offset-4 lg:w-7/12 lg:min-w-225">
     <li
-      v-for="pr in items"
+      v-for="{ pr, isoDate, relativeDate } in rows"
       :key="pr.url"
       class="
         mb-4 flex items-center gap-3 border-b
@@ -77,13 +116,7 @@ const prStatusIcon: Record<PullRequest['status'], { name: string, class: string 
           target="_blank"
         >#{{ pr.number }}
         </a>
-        <NuxtTime
-          class="block text-muted"
-          :datetime="pr.createdAt"
-          :locale="localeProperties.language"
-          relative
-          title
-        />
+        <time class="block text-muted" :datetime="isoDate" :title="isoDate">{{ relativeDate }}</time>
       </div>
     </li>
   </ul>

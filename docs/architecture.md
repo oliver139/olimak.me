@@ -4,15 +4,16 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ## Application shell
 
-[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
+[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The shell disables the unused toaster with `:toaster="null"`. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
 
 - **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. A `div` around `NuxtLayout` inside the page slot gives Vue a single element to fade, including the page content and footer. Switching languages on the same named route keeps the key and skips the fade.
+- **Navigation prefetching** starts on pointer interaction or keyboard focus for Side Quests, Use, and Unlock Japan in the desktop header. The other desktop links prefetch when visible. The mobile menu keeps Nuxt's defaults.
 - **The default layout** fills the viewport below the header. `UContainer` controls content width and padding, and `UMain` grows to keep [SiteFooter](../app/components/site/SiteFooter.vue) at the bottom on short pages. The footer owns the credits dialog and contact links. [Home](../app/pages/index.vue) sets `noYPadding: true` and `showFooter: false` in `layout.props`.
 - **Error views** in [app/error.vue](../app/error.vue) render `UError` through the shell's `#notFound` slot for both 404 and other errors. The shell bypasses `NuxtPage` and passes `isErrorPage` to the default layout so the error fills the available space and the footer stays visible. The error view sets its own localized title, HTML language, and home link.
 
 ### Persistent controls and effects
 
-- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time to fetch the track and attempt playback. A trusted click or keypress retries blocked playback.
+- [SiteBgmToggle](../app/components/site/SiteBgmToggle.vue) reads `site-bgm-muted` after mount. Unless muted, it waits for page load and idle time before assigning the [MP3](../public/audio/tamashi_no_kaeru_basho.mp3) to the audio element for streaming. Unmuting starts playback immediately. A trusted click or keypress retries blocked playback.
 - [ThemeToggler](../app/components/site/ThemeToggler.vue) stays disabled until it mounts and the color mode is known, keeping the initial render consistent with the server. Color mode defaults and falls back to dark. On click, [toggleDark](../app/utils/view-transition.client.ts) changes the preference immediately if View Transitions are unavailable or reduced motion is enabled.
 - [SiteBackground](../app/components/site/SiteBackground.vue) watches motion preferences after mount. The wave runs on home and error views, finishes its cycle when deactivated, and stops immediately for reduced motion. Component CSS variables control the SVG animation.
 
@@ -24,7 +25,7 @@ Routes below omit the locale prefix. [app/pages/](../app/pages/) defines routes 
 | --- | --- |
 | [`/`](../app/pages/index.vue) | [HomeHero](../app/components/home/HomeHero.vue) renders `HomeHeroGraphic` and links the translated name to About. The hero and footer share [contactList](../app/data/personal.ts). |
 | [`/about`](../app/pages/about.vue), [`/use`](../app/pages/use.vue) | Each page defines a reusable card template. Card text comes from `about`, `use.hardware`, and `use.development` messages. Links and formatting stay in the templates. |
-| [`/side-quests`](../app/pages/side-quests.vue) | `CreationList` renders a `CreationPreview` modal for each [creation](../app/data/creations.ts). `PullRequestList` displays the [committed PR snapshot](../app/data/pull-requests.ts). |
+| [`/side-quests`](../app/pages/side-quests.vue) | `CreationList` renders a `CreationPreview` modal for each [creation](../app/data/creations.ts). [PullRequestList](../app/components/side-quests/PullRequestList.vue) displays the [committed PR snapshot](../app/data/pull-requests.ts). Relative dates share a minute timer that pauses while the tab is hidden and refreshes immediately on return. |
 | [`/collections`](../app/pages/collections.vue) | A nested `NuxtPage` renders the [index](../app/pages/collections/index.vue) or a child page. The vinyl, cassette, and recipes pages import [vinylRecords](../app/data/vinyl.ts), [cassetteTapes](../app/data/cassette.ts), and [coffeeRecipes](../app/data/recipes.ts). |
 | [`/unlock-japan`](../app/pages/unlock-japan.vue) | Each page instance copies [visit data](../app/data/japan-visits.ts). `JapanPrefectureMap` combines it with [prefecture shapes](../app/data/japan-prefectures.ts) and localized labels. |
 | [`/credits`](../app/pages/credits.vue) | The standalone page and footer dialog share [SiteCredits](../app/components/site/SiteCredits.vue) through its `page` and `dialog` variants. |
@@ -54,10 +55,31 @@ For normal pages, [useSiteSeo](../app/composables/useSiteSeo.ts) reads the react
 
 - [main.css](../app/assets/css/main.css) imports Tailwind 4, Nuxt UI, and `tw-module/` utilities and variants. It defines typography, breakpoints, color schemes, focus outlines, and page and theme transitions. White maps to zinc-200 and black to zinc-800.
 - [app.config.ts](../app/app.config.ts) sets zinc primary and neutral colors and overrides Nuxt UI buttons, header, footer, main, and modals.
+- [nuxt.config.ts](../nuxt.config.ts) enables Nuxt UI's experimental component detection to limit Tailwind's theme scan to components in use and their dependencies. It also bundles the header and contact icons used across pages via `icon.clientBundle.icons`.
 - [config/fonts.ts](../config/fonts.ts) configures Nuxt Fonts. Metropolis, Newsreader, and Fira Code cover Latin text. Chinese and Japanese serif headings use separate Noto Serif HK and JP subsets. Monospace headings share a Unifont subset with the full font available on demand.
 - The build derives subsets from the translated headings listed in `serifGlyphs` and `monoTitles`. Edits to listed translations flow through automatically. New Chinese and Japanese headings need their keys in the matching list.
-- Production preloads Newsreader and the applicable Noto subset. About, Use, and Credits also preload Fira Code and, for Chinese and Japanese, Unifont Headings.
+- Production preloads regular Metropolis and Newsreader (400) and the applicable Noto subset. About, Use, and Credits also preload Fira Code (500) and, for Chinese and Japanese, Unifont Headings.
 - [public/](../public/) holds static images, favicons, icons, and asset licenses. Nuxt Icon supplements Iconify with the `custom`, `coffee150`, and `coffee175` collections.
+
+### Collection covers and creation screenshots
+
+Add the original JPEG and its matching content entry together. Both `.jpg` and `.jpeg` work. Restart the development server after adding or replacing files so Nuxt reads the new metadata.
+
+| Image | Filename under `public/images/` | Content entry |
+| --- | --- | --- |
+| Vinyl cover | `vinyl/<id>.jpg` | [vinylRecords](../app/data/vinyl.ts) |
+| Cassette cover | `cassette/<id>.jpg` | [cassetteTapes](../app/data/cassette.ts) |
+| Side Quests screenshot | `creations/<id>-screenshot.jpg` | [creations](../app/data/creations.ts) |
+
+For a new Side Quests project, associate its introduction component with the same ID in [CreationPreview](../app/components/side-quests/CreationPreview.vue). The screenshot path and dimensions come from the file.
+
+When Nuxt loads its configuration, [image discovery](../config/images.ts) scans these directories, checks JPEG headers and dimensions, and maps WebP aliases to the original files. Missing referenced images, invalid headers and duplicate aliases stop configuration with the affected paths. Only screenshot dimensions pass through `appConfig`. SVG logos, social images and favicons stay outside this process.
+
+[Image presets](../app/data/images.ts) define format, fit, display widths and densities. Edit the relevant preset to change the outputs. Covers use 112px below `lg` at 1×, 2× and 3×, and 300px from `lg` up at 1× and 2×. This adds a 336px mobile candidate without generating a 900px desktop image. IPX fits the full artwork inside a square. Each collection loads its first six covers eagerly and leaves the rest to native lazy loading. Screenshots use the source aspect ratio at 416px with 1× and 2× candidates.
+
+`resolveImage` uses Nuxt Image to generate each URL once per candidate. Components pass in `useImage()` and bind the resulting attributes to `NuxtImg` with `provider="none"` to avoid a second transformation. Development uses on-demand IPX. The production `prerender:routes` hook passes in `createImage()` with `ipxStatic` and registers the same URLs for every matching file, including screenshots in closed modals. Nitro can generate the files independently of page crawling. Cloudflare Pages serves `/_ipx/*` directly without runtime resizing.
+
+For a new presentation, add a preset and its candidate rules in `getImageVariants`. If it uses a new source directory, extend `ImageSource` and the discovery rules. Use `resolveImage` in the consuming component. No separate alias or prerender list is needed.
 
 ## Markdown pages
 
@@ -81,8 +103,7 @@ Linkification is enabled. External web links open in a new tab with `noopener no
 ## Configuration and boundaries
 
 - [package.json](../package.json) declares Node, pnpm, and dependency versions. [pnpm-lock.yaml](../pnpm-lock.yaml) has separate YAML documents for the package manager and application, in that order.
-- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse. It also registers Tailwind's Vite plugin and sets `pathPrefix: false` for component discovery.
+- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, and VueUse. It sets `pathPrefix: false` for component discovery. Nuxt UI registers Tailwind's Vite plugin.
 - Nuxt auto-imports the shell's [composables](../app/composables/). There are no application stores in `app/stores/` or endpoints in `server/api/` yet.
-- Nuxt Content and `better-sqlite3` are dependencies. Content is disabled, the app has no database access, and `content/` is outside the Markdown page pipeline.
 - [ESLint](../eslint.config.mts) combines Nuxt's generated config, Antfu, and `@oliver139/eslint-config`. [tsconfig.json](../tsconfig.json) references generated Nuxt projects. [Scripts](../scripts/tsconfig.json) have a separate TypeScript configuration.
 - The repository specifies no deployment preset or Wrangler configuration.

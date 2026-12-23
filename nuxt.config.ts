@@ -1,9 +1,9 @@
 // eslint-disable antfu/reasonable-newline
 
 import process from 'node:process'
-import tailwindcss from '@tailwindcss/vite'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { fontRouteRules, fonts } from './config/fonts'
+import { creationScreenshots, imageAliases, imageHooks } from './config/images'
 
 const markdownPages = /\/app\/pages\/.*\.md(?:$|\?)/
 
@@ -14,12 +14,25 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxt/image',
     '@nuxt/ui',
-    // '@nuxt/content',
     '@nuxtjs/color-mode',
     '@nuxtjs/i18n',
-    '@pinia/nuxt',
     '@vueuse/nuxt',
   ],
+
+  $production: {
+    nitro: {
+      prerender: { failOnError: true },
+      cloudflare: {
+        pages: {
+          routes: {
+            exclude: ['/_ipx/*'],
+          },
+        },
+      },
+    },
+    hooks: imageHooks,
+    image: { provider: 'ipxStatic' },
+  },
 
   components: {
     dirs: [
@@ -76,6 +89,14 @@ export default defineNuxtConfig({
     fallback: 'dark',
   },
 
+  ui: {
+    experimental: {
+      componentDetection: true,
+    },
+  },
+
+  appConfig: { creationScreenshots },
+
   extensions: ['.md'],
 
   routeRules: fontRouteRules,
@@ -91,7 +112,6 @@ export default defineNuxtConfig({
       include: [/\.vue$/, markdownPages],
     },
     plugins: [
-      tailwindcss(),
       Markdown({
         include: markdownPages,
         wrapperComponent: 'MarkdownPage',
@@ -167,6 +187,20 @@ export default defineNuxtConfig({
   },
 
   icon: {
+    clientBundle: {
+      icons: [
+        'bxl:bluesky',
+        'bxl:github',
+        'bxl:twitter-x',
+        'iconoir:fast-arrow-left',
+        'iconoir:github',
+        'iconoir:sound-high',
+        'iconoir:sound-off',
+        'iconoir:translate',
+        'iconoir:xmark',
+        'ph:envelope-light',
+      ],
+    },
     customCollections: [
       { prefix: 'custom', dir: './public/icons/custom' },
       { prefix: 'coffee150', dir: './public/icons/coffee/1.5px' },
@@ -175,6 +209,7 @@ export default defineNuxtConfig({
   },
 
   image: {
+    alias: imageAliases,
     none: {},
   },
 })

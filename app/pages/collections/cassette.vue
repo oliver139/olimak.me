@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { cassetteTapes } from '@/data/cassette'
+import { resolveImage } from '@/data/images'
 
 const title = computed(() => $t('collections.cassette.title'))
+const loadedCovers = ref(new Set<string>())
+const img = useImage()
+const tapes = cassetteTapes.map(tape => ({
+  ...tape,
+  cover: resolveImage(img, { directory: 'cassette', id: tape.id }).attrs,
+}))
 
 useHead({ title })
 </script>
@@ -15,7 +22,7 @@ useHead({ title })
 
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-col-auto-fill-60 lg:gap-8">
       <!-- <ul class="grid grid-cols-2 gap-6"> -->
-      <li v-for="tape in cassetteTapes" :key="tape.id">
+      <li v-for="(tape, index) in tapes" :key="tape.id">
         <a
           :href="`https://www.discogs.com/release/${tape.discogsReleaseId}`"
           target="_blank"
@@ -24,24 +31,23 @@ useHead({ title })
             max-lg:grid-cols-[7rem_auto]
           "
         >
-          <NuxtImg
-            v-slot="{ src, isLoaded, imgAttrs }"
-            :src="`/images/cassette/${tape.id}.jpg`"
-            width="600"
-            height="600"
-            custom
-          >
-            <img
-              v-show="isLoaded"
-              v-bind="imgAttrs"
-              :src="src"
-              :alt="`Cover of ${tape.name}`"
-              class="aspect-square w-full bg-white object-contain"
-            >
-            <div v-if="!isLoaded" class="aspect-square w-full p-8">
+          <div class="relative aspect-square w-full">
+            <div v-if="!loadedCovers.has(tape.id)" class="absolute inset-0 p-8" aria-hidden="true">
               <UIcon name="i-ph-cassette-tape-thin" class="block size-full" />
             </div>
-          </NuxtImg>
+            <!-- Capture early loads during page transitions. NuxtImg replays loads on hydration. -->
+            <NuxtImg
+              v-bind="tape.cover"
+              :alt="`Cover of ${tape.name}`"
+              :loading="index < 6 ? 'eager' : 'lazy'"
+              decoding="async"
+              class="relative size-full object-contain"
+              :class="loadedCovers.has(tape.id) ? 'bg-white' : 'opacity-0'"
+              @load.capture="loadedCovers.add(tape.id)"
+              @load="loadedCovers.add(tape.id)"
+              @error="loadedCovers.delete(tape.id)"
+            />
+          </div>
 
           <div>
             <p class="text-lg font-semibold group-hover:underline">{{ tape.name }}</p>
