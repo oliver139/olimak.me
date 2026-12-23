@@ -1,10 +1,11 @@
 import type { ImageVariant } from '../app/data/images'
 import { operationsGenerator } from '@nuxt/image/runtime/providers/ipx'
 import { cassetteTapes } from '../app/data/cassette'
-import { coverSizes, imageModifiers } from '../app/data/images'
+import { coverSizes, creationScreenshots, imageModifiers } from '../app/data/images'
 import { vinylRecords } from '../app/data/vinyl'
 
-const variants: ImageVariant[] = []
+// Include images that the prerender crawler cannot see, such as closed modals.
+const variants: ImageVariant[] = Object.values(creationScreenshots)
 for (const [directory, items] of [
   ['vinyl', vinylRecords],
   ['cassette', cassetteTapes],

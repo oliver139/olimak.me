@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Creation } from '@/data/creations'
+import { imageModifiers } from '@/data/images'
 
 interface Props {
   product: Creation
@@ -31,6 +32,8 @@ const { t } = useI18n()
       <NuxtImg
         :src="product.logo"
         provider="none"
+        width="60"
+        height="60"
         class="size-15"
         :alt="product.name"
       />
@@ -47,12 +50,10 @@ const { t } = useI18n()
           height="64"
         />
         <NuxtImg
-          :src="product.screenshot"
-          provider="none"
+          v-bind="{ ...product.screenshot, ...imageModifiers }"
           :alt="t('sideQuests.screenshot', { name: product.name })"
-          width="640"
-          height="400"
-          class="w-full max-w-104 border border-muted"
+          decoding="async"
+          class="h-auto w-full max-w-104 border border-muted"
         />
       </div>
       <div class="space-y-4 leading-relaxed">
