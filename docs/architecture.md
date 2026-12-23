@@ -4,7 +4,7 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ## Application shell
 
-[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
+[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The shell disables the unused toaster with `:toaster="null"`. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
 
 - **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. A `div` around `NuxtLayout` inside the page slot gives Vue a single element to fade, including the page content and footer. Switching languages on the same named route keeps the key and skips the fade.
 - **The default layout** fills the viewport below the header. `UContainer` controls content width and padding, and `UMain` grows to keep [SiteFooter](../app/components/site/SiteFooter.vue) at the bottom on short pages. The footer owns the credits dialog and contact links. [Home](../app/pages/index.vue) sets `noYPadding: true` and `showFooter: false` in `layout.props`.
