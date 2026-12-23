@@ -14,7 +14,7 @@ useHead({ title })
 </script>
 
 <template>
-  <div id="self-intro" class="space-y-8 text-justify">
+  <div id="self-intro" class="space-y-8 text-start">
     <h1 class="text-5xl">{{ $t('about.greeting') }}</h1>
 
     <DefineAboutCard v-slot="{ title: sectionTitle, icon: titleIcon, $slots }">
