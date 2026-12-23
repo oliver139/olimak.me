@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { VNode } from 'vue'
-
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
 const pageName = computed(() => String(routeBaseName(route) ?? ''))
@@ -8,10 +6,6 @@ const isHomePage = computed(() => pageName.value === 'index')
 const isErrorPage = !!useSlots().notFound
 
 const uiLocale = await useSiteUiLocale()
-
-const [DefinePage, ReusePage] = createReusableTemplate<{ page?: VNode, showFooter?: boolean }>({
-  props: { page: null, showFooter: null },
-})
 
 // The error page supplies its own title and language metadata.
 if (!isErrorPage) {
@@ -24,23 +18,17 @@ if (!isErrorPage) {
     <SiteHeader />
     <NuxtRouteAnnouncer />
 
-    <DefinePage v-slot="{ page, showFooter }">
-      <div class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col">
-        <UMain :class="isErrorPage && 'flex flex-col'">
-          <NuxtLayout :class="isErrorPage && 'grow'">
-            <slot name="notFound">
-              <component :is="page" />
-            </slot>
-          </NuxtLayout>
-        </UMain>
+    <NuxtLayout v-if="isErrorPage" name="default" is-error-page>
+      <slot name="notFound" />
+    </NuxtLayout>
 
-        <SiteFooter v-if="showFooter !== false" />
+    <NuxtPage v-else v-slot="{ Component }" :page-key="page => String(routeBaseName(page) ?? page.path)" :transition="{ name: 'page', mode: 'out-in' }">
+      <div>
+        <!-- The page transition needs an element because NuxtLayout renders Suspense. -->
+        <NuxtLayout>
+          <component :is="Component" />
+        </NuxtLayout>
       </div>
-    </DefinePage>
-
-    <ReusePage v-if="isErrorPage" />
-    <NuxtPage v-else v-slot="{ Component, route: pageRoute }" :page-key="page => String(routeBaseName(page) ?? page.path)" :transition="{ name: 'page', mode: 'out-in' }">
-      <ReusePage :page="Component" :show-footer="pageRoute.meta.showFooter" />
     </NuxtPage>
 
     <SiteBackground :wave-active="isHomePage || isErrorPage" />

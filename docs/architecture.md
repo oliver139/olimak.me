@@ -4,11 +4,11 @@ This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md]
 
 ## Application shell
 
-[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The header shares one navigation template across desktop and mobile. The shell uses VueUse's `createReusableTemplate` to share a page wrapper across normal and error views.
+[app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
 
-- **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. Its slot groups `UMain`, `NuxtLayout`, page content, and the optional footer so they fade out and in together. Switching languages on the same named route keeps the key and skips the fade.
-- **The page wrapper** fills the viewport below the header. `UMain` grows to keep [SiteFooter](../app/components/site/SiteFooter.vue) at the bottom on short pages. The footer owns the credits dialog and contact links. [Home](../app/pages/index.vue) sets `showFooter: false` in [page metadata](../app/types/page-meta.d.ts) and passes `noYPadding: true` to the [default layout](../app/layouts/default.vue).
-- **Error views** in [app/error.vue](../app/error.vue) render `UError` through the shell's `#notFound` slot for both 404 and other errors. This bypasses `NuxtPage` and the usual page metadata. The error view sets its own localized title, HTML language, and home link.
+- **Page transitions** use the route base name from `useRouteBaseName()` as the outer `NuxtPage` key, falling back to the path. A `div` around `NuxtLayout` inside the page slot gives Vue a single element to fade, including the page content and footer. Switching languages on the same named route keeps the key and skips the fade.
+- **The default layout** fills the viewport below the header. `UContainer` controls content width and padding, and `UMain` grows to keep [SiteFooter](../app/components/site/SiteFooter.vue) at the bottom on short pages. The footer owns the credits dialog and contact links. [Home](../app/pages/index.vue) sets `noYPadding: true` and `showFooter: false` in `layout.props`.
+- **Error views** in [app/error.vue](../app/error.vue) render `UError` through the shell's `#notFound` slot for both 404 and other errors. The shell bypasses `NuxtPage` and passes `isErrorPage` to the default layout so the error fills the available space and the footer stays visible. The error view sets its own localized title, HTML language, and home link.
 
 ### Persistent controls and effects
 

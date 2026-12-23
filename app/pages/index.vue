@@ -1,9 +1,9 @@
 <script setup lang="ts">
 definePageMeta({
-  showFooter: false,
   layout: {
     props: {
       noYPadding: true,
+      showFooter: false,
     },
   },
 })
