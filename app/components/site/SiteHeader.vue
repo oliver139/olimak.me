@@ -3,12 +3,12 @@ const localePath = useLocalePath()
 const [DefineMenu, ReuseMenu] = createReusableTemplate<{ sidebar?: boolean }>()
 
 const menuItems = [
-  { label: 'site.menu.home', to: '/' },
-  { label: 'site.menu.about', to: '/about' },
-  { label: 'site.menu.sideQuests', to: '/side-quests' },
-  { label: 'site.menu.use', to: '/use' },
-  { label: 'site.menu.collections', to: '/collections' },
-  { label: 'site.menu.japan', to: '/unlock-japan' },
+  { label: 'site.menu.home', to: '/', prefetchOn: 'visibility' },
+  { label: 'site.menu.about', to: '/about', prefetchOn: 'visibility' },
+  { label: 'site.menu.sideQuests', to: '/side-quests', prefetchOn: 'interaction' },
+  { label: 'site.menu.use', to: '/use', prefetchOn: 'interaction' },
+  { label: 'site.menu.collections', to: '/collections', prefetchOn: 'visibility' },
+  { label: 'site.menu.japan', to: '/unlock-japan', prefetchOn: 'interaction' },
   // { label: 'site.menu.blog', to: '/blog' },
 ] as const
 </script>
@@ -19,6 +19,7 @@ const menuItems = [
       <li v-for="item in menuItems" :key="item.label" :class="sidebar && 'mb-5'">
         <NuxtLinkLocale
           :to="item.to"
+          :prefetch-on="sidebar ? undefined : item.prefetchOn"
           class="
             flex flex-row items-center gap-1.5 text-lg
             whitespace-nowrap transition-all

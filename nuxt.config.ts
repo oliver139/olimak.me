@@ -88,6 +88,12 @@ export default defineNuxtConfig({
     fallback: 'dark',
   },
 
+  ui: {
+    experimental: {
+      componentDetection: true,
+    },
+  },
+
   extensions: ['.md'],
 
   routeRules: fontRouteRules,
@@ -178,6 +184,20 @@ export default defineNuxtConfig({
   },
 
   icon: {
+    clientBundle: {
+      icons: [
+        'bxl:bluesky',
+        'bxl:github',
+        'bxl:twitter-x',
+        'iconoir:fast-arrow-left',
+        'iconoir:github',
+        'iconoir:sound-high',
+        'iconoir:sound-off',
+        'iconoir:translate',
+        'iconoir:xmark',
+        'ph:envelope-light',
+      ],
+    },
     customCollections: [
       { prefix: 'custom', dir: './public/icons/custom' },
       { prefix: 'coffee150', dir: './public/icons/coffee/1.5px' },
