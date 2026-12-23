@@ -81,7 +81,7 @@ Linkification is enabled. External web links open in a new tab with `noopener no
 ## Configuration and boundaries
 
 - [package.json](../package.json) declares Node, pnpm, and dependency versions. [pnpm-lock.yaml](../pnpm-lock.yaml) has separate YAML documents for the package manager and application, in that order.
-- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, Pinia, and VueUse. It sets `pathPrefix: false` for component discovery. Nuxt UI registers Tailwind's Vite plugin.
+- [nuxt.config.ts](../nuxt.config.ts) enables ESLint, fonts, icons, images, Nuxt UI, color mode, i18n, and VueUse. It sets `pathPrefix: false` for component discovery. Nuxt UI registers Tailwind's Vite plugin.
 - Nuxt auto-imports the shell's [composables](../app/composables/). There are no application stores in `app/stores/` or endpoints in `server/api/` yet.
 - [ESLint](../eslint.config.mts) combines Nuxt's generated config, Antfu, and `@oliver139/eslint-config`. [tsconfig.json](../tsconfig.json) references generated Nuxt projects. [Scripts](../scripts/tsconfig.json) have a separate TypeScript configuration.
 - The repository specifies no deployment preset or Wrangler configuration.

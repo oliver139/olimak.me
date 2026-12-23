@@ -43,9 +43,7 @@
     "@nuxt/ui": "^4.13.3",
     "@nuxtjs/color-mode": "4.2.0",
     "@nuxtjs/i18n": "10.8.0",
-    "@pinia/nuxt": "1.0.3",
     "nuxt": "^4.7.1",
-    "pinia": "^4.1.0",
     "vue": "^3.5.48",
     "vue-router": "^5.7.6"
   },
