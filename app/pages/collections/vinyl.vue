@@ -21,16 +21,16 @@ useHead({ title })
           <NuxtImg
             v-slot="{ src, isLoaded, imgAttrs }"
             :src="`/images/vinyl/${record.id}.jpg`"
-            :alt="`Cover of ${record.name}`"
             width="600"
             height="600"
             custom
-            class="aspect-square w-full bg-white object-contain"
           >
             <img
               v-show="isLoaded"
               v-bind="imgAttrs"
               :src="src"
+              :alt="`Cover of ${record.name}`"
+              class="aspect-square w-full bg-white object-contain"
             >
             <DummyVinyl v-if="!isLoaded" :size="record.size" class="aspect-square w-100 max-w-full p-2 lg:p-8" />
           </NuxtImg>

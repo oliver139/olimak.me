@@ -27,16 +27,16 @@ useHead({ title })
           <NuxtImg
             v-slot="{ src, isLoaded, imgAttrs }"
             :src="`/images/cassette/${tape.id}.jpg`"
-            :alt="`Cover of ${tape.name}`"
             width="600"
             height="600"
             custom
-            class="aspect-square w-full bg-white object-contain"
           >
             <img
               v-show="isLoaded"
               v-bind="imgAttrs"
               :src="src"
+              :alt="`Cover of ${tape.name}`"
+              class="aspect-square w-full bg-white object-contain"
             >
             <div v-if="!isLoaded" class="aspect-square w-full p-8">
               <UIcon name="i-ph-cassette-tape-thin" class="block size-full" />
