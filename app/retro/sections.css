@@ -16,3 +16,31 @@
     @apply text-(--link);
   }
 }
+
+#use-list {
+  @apply text-left font-sans text-base;
+
+  & h2 {
+    @apply border-b-2 border-dotted border-current pb-1 font-mono text-xl uppercase;
+  }
+
+  & section section {
+    @apply retro-bevel mb-0 bg-[#c0c0c0] p-3 text-sm leading-relaxed text-[#121133];
+    --link: #0000bb;
+    --highlight: #81003f;
+    --ui-text-dimmed: #4b4358;
+    --ui-text-muted: #4b4358;
+  }
+
+  & > section > div {
+    @apply flex flex-col gap-4;
+  }
+
+  & h3 {
+    @apply -mx-2 -mt-2 mb-3 flex-row justify-start gap-2 bg-linear-to-r from-[#000080] to-[#1671a7] px-2 py-1 font-sans text-base text-white;
+  }
+
+  & [data-section="cli"] code {
+    @apply font-semibold;
+  }
+}

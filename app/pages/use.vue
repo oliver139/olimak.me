@@ -1,10 +1,28 @@
 <script setup lang="ts">
 interface ReuseCardProps {
   title: string
-  icon?: string
+  section: keyof typeof icons
 }
 
-const [DefineReuseCard, ReuseCard] = createReusableTemplate<ReuseCardProps>()
+defineSlots<{
+  icon?: (props: Pick<ReuseCardProps, 'section'>) => unknown
+}>()
+
+const icons = {
+  device: 'i-ph-devices-light',
+  gaming: 'i-ph-game-controller-light',
+  coffee: 'i-ph-coffee-light',
+  music: 'i-ph-music-notes-light',
+  tea: 'i-ph-leaf-light',
+  coding: 'i-ph-code-light',
+  browser: 'i-ph-globe-light',
+  design: 'i-ph-paint-brush-light',
+  cli: 'i-ph-terminal-light',
+  starter: 'i-ph-codesandbox-logo-light',
+  productivity: 'i-ph-apple-logo-light',
+}
+
+const [DefineReuseCard, ReuseCard] = createReusableTemplate<ReuseCardProps>({ inheritAttrs: false })
 const { t } = useI18n()
 const title = computed(() => t('site.menu.use'))
 const description = computed(() => t('use.description'))
@@ -19,8 +37,10 @@ useHead({ title })
     <h1 class="text-5xl">{{ title }}</h1>
     <p class="text-lg">{{ description }}</p>
 
-    <DefineReuseCard v-slot="{ title: sectionTitle, icon: titleIcon, $slots }">
+    <DefineReuseCard v-slot="{ title: sectionTitle, section, $slots }">
       <section
+        :title="sectionTitle"
+        :data-section="section"
         class="
           text-normal space-y-6 border p-6
           lg:p-8 lg:text-lg
@@ -34,7 +54,9 @@ useHead({ title })
             lg:text-2xl
           "
         >
-          <UIcon v-if="titleIcon" :name="titleIcon" class="text-4xl" />
+          <slot name="icon" :section="section">
+            <UIcon :name="icons[section]" class="text-4xl" />
+          </slot>
           <span>{{ sectionTitle }}</span>
         </h3>
 
@@ -57,7 +79,7 @@ useHead({ title })
       <h2 class="mb-6 font-sans text-2xl font-medium">{{ t('use.hardware.title') }}</h2>
 
       <UPageColumns class="columns-[25rem_var(--use-max-columns)]!">
-        <ReuseCard :title="t('use.hardware.device.title')" icon="i-ph-devices-light">
+        <ReuseCard :title="t('use.hardware.device.title')" section="device">
           <ul>
             <li>{{ t('use.hardware.device.laptop') }}</li>
             <I18nT keypath="use.hardware.device.mouse" tag="li" scope="global">
@@ -68,7 +90,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.hardware.gaming.title')" icon="i-ph-game-controller-light">
+        <ReuseCard :title="t('use.hardware.gaming.title')" section="gaming">
           <ul>
             <li>{{ t('use.hardware.gaming.pc') }}</li>
             <li>{{ t('use.hardware.gaming.switch') }}</li>
@@ -86,7 +108,7 @@ useHead({ title })
           <p class="mt-4 text-muted"><small class="heading-prompt before:mr-1.5">{{ t('use.hardware.gaming.note') }}</small></p>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.hardware.coffee.title')" icon="i-ph-coffee-light">
+        <ReuseCard :title="t('use.hardware.coffee.title')" section="coffee">
           <ul>
             <li>{{ t('use.hardware.coffee.grinder') }}</li>
             <I18nT keypath="use.hardware.coffee.funnel" tag="li" scope="global">
@@ -101,7 +123,7 @@ useHead({ title })
           <p class="mt-4 text-muted"><small class="heading-prompt before:mr-1.5">{{ t('use.hardware.coffee.note') }}</small></p>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.hardware.music.title')" icon="i-ph-music-notes-light">
+        <ReuseCard :title="t('use.hardware.music.title')" section="music">
           <ul>
             <li>{{ t('use.hardware.music.earphone') }}</li>
             <li>{{ t('use.hardware.music.vinylPlayer') }}</li>
@@ -110,7 +132,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.hardware.tea.title')" icon="i-ph-leaf-light">
+        <ReuseCard :title="t('use.hardware.tea.title')" section="tea">
           <ul>
             <li>{{ t('use.hardware.tea.teaCha') }}</li>
           </ul>
@@ -124,7 +146,7 @@ useHead({ title })
       <h2 class="mb-6 font-sans text-2xl font-medium">{{ t('use.development.title') }}</h2>
 
       <UPageColumns class="columns-[25rem_var(--use-max-columns)]!">
-        <ReuseCard :title="t('use.development.coding.title')" icon="i-ph-code-light">
+        <ReuseCard :title="t('use.development.coding.title')" section="coding">
           <ul>
             <li>{{ t('use.development.coding.editor') }}</li>
             <li>{{ t('use.development.coding.font') }} <a href="https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/FiraCode" target="_blank">{{ t('use.development.links.firaCode') }}</a></li>
@@ -139,7 +161,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.development.browser.title')" icon="i-ph-globe-light">
+        <ReuseCard :title="t('use.development.browser.title')" section="browser">
           <ul>
             <li><a href="https://www.waterfox.com/" target="_blank">{{ t('use.development.links.waterfox') }}</a> - {{ t('use.development.browser.waterfox') }}</li>
             <li><a href="https://github.com/drive4ik/simple-tab-groups" target="_blank">{{ t('use.development.links.simpleTabGroups') }}</a> - {{ t('use.development.browser.simpleTabGroups') }}</li>
@@ -151,7 +173,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.development.design.title')" icon="i-ph-paint-brush-light">
+        <ReuseCard :title="t('use.development.design.title')" section="design">
           <ul>
             <li><a href="https://www.figma.com" target="_blank">{{ t('use.development.links.figma') }}</a> - {{ t('use.development.design.figma') }}</li>
             <li><a href="https://www.affinity.studio/" target="_blank">{{ t('use.development.links.affinity') }}</a> - {{ t('use.development.design.affinity') }}</li>
@@ -159,7 +181,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.development.cli.title')" icon="i-ph-terminal-light">
+        <ReuseCard :title="t('use.development.cli.title')" section="cli">
           <ul>
             <li>
               {{ t('use.development.cli.terminal') }}
@@ -191,7 +213,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.development.starter.title')" icon="i-ph-codesandbox-logo-light">
+        <ReuseCard :title="t('use.development.starter.title')" section="starter">
           <ul>
             <li><a href="https://github.com/oliver139/ts-eslint-base" target="_blank">ts-eslint-base</a> - {{ t('use.development.starter.typescript') }}</li>
             <li><a href="https://github.com/oliver139/vue3-vite-base" target="_blank">vue3-vite-base</a> - {{ t('use.development.starter.vue') }}</li>
@@ -199,7 +221,7 @@ useHead({ title })
           </ul>
         </ReuseCard>
 
-        <ReuseCard :title="t('use.development.productivity.title')" icon="i-ph-apple-logo-light">
+        <ReuseCard :title="t('use.development.productivity.title')" section="productivity">
           <ul>
             <li><a href="https://raycast.com/" target="_blank">{{ t('use.development.links.raycast') }}</a> - {{ t('use.development.productivity.raycast') }}</li>
             <li><a href="https://macmousefix.com/" target="_blank">{{ t('use.development.links.macMouseFix') }}</a> - {{ t('use.development.productivity.macMouseFix') }}</li>

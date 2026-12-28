@@ -1,4 +1,5 @@
 import shared from '@/retro/art/sprites.svg?url&no-inline'
+import tools from '@/retro/art/use.svg?url&no-inline'
 
 export const spriteSheets = {
   home: shared,
@@ -18,4 +19,12 @@ export const spriteSheets = {
   twitter: shared,
   mail: shared,
   star: shared,
+
+  gamepad: tools,
+  teapot: tools,
+  code: tools,
+  globe: tools,
+  palette: tools,
+  folder: tools,
+  mac: tools,
 }
