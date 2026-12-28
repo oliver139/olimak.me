@@ -7,6 +7,26 @@ import { creationScreenshots, imageAliases, imageHooks } from './config/images'
 
 const markdownPages = /\/app\/pages\/.*\.md(?:$|\?)/
 
+function faviconLinks(path: string, scheme: 'light' | 'dark') {
+  const media = `(prefers-color-scheme: ${scheme})`
+  return [
+    {
+      rel: 'icon',
+      type: 'image/png',
+      href: `${path}-96x96.png`,
+      sizes: '96x96',
+      media,
+    },
+    {
+      rel: 'icon',
+      type: 'image/svg+xml',
+      href: `${path}.svg`,
+      media,
+    },
+    { rel: 'shortcut icon', href: `${path}.ico`, media },
+  ]
+}
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -58,14 +78,8 @@ export default defineNuxtConfig({
     head: {
       title: process.env.SITE_NAME,
       link: [
-        {
-          rel: 'icon',
-          type: 'image/png',
-          href: '/favicon-96x96.png',
-          sizes: '96x96',
-        },
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'shortcut icon', href: '/favicon.ico' },
+        ...faviconLinks('/favicon', 'light'),
+        ...faviconLinks('/favicon-dark', 'dark'),
       ],
       meta: [
         { name: 'theme-color', content: '#000000' },
