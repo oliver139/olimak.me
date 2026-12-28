@@ -124,3 +124,25 @@
   @apply border-b-6 border-b-[#956336];
   box-shadow: 0 4px #572d18, 0 6px #211223;
 }
+
+[data-page="collections-recipes"] {
+  --ui-bg: #2e1d2a;
+  --ui-text: #fff6db;
+  --accent: #ffe782;
+  --highlight: #ffb293;
+  --edge: #723213;
+  @apply text-default;
+
+  & h2, & article {
+    font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+  }
+
+  & article li {
+    @apply gap-3 border-dashed border-(--highlight) text-base leading-6 max-md:flex-col;
+    background-image: repeating-linear-gradient(transparent 0 23px, #b6a47c44 23px 24px);
+  }
+
+  & article dl {
+    @apply w-full gap-x-2 border-(--highlight) max-md:border-t max-md:border-l-0 max-md:pt-3 max-md:pl-0;
+  }
+}

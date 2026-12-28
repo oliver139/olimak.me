@@ -1,4 +1,5 @@
 import quests from '@/retro/art/quests.svg?url&no-inline'
+import recipes from '@/retro/art/recipes.svg?url&no-inline'
 import shared from '@/retro/art/sprites.svg?url&no-inline'
 import tools from '@/retro/art/use.svg?url&no-inline'
 
@@ -27,6 +28,16 @@ export const spriteSheets = {
   'pr-closed': quests,
   external: quests,
   'window-close': quests,
+
+  tricolate: recipes,
+  aeropress: recipes,
+  icicle: recipes,
+  v60: recipes,
+  kalita: recipes,
+  grinder: recipes,
+  beans: recipes,
+  percent: recipes,
+  hourglass: recipes,
 
   gamepad: tools,
   teapot: tools,

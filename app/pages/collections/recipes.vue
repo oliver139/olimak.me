@@ -2,6 +2,12 @@
 import type { CoffeeRecipe } from '@/data/recipes'
 import { coffeeRecipes } from '@/data/recipes'
 
+defineSlots<{
+  brewer?: (props: Pick<CoffeeRecipe, 'icon'>) => unknown
+  grinder?: () => unknown
+  measurement?: (props: { metric: 'coffeeBeans' | 'output' | 'ratio' | 'expectedTime' }) => unknown
+}>()
+
 const title = computed(() => $t('collections.recipe.title'))
 
 useHead({ title })
@@ -40,11 +46,13 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
               items-center justify-center gap-2
             "
           >
-            <UIcon
-              v-if="coffeeIconDict.has(recipe.icon)"
-              :name="coffeeIconDict.get(recipe.icon)"
-              class="block size-16 shrink-0"
-            />
+            <slot name="brewer" :icon="recipe.icon">
+              <UIcon
+                v-if="coffeeIconDict.has(recipe.icon)"
+                :name="coffeeIconDict.get(recipe.icon)"
+                class="block size-16 shrink-0"
+              />
+            </slot>
             <div>
               <div class="font-medium" aria-hidden="true">{{ $t(recipe.toolsKey) }}</div>
               <div class="text-sm italic" aria-hidden="true">{{ $t(recipe.methodKey) }}</div>
@@ -71,7 +79,9 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
             </div>
             <div class="col-span-full flex items-center gap-2">
               <dt>
-                <UIcon name="i-coffee150-grinder-classic" class="mx-auto block size-12" :title="$t('collections.coffee.grinderTitle')" aria-hidden="true" />
+                <slot name="grinder">
+                  <UIcon name="i-coffee150-grinder-classic" class="mx-auto block size-12" :title="$t('collections.coffee.grinderTitle')" aria-hidden="true" />
+                </slot>
                 <span class="sr-only">{{ $t('collections.recipe.grinderSetting') }}</span>
               </dt>
               <dd class="text-start!">
@@ -84,28 +94,36 @@ const coffeeIconDict = new Map<CoffeeRecipe['icon'], string>([
             </div>
             <div>
               <dt>
-                <UIcon name="i-ph-coffee-bean-light" class="mx-auto block size-10" mode="svg" />
+                <slot name="measurement" metric="coffeeBeans">
+                  <UIcon name="i-ph-coffee-bean-light" class="mx-auto block size-10" mode="svg" />
+                </slot>
                 <span class="sr-only">{{ $t('collections.recipe.coffeeBeans') }}</span>
               </dt>
               <dd>{{ recipe.coffeeBeans }}</dd>
             </div>
             <div>
               <dt>
-                <UIcon name="i-ph-coffee-light" class="mx-auto block size-10" mode="svg" />
+                <slot name="measurement" metric="output">
+                  <UIcon name="i-ph-coffee-light" class="mx-auto block size-10" mode="svg" />
+                </slot>
                 <div class="sr-only">{{ $t('collections.recipe.output') }}</div>
               </dt>
               <dd>{{ recipe.output }}</dd>
             </div>
             <div>
               <dt>
-                <UIcon name="i-ph-percent-light" class="mx-auto block size-10" mode="svg" />
+                <slot name="measurement" metric="ratio">
+                  <UIcon name="i-ph-percent-light" class="mx-auto block size-10" mode="svg" />
+                </slot>
                 <div class="sr-only">{{ $t('collections.recipe.ratio') }}</div>
               </dt>
               <dd>{{ recipe.ratio }}</dd>
             </div>
             <div>
               <dt>
-                <UIcon name="i-ph-hourglass-high-light" class="mx-auto block size-10" mode="svg" />
+                <slot name="measurement" metric="expectedTime">
+                  <UIcon name="i-ph-hourglass-high-light" class="mx-auto block size-10" mode="svg" />
+                </slot>
                 <div class="sr-only">{{ $t('collections.recipe.expectedTime') }}</div>
               </dt>
               <dd>{{ recipe.timeUnitKey ? $t(recipe.timeUnitKey, { count: recipe.expectedTime }) : recipe.expectedTime }}</dd>
