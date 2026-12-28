@@ -1,7 +1,17 @@
 <script setup lang="ts">
 interface AboutCardProps {
-  title: string
-  icon?: string
+  section: keyof typeof icons
+}
+
+defineSlots<{
+  icon?: (props: AboutCardProps) => unknown
+}>()
+
+const icons = {
+  profile: 'i-iconoir-user',
+  openSource: 'i-iconoir-git-pull-request',
+  thoughts: 'i-hugeicons-thought-bubble',
+  interests: 'i-ph-puzzle-piece',
 }
 
 const [DefineAboutCard, AboutCard] = createReusableTemplate<AboutCardProps>({ inheritAttrs: false })
@@ -17,7 +27,7 @@ useHead({ title })
   <div id="self-intro" class="space-y-8 text-start">
     <h1 class="text-5xl">{{ $t('about.greeting') }}</h1>
 
-    <DefineAboutCard v-slot="{ title: sectionTitle, icon: titleIcon, $slots }">
+    <DefineAboutCard v-slot="{ section, $slots }">
       <section
         class="
           text-normal space-y-4 border p-6
@@ -33,27 +43,29 @@ useHead({ title })
             lg:text-2xl
           "
         >
-          {{ sectionTitle }}
-          <UIcon v-if="titleIcon" :name="titleIcon" class="text-2xl lg:text-3xl" />
+          {{ $t(`about.${section}.title`) }}
+          <slot name="icon" :section="section">
+            <UIcon :name="icons[section]" class="text-2xl lg:text-3xl" />
+          </slot>
         </h2>
         <component :is="$slots.default" />
       </section>
     </DefineAboutCard>
 
-    <AboutCard :title="$t('about.profile.title')" icon="i-iconoir-user">
+    <AboutCard section="profile">
       <p>{{ $t('about.profile.intro') }}</p>
     </AboutCard>
 
-    <AboutCard :title="$t('about.openSource.title')" icon="i-iconoir-git-pull-request">
+    <AboutCard section="openSource">
       <p>{{ $t('about.openSource.community') }}</p>
       <p>{{ $t('about.openSource.contributing') }}</p>
     </AboutCard>
 
-    <AboutCard :title="$t('about.thoughts.title')" icon="i-hugeicons-thought-bubble">
+    <AboutCard section="thoughts">
       <p>{{ $t('about.thoughts.ai') }}</p>
     </AboutCard>
 
-    <AboutCard :title="$t('about.interests.title')" icon="i-ph-puzzle-piece">
+    <AboutCard section="interests">
       <I18nT keypath="about.interests.recipes" tag="p" scope="global">
         <template #link>
           <NuxtLinkLocale to="/collections/recipes" class="italic underline underline-offset-4">{{ $t('about.interests.recipesLink') }}</NuxtLinkLocale>

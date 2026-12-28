@@ -1,0 +1,18 @@
+/* Style the existing page templates only in the retro bundle. */
+#self-intro {
+  & section {
+    @apply mb-5 border-2 border-dashed border-(--highlight) bg-elevated p-4 sm:p-5 sm:text-lg;
+  }
+
+  & section:nth-of-type(even) {
+    @apply border-(--link);
+  }
+
+  & h2 {
+    @apply italic max-[350px]:text-xl;
+  }
+
+  & section:nth-of-type(even) h2 {
+    @apply text-(--link);
+  }
+}
