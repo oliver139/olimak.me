@@ -96,6 +96,23 @@
   100% { transform: rotateY(360deg); }
 }
 
+/* The shared preview defines its own modal slots and teleports outside the layout. */
+[role="dialog"][data-slot="content"] {
+  @apply retro-bevel;
+
+  & [data-slot="header"] {
+    @apply bg-linear-to-r from-[#000080] to-[#1671a7] text-white;
+  }
+
+  & [data-slot="title"], & [data-slot="close"] {
+    @apply text-white;
+  }
+
+  & [data-slot="body"] a {
+    @apply retro-link;
+  }
+}
+
 .retro-page {
   @apply retro-bevel bg-default text-lg leading-relaxed wrap-anywhere;
 

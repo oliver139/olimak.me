@@ -9,6 +9,11 @@ interface Props {
 
 const props = defineProps<Props>()
 
+defineSlots<{
+  visitIcon?: () => unknown
+  close?: () => unknown
+}>()
+
 const { t } = useI18n()
 const img = useImage()
 const { creationScreenshots } = useAppConfig()
@@ -49,6 +54,10 @@ const screenshot = computed(() => resolveImage(img, {
       {{ product.name }}
     </button>
 
+    <template v-if="$slots.close" #close>
+      <slot name="close" />
+    </template>
+
     <template #body>
       <div class="flex flex-col items-center gap-4">
         <NuxtImg
@@ -78,7 +87,9 @@ const screenshot = computed(() => resolveImage(img, {
           "
         >
           {{ t('sideQuests.visit', { name: product.name }) }}
-          <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
+          <slot name="visitIcon">
+            <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
+          </slot>
         </a>
       </div>
     </template>

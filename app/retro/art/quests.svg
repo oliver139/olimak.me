@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pr-open" viewBox="0 0 20 20">
+    <path fill="#148c43" d="M3 5h3v11H3zm6 0 5-4v3h4v11h-3V7h-1v2z"/>
+    <path fill="#61ff83" d="M3 5h2v10H3zM9 4l4-4v3h4v11h-2V5h-2v3z"/>
+    <path fill="#36d86c" d="M1 1h6v6H1zm0 12h6v6H1zm12 0h6v6h-6z"/>
+    <path fill="#caffaf" d="M1 1h6v1H2v4H1zm0 12h6v1H2v4H1zm12 0h6v1h-5v4h-1z"/>
+    <path fill="#094233" d="M3 3h2v2H3zm0 12h2v2H3zm12 0h2v2h-2z"/>
+  </symbol>
+  <symbol id="pr-merged" viewBox="0 0 20 20">
+    <path fill="#8548df" d="M3 5h3v10H3zm2 1h2l9 9v2h-3L5 9z"/>
+    <path fill="#d199ff" d="M3 5h2v10H3zm2 0h2v2h2v2h2v2h2v2h2v2h-3v-2h-2v-2H8V9H6V7H5z"/>
+    <path fill="#b580ff" d="M1 1h6v6H1zm0 12h6v6H1zm12 0h6v6h-6z"/>
+    <path fill="#ffe0ff" d="M1 1h6v1H2v4H1zm0 12h6v1H2v4H1zm12 0h6v1h-5v4h-1z"/>
+    <path fill="#482475" d="M3 3h2v2H3zm0 12h2v2H3zm12 0h2v2h-2z"/>
+  </symbol>
+  <symbol id="pr-closed" viewBox="0 0 20 20">
+    <path fill="#ca1a51" d="M3 5h3v11H3zm12 5h3v5h-3z"/>
+    <path fill="#ff7762" d="M3 5h2v10H3zm12 5h2v5h-2zM11 1h3l2 2 2-2h2v2l-3 2 3 3v1h-3l-2-2-2 2h-2V7l3-2-3-3z"/>
+    <path fill="#ff495e" d="M1 1h6v6H1zm0 12h6v6H1zm12 0h6v6h-6z"/>
+    <path fill="#ffe0bc" d="M1 1h6v1H2v4H1zm0 12h6v1H2v4H1zm12 0h6v1h-5v4h-1z"/>
+    <path fill="#731533" d="M3 3h2v2H3zm0 12h2v2H3zm12 0h2v2h-2z"/>
+  </symbol>
+  <symbol id="pr-draft" viewBox="0 0 20 20">
+    <path fill="#aeb4d6" d="M3 5h2v10H3zm12-4h2v2h-2zm0 4h2v2h-2zm0 4h2v2h-2z"/>
+    <path fill="#9fa5c2" d="M1 1h6v6H1zm0 12h6v6H1zm12 0h6v6h-6z"/>
+    <path fill="#fff" d="M1 1h6v1H2v4H1zm0 12h6v1H2v4H1zm12 0h6v1h-5v4h-1z"/>
+    <path fill="#353552" d="M3 3h2v2H3zm0 12h2v2H3zm12 0h2v2h-2z"/>
+  </symbol>
+  <symbol id="external" viewBox="0 0 16 16">
+    <path fill="#ce510a" d="M5 3h10v10l-3-3-6 6-4-4 6-6z"/>
+    <path fill="#ffdd24" d="M4 2h10v10L11 9l-6 6-4-4 6-6z"/>
+    <path fill="#fffba2" d="M4 2h10v1H6zm3 3 1 1-6 6-1-1z"/>
+  </symbol>
+  <symbol id="window-close" viewBox="0 0 16 16">
+    <path fill="#131025" d="M1 2h4l3 4 3-4h4l-5 6 5 6h-4l-3-4-3 4H1l5-6z"/>
+  </symbol>
+</svg>
