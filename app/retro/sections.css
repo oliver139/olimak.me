@@ -89,3 +89,38 @@
     }
   }
 }
+
+[data-page="collections-vinyl"], [data-page="collections-cassette"] {
+  & ul {
+    @apply gap-5 md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  & li {
+    @apply min-w-0;
+  }
+
+  & li a {
+    @apply gap-3 text-base leading-snug text-default no-underline max-lg:grid-cols-[min(7rem,35%)_1fr];
+  }
+
+  & li p:first-child {
+    @apply retro-link mb-1 text-base;
+  }
+
+  & li p:nth-child(3) {
+    @apply mt-1 font-mono text-(--highlight);
+  }
+
+  & li a:hover p:first-child {
+    @apply text-(--highlight);
+  }
+
+  & li a > div:first-child {
+    @apply retro-bevel self-start bg-[#ebebeb];
+  }
+}
+
+[data-page="collections-cassette"] li a > div:first-child {
+  @apply border-b-6 border-b-[#956336];
+  box-shadow: 0 4px #572d18, 0 6px #211223;
+}
