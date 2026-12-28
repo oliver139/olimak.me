@@ -2,6 +2,15 @@
 
 This guide maps the checked-in Nuxt 4 / Vue 3 / TypeScript site. See [AGENTS.md](../AGENTS.md) for coding conventions, commands, and validation.
 
+## ’90s edition
+
+Run `pnpm dev:90` from the repository root to start the retro site at [localhost:3090](http://localhost:3090/). The script sets `SITE_EDITION=90s` for that process. Nuxt uses separate generated files under `.cache/nuxt-90s/` so you can run the modern site alongside it with `pnpm dev`.
+
+- [Retro hooks](../config/retro.ts) select the [retro app](../app/retro/app.vue) and error view. The shared page tree defines the URLs. A matching file under [app/retro/pages](../app/retro/pages/) replaces a view for this edition only. Restart the dev server after adding or removing an override.
+- English routes have no language prefix. They use the shared English messages plus [retro copy](../app/i18n/locales/retro/en.json). Canonical links and social images use `https://90s.olimak.me`. The retro header omits language and audio controls.
+- The retro edition always uses [night mode](../app/retro/theme.css). Nuxt sets the `dark` class on the server and skips the color mode module. [Section styles](../app/retro/sections.css) adapt shared page templates.
+- The homepage overlays the [pixel logo](../app/retro/components/RetroLogo.vue) on the [harbour illustration](../public/images/retro/harbour.webp) and reads the counts from the same collection data as the galleries. The logo shares its shape with the [retro favicon](../public/images/retro/favicon.svg). Both editions select favicons using the browser’s preferred color scheme.
+
 ## Application shell
 
 [app/app.vue](../app/app.vue) keeps `UApp`, [SiteHeader](../app/components/site/SiteHeader.vue), the route announcer, and the fixed background mounted during page changes. The shell disables the unused toaster with `:toaster="null"`. The header shares one navigation template across desktop and mobile. Normal and error views share the [default layout](../app/layouts/default.vue).
