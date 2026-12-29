@@ -18,7 +18,8 @@ const title = computed(() => $t('retro.title'))
     </div>
     <h1>
       <span class="sr-only">{{ title }}</span>
-      <svg viewBox="0 0 760 100" class="w-full overflow-visible" aria-hidden="true">
+      <!-- Offset the viewBox to balance the italic letters' right overhang. -->
+      <svg viewBox="5 0 760 100" class="w-full overflow-visible" aria-hidden="true">
         <defs>
           <linearGradient :id="`${id}-rainbow`">
             <stop stop-color="#ff3885" />
@@ -47,9 +48,12 @@ const title = computed(() => $t('retro.title'))
             font-weight="1000"
             font-style="italic"
             letter-spacing="-2"
+            text-anchor="middle"
+            textLength="736"
+            lengthAdjust="spacingAndGlyphs"
             stroke-linejoin="round"
           >
-            <textPath :href="`#${id}-curve`" textLength="736" lengthAdjust="spacingAndGlyphs">{{ title }}</textPath>
+            <textPath :href="`#${id}-curve`" startOffset="50%">{{ title }}</textPath>
           </text>
         </defs>
         <use
@@ -61,7 +65,8 @@ const title = computed(() => $t('retro.title'))
         />
         <use :href="`#${id}-letters`" stroke="#8051ef" stroke-width="4" y="5" />
         <use :href="`#${id}-letters`" stroke="#21115c" stroke-width="5" y="2" />
-        <use :href="`#${id}-letters`" stroke="#fffadc" stroke-width="2.5" />
+        <!-- WebKit can clip the gradient at the right edge of the final letter. -->
+        <use :href="`#${id}-letters`" fill="#ff5086" stroke="#fffadc" stroke-width="2.5" />
         <use :href="`#${id}-letters`" :fill="`url(#${id}-rainbow)`" />
         <use :href="`#${id}-letters`" :fill="`url(#${id}-bevel)`" />
       </svg>
