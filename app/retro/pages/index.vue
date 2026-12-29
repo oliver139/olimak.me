@@ -45,14 +45,20 @@ import { collections } from '@/retro/directory'
     <RetroNav home />
     <ul
       class="
-        my-5 flex flex-wrap items-center justify-center
-        gap-x-7 gap-y-2 text-base font-bold
-        sm:text-lg
+        my-5 flex justify-center gap-2 text-sm
+        font-bold
+        sm:gap-7 sm:text-lg
       "
       :aria-label="$t('site.menu.collections')"
     >
-      <li v-for="item in collections" :key="item.to">
-        <NuxtLinkLocale :to="item.to" class="inline-flex items-center gap-2">
+      <li v-for="item in collections" :key="item.to" class="w-[30%] sm:w-auto">
+        <NuxtLinkLocale
+          :to="item.to"
+          class="
+            flex flex-col items-center gap-1
+            sm:flex-row sm:gap-2
+          "
+        >
           <span class="retro-count">{{ String(item.count).padStart(3, '0') }}</span>
           <span class="retro-link">{{ $t(item.label) }}</span>
         </NuxtLinkLocale>
