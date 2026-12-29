@@ -54,7 +54,11 @@
   }
 
   & #creation-heading + ul button {
-    @apply retro-button w-28 gap-1 p-2 text-lg;
+    @apply retro-button w-22 gap-1 px-1.5 py-2 text-base;
+
+    & > img {
+      @apply size-11;
+    }
   }
 
   & #pull-request-heading + ul {
