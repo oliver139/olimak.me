@@ -86,8 +86,8 @@ Nuxt reads `SITE_NAME` for the initial title. On normal pages, [useSiteSeo](../a
 | Output | Modern | ’90s |
 | --- | --- | --- |
 | Base URL for canonical links and social images | `SITE_URL` | `https://90s.olimak.me` |
-| HTML and Twitter titles | Page title (default `nav.home`) followed by `site.title` | `retro.title` alone on home, appended to the page title elsewhere |
-| Open Graph title | Matches HTML except home uses `home.ogTitle` | Matches HTML |
+| HTML and Twitter titles | Page title (default `nav.home`) followed by ` \| ` and `site.title` | Same as modern, e.g. `Home \| Oliver Mak` |
+| Open Graph title | Matches HTML except home uses `home.ogTitle`, linked to `site.title` | Matches HTML except home uses `Oliver Mak` |
 | Open Graph and Twitter images (1200 × 630) | [`/images/og-<code>.jpg`](../public/images/) per locale | [`/images/retro/preview.jpg`](../public/images/retro/preview.jpg) |
 
 **When adding or renaming a route**, check its `useHead()` title and `pageDescriptions.<route-base-name>` for HTML, Open Graph, and Twitter. For example, `/collections/vinyl` uses `pageDescriptions.collections-vinyl`. Home and missing keys use `about.description`. Review both menus, the matching retro file, and any `data-page` selectors that use the route name.

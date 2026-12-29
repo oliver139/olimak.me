@@ -124,7 +124,7 @@
     "credits": "在這裏向每一位為這個網站出過力的人說聲多謝！"
   },
   "home": {
-    "ogTitle": "Oliver",
+    "ogTitle": "@:site.title",
     "hero": {
       "title": "你好，我是{name}",
       "subtitle": "是個前端開發者，閒時也會遊走於不同的開源項目"

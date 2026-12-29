@@ -125,7 +125,7 @@
     "credits": "A little thank you to everyone whose work made this site possible!"
   },
   "home": {
-    "ogTitle": "Oliver",
+    "ogTitle": "@:site.title",
     "hero": {
       "title": "Hello! This is {name}",
       "subtitle": "A Front-End Developer & Itinerant Open-Source Contributor"

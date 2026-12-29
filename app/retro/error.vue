@@ -14,7 +14,7 @@ const message = computed(() => t(status.value === 404
 const localePath = useLocalePath()
 useHead(() => ({
   htmlAttrs: { lang: 'en' },
-  title: `${message.value} | ${t('retro.title')}`,
+  title: `${message.value} | ${t('site.title')}`,
 }))
 </script>
 

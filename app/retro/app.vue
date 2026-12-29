@@ -5,10 +5,7 @@ const pageName = computed(() => routeBaseName(route) ?? 'index')
 const isHome = computed(() => pageName.value === 'index')
 const { t, baseUrl } = useI18n()
 const head = useLocaleHead()
-const title = computed(() => t('retro.title'))
-const titleTemplate = computed(() => isHome.value
-  ? title.value
-  : `%s | ${title.value}`)
+const titleTemplate = computed(() => `%s | ${t('site.title')}`)
 const description = computed(() => t(`pageDescriptions.${pageName.value}`, t('about.description')))
 const imageUrl = new URL('/images/retro/preview.jpg', baseUrl.value).href
 
@@ -21,7 +18,9 @@ useHead(() => ({
 }))
 useSeoMeta({
   description,
-  ogTitle: titleTemplate,
+  ogTitle: () => isHome.value
+    ? t('home.ogTitle')
+    : titleTemplate.value,
   ogDescription: description,
   ogImage: imageUrl,
   ogImageWidth: 1200,
