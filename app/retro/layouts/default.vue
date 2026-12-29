@@ -44,6 +44,7 @@ const modernHref = computed(() => {
         hocus:brightness-110
       "
       :class="!home && 'sm:mt-1'"
+      @click="closeAndSwitchEdition"
     >
       <RetroSprite icon="time-machine" class="size-6 shrink-0" />
       <span class="w-12">{{ $t('retro.future') }}<span class="sr-only"> {{ $t('retro.modernSite') }}</span></span>

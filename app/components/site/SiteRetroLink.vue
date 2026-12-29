@@ -40,6 +40,7 @@ const buttonUi = {
     :prefetch="false"
     :ui="buttonUi[props.placement]"
     :aria-label="$t('site.visitRetro')"
+    @click="closeAndSwitchEdition"
   />
 </template>
 

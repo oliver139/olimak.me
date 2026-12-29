@@ -76,7 +76,7 @@ const contacts = contactList.map(contact => ({ ...contact, badge: badges[contact
       <span class="max-sssm:hidden" aria-hidden="true">•</span>
       <NuxtLinkLocale to="/credits" class="retro-link">{{ $t('site.credits') }}</NuxtLinkLocale>
       <span aria-hidden="true">•</span>
-      <a :href="modernHref" class="retro-link">{{ $t('retro.modernSite') }}</a>
+      <a :href="modernHref" class="retro-link" @click="closeAndSwitchEdition">{{ $t('retro.modernSite') }}</a>
     </small>
   </footer>
 </template>

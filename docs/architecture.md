@@ -23,6 +23,8 @@ This Nuxt 4 site uses Vue 3 and TypeScript. The modern and ’90s editions share
 
 Both editions link to the matching page in the same tab. **The links use the production domains even during local development.** They preserve the query string and fragment. Both implementations wait until mount to include the fragment because browsers omit it from server requests.
 
+[closeAndSwitchEdition](../app/utils/edition-shutdown.client.ts) plays a [450 ms CRT shutdown](../app/assets/css/edition-shutdown.css) before following a same-tab link. Modified clicks, reduced motion, and browsers without animation support keep native link behavior. Navigating back during the effect cancels the pending switch.
+
 - **Modern → ’90s.** [SiteRetroLink](../app/components/site/SiteRetroLink.vue) renders the [pixel PC](../public/icons/custom/retro-pc-thin.svg) in the header, home hero, and footer. It strips the current locale prefix and uses `appConfig.retroUrl` from [nuxt.config.ts](../nuxt.config.ts). For example, `/ja/collections/recipes?filter=iced#top` becomes `https://90s.olimak.me/collections/recipes?filter=iced#top`.
 - **’90s → modern.** The [retro layout](../app/retro/layouts/default.vue) builds `modernHref` from `https://olimak.me` and the unprefixed route. The “To the Future!” [time machine](../app/retro/art/sprites.svg) badge and the “Modern Site” link in [RetroFooter](../app/retro/components/RetroFooter.vue) share that URL. [Modern routing](#localization-and-metadata) restores the visitor’s saved language when available.
 

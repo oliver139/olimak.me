@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion: no-preference) {
+  .edition-shutdown {
+    @apply fixed inset-x-0 -inset-y-px z-100 grid place-items-center overflow-hidden;
+    --shutdown-duration: 450ms;
+    --shutter: linear-gradient(#000 0 0);
+    background: var(--shutter) top no-repeat, var(--shutter) bottom no-repeat;
+    animation: close-screen var(--shutdown-duration) cubic-bezier(.5, 0, .25, 1) both;
+
+    &::after {
+      @apply block h-0.5 w-full rounded-full bg-current;
+      content: "";
+      color: var(--link, #fff);
+      box-shadow: 0 0 5px currentColor, 0 0 16px 2px currentColor;
+      animation: collapse-beam var(--shutdown-duration) ease-in-out both;
+    }
+  }
+}
+
+@keyframes close-screen {
+  from { background-size: 100% 0; }
+  54%, to { background-size: 100% 51%; }
+}
+
+@keyframes collapse-beam {
+  0%, 42% { opacity: 0; }
+  53%, 58% { width: 100%; opacity: 1; }
+  86% { width: 4px; opacity: 1; }
+  to { width: 1px; opacity: 0; }
+}
