@@ -8,7 +8,8 @@ import { retroHooks } from './config/retro'
 
 const markdownPages = /\/app\/pages\/.*\.md(?:$|\?)/
 const retro = process.env.SITE_EDITION === '90s'
-const baseUrl = retro ? 'https://90s.olimak.me' : process.env.SITE_URL
+const retroUrl = 'https://90s.olimak.me'
+const baseUrl = retro ? retroUrl : process.env.SITE_URL
 
 function faviconLinks(path: string, scheme: 'light' | 'dark') {
   const media = `(prefers-color-scheme: ${scheme})`
@@ -133,7 +134,7 @@ export default defineNuxtConfig({
     },
   },
 
-  appConfig: { creationScreenshots },
+  appConfig: { creationScreenshots, retroUrl },
 
   dir: {
     layouts: retro ? 'retro/layouts' : 'layouts',
@@ -253,6 +254,7 @@ export default defineNuxtConfig({
         'bxl:bluesky',
         'bxl:github',
         'bxl:twitter-x',
+        'custom:retro-pc-thin',
         'iconoir:fast-arrow-left',
         'iconoir:github',
         'iconoir:sound-high',

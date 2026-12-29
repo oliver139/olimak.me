@@ -43,7 +43,7 @@ const menuItems = [
     :to="localePath('/')"
     mode="slideover"
     :toggle="{ class: 'size-10 p-0', variant: 'ghost', size: 'xl' }"
-    :ui="{ title: 'rounded-none outline-offset-8!', container: 'transition-all' }"
+    :ui="{ title: 'rounded-none outline-offset-8!', container: 'transition-all', right: 'max-[22rem]:gap-0' }"
   >
     <template #title>
       <SiteAnimatedLogo class="h-[50px]" effect-type="hover" />
@@ -62,6 +62,7 @@ const menuItems = [
       />
       <SiteBgmToggle />
       <SiteLanguageSwitcher />
+      <SiteRetroLink placement="header" />
       <ThemeToggler toggle-style="square" />
     </template>
     <template #content="{ close }">

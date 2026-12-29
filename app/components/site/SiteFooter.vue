@@ -21,6 +21,9 @@ import { contactList } from '@/data/personal'
     </template>
     <template #right>
       <ul class="flex gap-3">
+        <li>
+          <SiteRetroLink placement="footer" />
+        </li>
         <li v-for="contact in contactList" :key="contact.href">
           <UButton
             color="primary"
