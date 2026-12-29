@@ -28,6 +28,9 @@ import { contactList } from '@/data/personal'
             :aria-label="$t(contact.labelKey)"
           />
         </li>
+        <li>
+          <SiteRetroLink placement="hero" />
+        </li>
       </ul>
       <h1
         id="home-hero-title"

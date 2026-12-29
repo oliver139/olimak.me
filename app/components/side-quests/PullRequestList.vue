@@ -7,6 +7,11 @@ interface Props {
 
 const props = defineProps<Props>()
 
+defineSlots<{
+  statusIcon?: (props: { status: PullRequest['status'] }) => unknown
+  starIcon?: () => unknown
+}>()
+
 const { t, localeProperties } = useI18n()
 
 // Hydrate from the server's timestamp, then share one clock across all rows.
@@ -85,14 +90,16 @@ const prStatusIcon: Record<PullRequest['status'], { name: string, class: string 
 
       <div class="min-w-0 grow space-y-1">
         <div class="flex items-start gap-2">
-          <UIcon v-bind="prStatusIcon[pr.status]" class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          <slot name="statusIcon" :status="pr.status">
+            <UIcon v-bind="prStatusIcon[pr.status]" class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          </slot>
           <a :href="pr.url" :title="pr.title" class="truncate hover:underline" target="_blank">{{ pr.title }}</a>
         </div>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
           <a
             :href="`https://github.com/${pr.owner}/${pr.repositoryName}`"
             :title="`${pr.owner}/${pr.repositoryName}`"
-            class="truncate hover:underline"
+            class="repo-name truncate hover:underline"
             target="_blank"
           >
             <span class="text-muted">{{ pr.owner }}</span>
@@ -100,7 +107,9 @@ const prStatusIcon: Record<PullRequest['status'], { name: string, class: string 
             <span>{{ pr.repositoryName }}</span>
           </a>
           <span class="inline-flex items-center gap-1 text-muted max-sm:hidden">
-            <UIcon name="i-lucide-star" aria-hidden="true" />
+            <slot name="starIcon">
+              <UIcon name="i-lucide-star" aria-hidden="true" />
+            </slot>
             <span class="sr-only">{{ t('sideQuests.stars') }}</span>
             {{ pr.stars }}
           </span>

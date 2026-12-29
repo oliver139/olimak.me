@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "../assets/css/tw-module/box.css";
+@import "../assets/css/tw-module/layout.css";
+@import "../assets/css/tw-module/position.css";
+@import "../assets/css/tw-module/variant.css";
+@import "../assets/css/edition-shutdown.css";
+@import "./sections.css";
+
+@theme {
+  --font-sans: Verdana, Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, serif;
+  --font-mono: "Courier New", monospace;
+  --breakpoint-sssm: 480px;
+  --breakpoint-ssm: 576px;
+}
+
+:root {
+  color-scheme: dark;
+  --sky: #000033 url("./art/stars.svg");
+  --edge: #5a0e92;
+  --link: #00ffff;
+  --accent: #ffff4b;
+  --highlight: #ff7ae1;
+  --ui-primary: var(--link);
+  --ui-text: #fff;
+  --ui-text-highlighted: var(--accent);
+  --ui-text-toned: #edf1ff;
+  --ui-text-muted: #c0cbff;
+  --ui-text-dimmed: #bcc2e9;
+  --ui-bg: #080839;
+  --ui-bg-elevated: #23235b;
+  --ui-border: #858fec;
+  --ui-radius: 0;
+}
+
+@layer base {
+  body {
+    @apply font-serif text-default;
+    background: var(--sky);
+  }
+
+  :where(a, button):focus-visible {
+    @apply outline-3 outline-offset-3 outline-(--accent);
+    box-shadow: 0 0 0 4px var(--ui-bg);
+  }
+}
+
+@utility retro-bevel {
+  border: 2px solid;
+  border-color: #fff #484859 #484859 #fff;
+  box-shadow: inset 1px 1px #dddde5, inset -1px -1px #868691, 2px 2px #090524;
+}
+
+@utility retro-button {
+  @apply retro-bevel bg-[#c0c0c0] font-serif leading-tight font-bold text-[#0000bb] underline underline-offset-2;
+
+  &:hover, &:focus-visible {
+    @apply bg-[#e6e5ff] text-[#a40051];
+  }
+
+  &:active, &.retro-active {
+    @apply bg-[#d2d1df] text-[#520866];
+    border-color: #484859 #fff #fff #484859;
+    box-shadow: inset 1px 1px #868691;
+  }
+}
+
+@utility retro-link {
+  @apply text-(--link) underline underline-offset-2 hocus:text-(--highlight);
+}
+
+@utility retro-count {
+  @apply inline-block shrink-0 whitespace-nowrap border-2 bg-black px-1.5 py-0.5 font-mono text-base leading-none font-bold tracking-[0.18em] text-[#4dff42] no-underline;
+  border-color: #72727e #dcdce7 #dcdce7 #72727e;
+  background-image: repeating-linear-gradient(90deg, #0000 0 0.73em, #233729 0.73em 0.78em);
+  background-position: 0.29em;
+  text-shadow: 0 0 4px #00bf22;
+}
+
+@utility retro-rule {
+  @apply h-1.5 border-y border-t-white/80 border-b-black/70;
+  background: linear-gradient(90deg, #f35baf, #ff7f35, #fff65c, #1aff74, #21fdff, #6670ff, #ef40ff);
+  box-shadow: inset 0 -2px #26096166, 0 2px #07001a;
+}
+
+@keyframes glint {
+  50% { scale: .8; filter: brightness(1.4); }
+}
+
+@keyframes drift {
+  to { translate: 0 -12px; }
+}
+
+@keyframes badge-flip {
+  0%, 60% { transform: rotateY(0); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* The shared preview defines its own modal slots and teleports outside the layout. */
+[role="dialog"][data-slot="content"] {
+  @apply retro-bevel;
+
+  & [data-slot="header"] {
+    @apply bg-linear-to-r from-[#000080] to-[#1671a7] text-white;
+  }
+
+  & [data-slot="title"], & [data-slot="close"] {
+    @apply text-white;
+  }
+
+  & [data-slot="body"] a {
+    @apply retro-link;
+  }
+}
+
+.retro-page {
+  @apply retro-bevel bg-default text-lg leading-relaxed wrap-anywhere;
+
+  & h1 {
+    @apply mb-5 text-center font-serif text-4xl font-bold italic text-(--accent) sm:text-5xl;
+    text-shadow: 2px 2px var(--edge);
+  }
+  & :where(h2, h3) {
+    @apply mb-3 font-serif text-2xl font-bold text-(--highlight);
+  }
+  & :where(a:not(.retro-button)) {
+    @apply retro-link;
+  }
+}

@@ -48,6 +48,7 @@ Keep pnpm settings in [pnpm-workspace.yaml](pnpm-workspace.yaml). Never relax `a
 - Use the Composition API with `<script setup lang="ts">`. Do not use the Options API or explicit `any`. Use concrete types or narrow `unknown`.
 - Include **script → template → style** in every new component, even when a block is empty. Follow [eslint.config.mts](eslint.config.mts) for formatting. Use two spaces, single quotes in scripts, and no semicolons. Do not add Prettier.
 - Write each opening tag's attributes on one line initially and let ESLint wrap them. Always put `aria-*` attributes last, including bound forms such as `:aria-label`.
+- Use Vue’s `@event` shorthand for template listeners, such as `@click="handleClick"`. Avoid `:on-*` bindings for events. Keep callback keys such as `onSelect` and `onPointerDownOutside` in Nuxt UI configuration objects.
 - VS Code hides some diagnostics. Check unclear rules with `pnpm exec eslint --print-config <file>` after Nuxt preparation. Do not change rules or add broad suppressions to accommodate code.
 - Use Nuxt auto-imports for Vue APIs, Nuxt composables, components, and available VueUse utilities. Explicitly import other exports and types. Prefer `@/` for app imports. With `pathPrefix: false`, component names must be unique across folders.
 - Define props and emits with explicit TypeScript interfaces. Keep props immutable and emit events for child-to-parent updates.

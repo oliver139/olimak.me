@@ -6,6 +6,7 @@
 @import "./tw-module/layout.css";
 @import "./tw-module/position.css";
 @import "./tw-module/variant.css";
+@import "./edition-shutdown.css";
 
 @theme {
   /* Colors */

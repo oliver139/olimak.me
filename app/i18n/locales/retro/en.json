@@ -1,0 +1,23 @@
+{
+  "retro": {
+    "title": "Oliver Mak’s Homepage",
+    "welcome": "Welcome to",
+    "future": "To the Future!",
+    "modernSite": "Modern Site",
+    "desk": "My computer desk overlooking Victoria Harbour in Hong Kong, with a coffee dripper, records and cassettes.",
+    "intro": "Frontend developer and open‑source contributor from Hong Kong",
+    "navigation": "Site directory",
+    "close": "Close",
+    "pullRequest": {
+      "open": "Open pull request",
+      "draft": "Draft pull request",
+      "merged": "Merged pull request",
+      "closed": "Closed pull request"
+    },
+    "airmail": "Air Mail",
+    "japan": "Japan",
+    "twitter": "Twitter",
+    "thanks": "Thanks for visiting!",
+    "top": "Back to top"
+  }
+}
