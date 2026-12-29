@@ -15,6 +15,7 @@ export const spriteSheets = {
   coffee: shared,
   cassette: shared,
   rocket: shared,
+  'time-machine': shared,
   saturn: shared,
   github: shared,
   bluesky: shared,

@@ -2,6 +2,12 @@
 import type { spriteSheets } from '@/retro/sprites'
 import { contactList } from '@/data/personal'
 
+interface Props {
+  modernHref: string
+}
+
+defineProps<Props>()
+
 interface Badge {
   icon: keyof typeof spriteSheets
   class: string
@@ -66,9 +72,11 @@ const contacts = contactList.map(contact => ({ ...contact, badge: badges[contact
         gap-y-1 font-mono text-sm
       "
     >
-      <span>{{ $t('site.footer') }}</span>
-      <span aria-hidden="true">•</span>
+      <span class="max-sssm:basis-full">{{ $t('site.footer') }}</span>
+      <span class="max-sssm:hidden" aria-hidden="true">•</span>
       <NuxtLinkLocale to="/credits" class="retro-link">{{ $t('site.credits') }}</NuxtLinkLocale>
+      <span aria-hidden="true">•</span>
+      <a :href="modernHref" class="retro-link">{{ $t('retro.modernSite') }}</a>
     </small>
   </footer>
 </template>
